@@ -1,0 +1,1 @@
+Photorealistic flat texture scan, perfectly frontal orthographic, even diffuse overcast lighting, no shadows, no perspective, no vignette, no text, no logos, fills the entire frame edge to edge, uniform density so it tiles seamlessly. Top-down sidewalk paving, small square cream and slate-blue tiles arranged in blocks, dirty, slightly uneven, 3 meters wide area.

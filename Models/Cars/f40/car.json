@@ -1,0 +1,705 @@
+{
+ "id": "f40",
+ "units": "m",
+ "surface": "surface.json",
+ "version": 2,
+ "axes": "x 车头, y 左, z 上；glb 内为 glTF 标准轴",
+ "parts": [
+  {
+   "name": "Body",
+   "title": "车身骨架与车顶",
+   "file": "Body.glb",
+   "pivot": [
+    2.254901885986328,
+    0.0,
+    0.44152942299842834
+   ],
+   "optional": false,
+   "tris": 15795,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "BumperF",
+   "title": "前保险杠",
+   "file": "BumperF.glb",
+   "pivot": [
+    4.027418613433838,
+    0.0,
+    0.10087651014328003
+   ],
+   "optional": false,
+   "tris": 6684,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "BumperR",
+   "title": "后保险杠",
+   "file": "BumperR.glb",
+   "pivot": [
+    0.28249070048332214,
+    0.0,
+    0.15453462302684784
+   ],
+   "optional": false,
+   "tris": 10588,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "DoorL",
+   "title": "左前门",
+   "file": "DoorL.glb",
+   "pivot": [
+    2.952740430831909,
+    0.9513431787490845,
+    0.6040244698524475
+   ],
+   "optional": false,
+   "tris": 6916,
+   "axis": [
+    0.0,
+    -0.05491700075713547,
+    0.9984909228570086
+   ],
+   "open_deg": -62.0,
+   "parent": null
+  },
+  {
+   "name": "DoorR",
+   "title": "右前门",
+   "file": "DoorR.glb",
+   "pivot": [
+    2.9528608322143555,
+    -0.9513664245605469,
+    0.6284605264663696
+   ],
+   "optional": false,
+   "tris": 6952,
+   "axis": [
+    0.0,
+    0.05491700075713547,
+    0.9984909228570086
+   ],
+   "open_deg": 62.0,
+   "parent": null
+  },
+  {
+   "name": "Floor",
+   "title": "底盘",
+   "file": "Floor.glb",
+   "pivot": [
+    2.1733715534210205,
+    0.0,
+    0.08877863734960556
+   ],
+   "optional": false,
+   "tris": 12615,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "FuelDoorL",
+   "title": "后翻罩左加油口盖",
+   "file": "FuelDoorL.glb",
+   "pivot": [
+    1.1089218854904175,
+    0.827939510345459,
+    0.813324511051178
+   ],
+   "optional": false,
+   "tris": 420,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "FuelDoorR",
+   "title": "后翻罩右加油口盖",
+   "file": "FuelDoorR.glb",
+   "pivot": [
+    1.1089218854904175,
+    -0.8280210494995117,
+    0.813324511051178
+   ],
+   "optional": false,
+   "tris": 408,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "Glass",
+   "title": "前风挡及密封条",
+   "file": "Glass.glb",
+   "pivot": [
+    2.882730007171631,
+    0.0,
+    0.7703813314437866
+   ],
+   "optional": false,
+   "tris": 1964,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "WiperF",
+   "title": "前雨刮总成",
+   "file": "WiperF.glb",
+   "pivot": [
+    3.1850666999816895,
+    0.272955060005188,
+    0.7629120945930481
+   ],
+   "optional": false,
+   "tris": 809,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Body"
+  },
+  {
+   "name": "Backglass",
+   "title": "后风挡及密封条",
+   "file": "Backglass.glb",
+   "pivot": [
+    1.0207160711288452,
+    0.0,
+    0.8150104284286499
+   ],
+   "optional": false,
+   "tris": 5919,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "FrontVentL",
+   "title": "左前门三角窗及密封条",
+   "file": "FrontVentL.glb",
+   "pivot": [
+    2.6649327278137207,
+    0.7097162008285522,
+    0.7467769384384155
+   ],
+   "optional": false,
+   "tris": 365,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "DoorL"
+  },
+  {
+   "name": "WindowFL",
+   "title": "左前门窗及密封条",
+   "file": "WindowFL.glb",
+   "pivot": [
+    2.1987805366516113,
+    0.632278561592102,
+    0.759896457195282
+   ],
+   "optional": false,
+   "tris": 731,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "DoorL"
+  },
+  {
+   "name": "QuarterL",
+   "title": "左后侧定窗及密封条",
+   "file": "QuarterL.glb",
+   "pivot": [
+    1.6378414630889893,
+    0.6148195266723633,
+    0.7923323512077332
+   ],
+   "optional": false,
+   "tris": 557,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "FrontVentR",
+   "title": "右前门三角窗及密封条",
+   "file": "FrontVentR.glb",
+   "pivot": [
+    2.664151430130005,
+    -0.7080123424530029,
+    0.7467243075370789
+   ],
+   "optional": false,
+   "tris": 379,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "DoorR"
+  },
+  {
+   "name": "WindowFR",
+   "title": "右前门窗及密封条",
+   "file": "WindowFR.glb",
+   "pivot": [
+    2.198873281478882,
+    -0.6323597431182861,
+    0.7580634355545044
+   ],
+   "optional": false,
+   "tris": 766,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "DoorR"
+  },
+  {
+   "name": "QuarterR",
+   "title": "右后侧定窗及密封条",
+   "file": "QuarterR.glb",
+   "pivot": [
+    1.6378979682922363,
+    -0.6156069040298462,
+    0.7923133969306946
+   ],
+   "optional": false,
+   "tris": 636,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "Hood",
+   "title": "整体前翻罩",
+   "file": "Hood.glb",
+   "pivot": [
+    4.308,
+    0.0,
+    0.35
+   ],
+   "optional": false,
+   "tris": 13534,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "open_deg": 51.0,
+   "parent": null
+  },
+  {
+   "name": "LampF",
+   "title": "前灯总成",
+   "file": "LampF.glb",
+   "pivot": [
+    4.16373348236084,
+    0.0,
+    0.33402663469314575
+   ],
+   "optional": false,
+   "tris": 7513,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Hood"
+  },
+  {
+   "name": "LampR",
+   "title": "尾灯总成",
+   "file": "LampR.glb",
+   "pivot": [
+    0.05109740048646927,
+    0.0,
+    0.577799916267395
+   ],
+   "optional": false,
+   "tris": 9112,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "PopUp",
+   "title": "跳灯总成",
+   "file": "PopUp.glb",
+   "pivot": [
+    3.8130528090612916,
+    0.0,
+    0.6123342313699942
+   ],
+   "optional": false,
+   "tris": 9938,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "open_deg": -32.0,
+   "parent": "Hood"
+  },
+  {
+   "name": "Reflector",
+   "title": "后保险杠反光片",
+   "file": "Reflector.glb",
+   "pivot": [
+    0.06093517690896988,
+    0.0,
+    0.31746697425842285
+   ],
+   "optional": false,
+   "tris": 1040,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperR"
+  },
+  {
+   "name": "SkirtL",
+   "title": "左侧裙",
+   "file": "SkirtL.glb",
+   "pivot": [
+    2.14959979057312,
+    0.9243752956390381,
+    0.10256505757570267
+   ],
+   "optional": false,
+   "tris": 3730,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "SkirtR",
+   "title": "右侧裙",
+   "file": "SkirtR.glb",
+   "pivot": [
+    2.149061679840088,
+    -0.9242342710494995,
+    0.10257676988840103
+   ],
+   "optional": false,
+   "tris": 3581,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "Trunk",
+   "title": "整体后翻发动机罩",
+   "file": "Trunk.glb",
+   "pivot": [
+    -0.006,
+    0.0,
+    0.446
+   ],
+   "optional": false,
+   "tris": 17958,
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "open_deg": -48.0,
+   "parent": null
+  },
+  {
+   "name": "Interior",
+   "title": "内饰",
+   "file": "Interior.glb",
+   "pivot": [
+    2.6477580070495605,
+    0.0,
+    0.1054363027215004
+   ],
+   "optional": false,
+   "tris": 12475,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "Spoiler",
+   "title": "原厂尾翼",
+   "file": "Spoiler.glb",
+   "pivot": [
+    0.27799299359321594,
+    0.0,
+    0.7978819608688354
+   ],
+   "optional": false,
+   "tris": 2634,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "MirrorL",
+   "title": "左后视镜",
+   "file": "MirrorL.glb",
+   "pivot": [
+    2.823854923248291,
+    0.9642173051834106,
+    0.6726893782615662
+   ],
+   "optional": false,
+   "tris": 1312,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "DoorL"
+  },
+  {
+   "name": "MirrorR",
+   "title": "右后视镜",
+   "file": "MirrorR.glb",
+   "pivot": [
+    2.823854923248291,
+    -0.9642173051834106,
+    0.6726893782615662
+   ],
+   "optional": false,
+   "tris": 1312,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "DoorR"
+  },
+  {
+   "name": "Intake",
+   "title": "前杠进气格栅",
+   "file": "Intake.glb",
+   "pivot": [
+    4.303656578063965,
+    0.0,
+    0.14824000000953674
+   ],
+   "optional": false,
+   "tris": 9165,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperF"
+  },
+  {
+   "name": "DuctL",
+   "title": "左前杠导风口",
+   "file": "DuctL.glb",
+   "pivot": [
+    4.223237037658691,
+    0.7158142924308777,
+    0.1482972800731659
+   ],
+   "optional": false,
+   "tris": 5424,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperF"
+  },
+  {
+   "name": "DuctR",
+   "title": "右前杠导风口",
+   "file": "DuctR.glb",
+   "pivot": [
+    4.223237037658691,
+    -0.7158142924308777,
+    0.1482972800731659
+   ],
+   "optional": false,
+   "tris": 5424,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperF"
+  },
+  {
+   "name": "PlateF",
+   "title": "前牌照架及固定座",
+   "file": "PlateF.glb",
+   "pivot": [
+    4.354022026062012,
+    0.0,
+    0.08649999648332596
+   ],
+   "optional": false,
+   "tris": 1063,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperF"
+  },
+  {
+   "name": "Exhaust",
+   "title": "尾管总成",
+   "file": "Exhaust.glb",
+   "pivot": [
+    0.0778999999165535,
+    0.0,
+    0.22601200640201569
+   ],
+   "optional": false,
+   "tris": 3992,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Floor"
+  },
+  {
+   "name": "Spoiler_gt",
+   "title": "GT 高翼",
+   "file": "Spoiler_gt.glb",
+   "pivot": [
+    0.13670501112937927,
+    0.0,
+    1.025058627128601
+   ],
+   "optional": true,
+   "tris": 3048,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "Spoiler_duck",
+   "title": "鸭尾",
+   "file": "Spoiler_duck.glb",
+   "pivot": [
+    0.2827349901199341,
+    0.0,
+    0.8137082457542419
+   ],
+   "optional": true,
+   "tris": 647,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "Trunk"
+  },
+  {
+   "name": "Lip_cf",
+   "title": "碳纤维前铲",
+   "file": "Lip_cf.glb",
+   "pivot": [
+    4.104255676269531,
+    0.0,
+    0.09194031357765198
+   ],
+   "optional": true,
+   "tris": 1105,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperF"
+  },
+  {
+   "name": "Skirt_cf",
+   "title": "碳纤维侧裙",
+   "file": "Skirt_cf.glb",
+   "pivot": [
+    2.150940179824829,
+    0.0,
+    0.09163754433393478
+   ],
+   "optional": true,
+   "tris": 524,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  },
+  {
+   "name": "Diff_cf",
+   "title": "碳纤维扩散器",
+   "file": "Diff_cf.glb",
+   "pivot": [
+    0.2115667313337326,
+    0.0,
+    0.10100000351667404
+   ],
+   "optional": true,
+   "tris": 657,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": "BumperR"
+  },
+  {
+   "name": "Engine",
+   "title": "发动机舱",
+   "file": "Engine.glb",
+   "pivot": [
+    1.1105793714523315,
+    0.0,
+    0.17515060305595398
+   ],
+   "optional": false,
+   "tris": 12368,
+   "axis": null,
+   "open_deg": 0.0,
+   "parent": null
+  }
+ ],
+ "wheels": [
+  {
+   "axle": "F",
+   "bump_m": 0.043000000000000003,
+   "file": "Wheel_F.glb",
+   "caliper": "Caliper_F.glb",
+   "x": 3.371440229885057,
+   "y": 0.797,
+   "r": 0.32,
+   "w": 0.245
+  },
+  {
+   "axle": "R",
+   "bump_m": 0.043000000000000003,
+   "file": "Wheel_R.glb",
+   "caliper": "Caliper_R.glb",
+   "x": 0.9214402298850568,
+   "y": 0.803,
+   "r": 0.34,
+   "w": 0.335
+  }
+ ],
+ "info": {
+  "id": "f40",
+  "pop": [
+   3.8130528090612916,
+   0.6123342313699942,
+   32.0
+  ],
+  "wx": [
+   0.9214402298850568,
+   3.371440229885057
+  ],
+  "R": [
+   0.34,
+   0.32
+  ],
+  "L": 4.358,
+  "W": 1.97,
+  "H": 1.124,
+  "zbelt": 0.765,
+  "ws": [
+   2.5146160919540224,
+   3.296050574712643
+  ],
+  "bl": [
+   0.471,
+   1.559
+  ],
+  "wspan": [
+   1.332445977011494,
+   2.7550574712643674
+  ],
+  "yW": [
+   0.985,
+   0.9819814754603079
+  ],
+  "ref": [
+   0.8666666666666667,
+   0.12549019607843137,
+   0.16470588235294117
+  ],
+  "yl": 0.8085634443663731,
+  "zTm": 1.124181783133185,
+  "sill": 0.095,
+  "lampz": [
+   0.55,
+   0.6
+  ],
+  "intake_parents": {
+   "Intake": "BumperF",
+   "DuctL": "BumperF",
+   "DuctR": "BumperF",
+   "PlateF": "BumperF"
+  }
+ }
+}

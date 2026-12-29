@@ -1,0 +1,308 @@
+# 车辆声学参数。怠速、断油转速、是否增压等运行数据一律取自 physics.txt / 车辆模型，这里只放声学与发动机结构。
+# engine 缸数(转子数) 是否转子 | order 点火顺序 | bank 每缸所属排(0/1，按缸号)
+# runner 歧管长m 缸间差 管径m | pipe 集合处到汇合处长m 左右差 管径m 汇合度(1 合一,0 独立)
+# after 催化 涡轮平滑 中段长m 尾管长m 尾管径m | chamber 截面比 长m 吸声(最多 3 行)
+# tone 波形变陡 气流噪声 辐射拐点Hz 脉冲宽° | vary 缸间差 循环差(全负荷) 循环差(怠速)
+# intake 增益 腔体频率×3 Q 直达 | cam 切换转速 增量 | mech 机械 齿轮啸叫 风扇
+# turbo 数量 哨声 低Hz 高Hz 泄压 独立旁通管 | bass 低频 倍频 | eq Hz dB Q | pop 油气 强度 断油延迟s 咕噜 尾口直达 | tip 尾口横向m | level dB
+# 气缸布置、点火顺序见 out/声音资料.md 的来源；管长、消音、增益为按布置估算后调出的值，不是实测。
+
+# E46 M3 GTR：P60B40 平面曲轴 V8，左右排交替点火，赛车血统直通排气
+e46gtr engine 8 0
+e46gtr order 1 8 3 6 4 5 2 7
+e46gtr bank 0 0 0 0 1 1 1 1
+e46gtr runner .62 .05 .042
+e46gtr pipe 1.1 .06 .060 .45
+e46gtr after .25 0 1.3 .35 .070
+e46gtr chamber 5 .42 .55
+e46gtr tone 1.25 .30 620 66
+e46gtr vary .07 .03 .12
+e46gtr intake .50 260 610 1350 3 .25
+e46gtr mech .16 .5 0
+e46gtr bass .55 .30
+e46gtr eq 520 4 1.0
+e46gtr eq 1500 4 .9
+e46gtr eq 2900 4 .9
+e46gtr pop .85 .85 .8 .7 .35
+e46gtr tip .55
+e46gtr level 3.50
+
+# AE86：4A-GE 直四自吸，单出排气，T-VIS 约 4400 rpm 切换进气道
+ae86 engine 4 0
+ae86 order 1 3 4 2
+ae86 runner .40 .22 .034
+ae86 pipe 1.5 0 .046 1
+ae86 after .35 0 1.5 .40 .045
+ae86 chamber 6 .32 .45
+ae86 chamber 7 .40 .30
+ae86 tone .75 .32 560 74
+ae86 vary .08 .035 .14
+ae86 intake .60 210 480 1050 3.4 .22
+ae86 cam 4400 .45
+ae86 mech .15 .25 .10
+ae86 bass .55 .42
+ae86 eq 330 3 1.1
+ae86 eq 1150 3 1.0
+ae86 pop .60 .55 .55 .35 .22
+ae86 tip .45
+ae86 level -2.70
+
+# E30 M3：S14B23 大缸径直四，四个独立节气门，无催化
+e30m3 engine 4 0
+e30m3 order 1 3 4 2
+e30m3 runner .70 .06 .040
+e30m3 pipe 1.3 0 .052 1
+e30m3 after 0 0 1.4 .40 .052
+e30m3 chamber 6 .45 .35
+e30m3 chamber 6 .35 .45
+e30m3 tone .85 .30 540 70
+e30m3 vary .09 .035 .16
+e30m3 intake .85 240 560 1250 3 .32
+e30m3 mech .18 .30 .05
+e30m3 bass .60 .38
+e30m3 eq 420 4 1.2
+e30m3 eq 1750 3 1.1
+e30m3 pop .75 .60 .6 .45 .20
+e30m3 tip -.45
+e30m3 level -2.30
+
+# 桑塔纳：EA827 1.8 8V，铸铁歧管（缸间短而不等长），双膨胀腔原厂消音
+santana engine 4 0
+santana order 1 3 4 2
+santana runner .22 .35 .032
+santana pipe 1.7 0 .042 1
+santana after .45 0 1.7 .45 .038
+santana chamber 9 .45 .55
+santana chamber 10 .50 .50
+santana tone .35 .28 420 84
+santana vary .10 .045 .20
+santana intake .30 130 340 760 3.5 .10
+santana mech .26 .30 .22
+santana bass .62 .50
+santana eq 145 3 1.0
+santana eq 700 2 1.0
+santana pop .12 .20 .25 .12 .06
+santana tip -.45
+santana level -4.70
+
+# Golf GTI Mk2：EA827 1.8 8V 高压缩，K-Jetronic 无催化，声音比桑塔纳更亮更紧
+golf2 engine 4 0
+golf2 order 1 3 4 2
+golf2 runner .34 .25 .034
+golf2 pipe 1.35 0 .046 1
+golf2 after 0 0 1.35 .40 .045
+golf2 chamber 6 .36 .45
+golf2 chamber 7 .42 .35
+golf2 tone .60 .30 500 78
+golf2 vary .09 .04 .17
+golf2 intake .48 165 410 930 3.2 .16
+golf2 mech .20 .30 .15
+golf2 bass .60 .45
+golf2 eq 230 4 1.1
+golf2 eq 980 2 1.0
+golf2 pop .55 .48 .9 .40 .18
+golf2 tip -.45
+golf2 level -4.20
+
+# R34：RB26DETT 直六双涡轮（各管三缸），六个独立节气门，单根粗尾管
+r34 engine 6 0
+r34 order 1 5 3 6 2 4
+r34 bank 0 0 0 1 1 1
+r34 runner .26 .16 .040
+r34 pipe .55 .03 .060 1
+r34 after .45 .55 2.0 .45 .085
+r34 chamber 5 .45 .45
+r34 chamber 5 .40 .35
+r34 tone .85 .36 480 74
+r34 vary .06 .03 .14
+r34 intake .45 150 380 900 3 .14
+r34 mech .14 .30 .10
+r34 turbo 2 .75 2600 8200 .35 0
+r34 bass .72 .42
+r34 eq 190 3 1.0
+r34 eq 620 3 1.0
+r34 pop .70 .75 .45 .45 .30
+r34 tip .50
+r34 level 6.50
+
+# Supra：2JZ-GTE 直六序列双涡轮，长行程，比 RB26 更圆润低沉
+supra engine 6 0
+supra order 1 5 3 6 2 4
+supra runner .30 .10 .042
+supra pipe .75 0 .066 1
+supra after .50 .60 2.1 .50 .080
+supra chamber 7 .55 .50
+supra chamber 6 .45 .40
+supra tone .65 .34 430 80
+supra vary .05 .03 .13
+supra intake .36 120 300 720 3 .10
+supra mech .11 .35 .10
+supra turbo 2 .85 2200 7200 .40 0
+supra bass .85 .42
+supra eq 125 3 .9
+supra eq 410 3 1.0
+supra pop .60 .65 .40 .40 .25
+supra tip .50
+supra level 2.20
+
+# FD3S：13B-REW 双转子序列双涡轮，周边排气口，每圈两次点火、开口极陡
+fd3s engine 2 1
+fd3s order 1 2
+fd3s runner .24 .08 .052
+fd3s pipe .60 0 .064 1
+fd3s after .30 .40 1.9 .45 .075
+fd3s chamber 5 .42 .40
+fd3s tone 1.25 .45 620 52
+fd3s vary .07 .05 .32
+fd3s intake .34 190 520 1200 2.6 .16
+fd3s mech .05 .35 .08
+fd3s turbo 2 .80 2700 8600 .45 0
+fd3s bass .60 .40
+fd3s eq 260 4 1.0
+fd3s eq 1900 5 .8
+fd3s pop 1.0 .95 .9 .8 .40
+fd3s tip .45
+fd3s level -5.00
+
+# NSX：C30A 90° V6 自吸，曲柄销错开 30° 等间隔点火，VTEC 5800，进气声在座舱后方
+nsx engine 6 0
+nsx order 1 4 2 5 3 6
+nsx bank 0 0 0 1 1 1
+nsx runner .42 .08 .038
+nsx pipe .45 .04 .050 1
+nsx after .45 0 .7 .35 .060
+nsx chamber 7 .50 .45
+nsx tone .85 .28 580 68
+nsx vary .06 .03 .11
+nsx intake .78 230 540 1180 3.4 .24
+nsx cam 5800 .55
+nsx mech .13 .35 0
+nsx bass .55 .32
+nsx eq 480 4 1.1
+nsx eq 1350 4 1.0
+nsx eq 2700 3 1.0
+nsx pop .35 .40 .35 .25 .15
+nsx tip .50
+nsx level 1.80
+
+# Evo IX：4G63T 直四双涡管单涡轮，1+4、2+3 分流至涡轮
+evo9 engine 4 0
+evo9 order 1 3 4 2
+evo9 bank 0 1 1 0
+evo9 runner .30 .20 .040
+evo9 pipe .20 .03 .056 1
+evo9 after .45 .50 2.0 .45 .070
+evo9 chamber 6 .45 .45
+evo9 chamber 5 .30 .30
+evo9 tone .95 .42 470 76
+evo9 vary .08 .035 .16
+evo9 intake .34 140 370 880 3 .12
+evo9 mech .20 .50 .12
+evo9 turbo 1 .85 2300 7600 .55 0
+evo9 bass .85 .48
+evo9 eq 160 4 1.0
+evo9 eq 560 2 1.0
+evo9 pop .75 .80 .45 .50 .30
+evo9 tip .50
+evo9 level 1.60
+
+# 993：M64 风冷水平对置六缸，左右排各三缸独立集合后部分汇合，双消音器；轴流风扇与气门机械声
+p993 engine 6 0
+p993 order 1 6 2 4 3 5
+p993 bank 0 0 0 1 1 1
+p993 runner .36 .20 .040
+p993 pipe .55 .12 .050 .55
+p993 after .40 0 .55 .30 .055
+p993 chamber 7 .42 .45
+p993 tone .80 .34 520 72
+p993 vary .11 .035 .15
+p993 intake .46 170 430 980 3.2 .18
+p993 mech .30 .30 .60
+p993 bass .72 .42
+p993 eq 215 4 1.1
+p993 eq 860 4 1.0
+p993 pop .45 .50 .35 .40 .20
+p993 tip .55
+p993 level -1.00
+
+# R35：VR38DETT 60° V6 双涡轮，左右排各带涡轮，后段汇合，四出尾管
+r35 engine 6 0
+r35 order 1 2 3 4 5 6
+r35 bank 0 1 0 1 0 1
+r35 runner .20 .14 .042
+r35 pipe .9 .05 .062 .80
+r35 after .55 .60 1.2 .45 .075
+r35 chamber 7 .60 .50
+r35 chamber 5 .35 .40
+r35 tone .75 .40 440 80
+r35 vary .06 .03 .12
+r35 intake .28 125 330 800 3 .10
+r35 mech .14 .75 .10
+r35 turbo 2 .75 2400 7600 .40 0
+r35 bass .90 .42
+r35 eq 110 3 .9
+r35 eq 350 3 1.0
+r35 pop .35 .50 .30 .35 .20
+r35 tip .60
+r35 level 1.70
+
+# F40：F120A 平面曲轴 V8 双涡轮，中间第三根管为独立废气旁通，无催化，几乎不消音
+f40 engine 8 0
+f40 order 1 5 3 7 4 8 2 6
+f40 bank 0 0 0 0 1 1 1 1
+f40 runner .46 .08 .038
+f40 pipe .55 .04 .058 .35
+f40 after 0 .45 .5 .35 .070
+f40 chamber 5 .50 .40
+f40 tone 1.05 .42 600 68
+f40 vary .08 .035 .14
+f40 intake .38 200 500 1150 3 .18
+f40 mech .22 .60 .05
+f40 turbo 2 .95 2600 8800 .60 .55
+f40 bass .62 .32
+f40 eq 300 3 1.0
+f40 eq 1250 4 .9
+f40 eq 2600 3 .9
+f40 pop .95 .95 1.0 .75 .40
+f40 tip .15
+f40 level 4.50
+
+# V60 B5：2.0T 直四，紧耦合催化与颗粒捕集器，长程消音，尾管声小而闷
+v60 engine 4 0
+v60 order 1 3 4 2
+v60 bank 0 1 1 0
+v60 runner .14 .15 .036
+v60 pipe .20 0 .054 1
+v60 after .90 .70 2.2 .55 .060
+v60 chamber 10 .60 .65
+v60 chamber 10 .50 .60
+v60 tone .25 .22 340 88
+v60 vary .05 .03 .10
+v60 intake .16 110 280 650 3 .06
+v60 mech .12 .15 .10
+v60 turbo 1 .35 1900 6200 .15 0
+v60 bass .85 .55
+v60 eq 120 2 1.0
+v60 pop .02 .05 .15 .04 .02
+v60 tip -.55
+v60 level -3.50
+
+# 406 V6：ES9J4 60° V6 自吸，左右排汇合后单管，原厂催化与大消音器
+p406 engine 6 0
+p406 order 1 6 3 5 2 4
+p406 bank 0 0 0 1 1 1
+p406 runner .26 .20 .036
+p406 pipe .55 .03 .048 1
+p406 after .60 0 2.0 .45 .050
+p406 chamber 9 .50 .55
+p406 chamber 8 .40 .45
+p406 tone .55 .22 540 74
+p406 vary .06 .03 .12
+p406 intake .62 175 430 980 3.2 .20
+p406 mech .13 .20 .12
+p406 bass .48 .40
+p406 eq 330 4 1.0
+p406 eq 900 4 1.0
+p406 pop .10 .20 .20 .12 .06
+p406 tip -.45
+p406 level 4.30

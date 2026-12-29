@@ -1,0 +1,137 @@
+{
+ "e46gtr": {
+  "hulls": 106,
+  "verts": 2172,
+  "panel_p50_mm": 8.2,
+  "panel_p95_mm": 55.3,
+  "air_p50_mm": 14.0,
+  "air_p95_mm": 66.5,
+  "fill_vs_box": 0.417
+ },
+ "ae86": {
+  "hulls": 113,
+  "verts": 2337,
+  "panel_p50_mm": 3.7,
+  "panel_p95_mm": 35.5,
+  "air_p50_mm": 10.6,
+  "air_p95_mm": 37.6,
+  "fill_vs_box": 0.369
+ },
+ "e30m3": {
+  "hulls": 108,
+  "verts": 2278,
+  "panel_p50_mm": 5.3,
+  "panel_p95_mm": 43.2,
+  "air_p50_mm": 12.4,
+  "air_p95_mm": 50.1,
+  "fill_vs_box": 0.414
+ },
+ "santana": {
+  "hulls": 113,
+  "verts": 2307,
+  "panel_p50_mm": 4.3,
+  "panel_p95_mm": 33.3,
+  "air_p50_mm": 11.2,
+  "air_p95_mm": 43.1,
+  "fill_vs_box": 0.301
+ },
+ "golf2": {
+  "hulls": 99,
+  "verts": 2129,
+  "panel_p50_mm": 4.9,
+  "panel_p95_mm": 42.2,
+  "air_p50_mm": 11.6,
+  "air_p95_mm": 51.8,
+  "fill_vs_box": 0.418
+ },
+ "r34": {
+  "hulls": 110,
+  "verts": 2350,
+  "panel_p50_mm": 6.0,
+  "panel_p95_mm": 45.3,
+  "air_p50_mm": 12.5,
+  "air_p95_mm": 46.3,
+  "fill_vs_box": 0.393
+ },
+ "supra": {
+  "hulls": 109,
+  "verts": 2353,
+  "panel_p50_mm": 5.5,
+  "panel_p95_mm": 57.2,
+  "air_p50_mm": 11.9,
+  "air_p95_mm": 45.1,
+  "fill_vs_box": 0.393
+ },
+ "fd3s": {
+  "hulls": 110,
+  "verts": 2351,
+  "panel_p50_mm": 4.7,
+  "panel_p95_mm": 50.4,
+  "air_p50_mm": 10.8,
+  "air_p95_mm": 36.8,
+  "fill_vs_box": 0.36
+ },
+ "nsx": {
+  "hulls": 110,
+  "verts": 2353,
+  "panel_p50_mm": 5.0,
+  "panel_p95_mm": 72.8,
+  "air_p50_mm": 10.8,
+  "air_p95_mm": 47.3,
+  "fill_vs_box": 0.374
+ },
+ "evo9": {
+  "hulls": 120,
+  "verts": 2574,
+  "panel_p50_mm": 5.6,
+  "panel_p95_mm": 45.1,
+  "air_p50_mm": 12.2,
+  "air_p95_mm": 50.1,
+  "fill_vs_box": 0.335
+ },
+ "p993": {
+  "hulls": 105,
+  "verts": 2271,
+  "panel_p50_mm": 6.1,
+  "panel_p95_mm": 34.4,
+  "air_p50_mm": 11.8,
+  "air_p95_mm": 41.7,
+  "fill_vs_box": 0.4
+ },
+ "r35": {
+  "hulls": 109,
+  "verts": 2410,
+  "panel_p50_mm": 6.3,
+  "panel_p95_mm": 53.2,
+  "air_p50_mm": 12.6,
+  "air_p95_mm": 53.7,
+  "fill_vs_box": 0.408
+ },
+ "f40": {
+  "hulls": 102,
+  "verts": 2216,
+  "panel_p50_mm": 6.2,
+  "panel_p95_mm": 68.5,
+  "air_p50_mm": 12.2,
+  "air_p95_mm": 67.8,
+  "fill_vs_box": 0.41
+ },
+ "v60": {
+  "hulls": 109,
+  "verts": 2335,
+  "panel_p50_mm": 6.7,
+  "panel_p95_mm": 50.0,
+  "air_p50_mm": 13.7,
+  "air_p95_mm": 56.9,
+  "fill_vs_box": 0.365
+ },
+ "p406": {
+  "hulls": 112,
+  "verts": 2327,
+  "panel_p50_mm": 5.3,
+  "panel_p95_mm": 39.8,
+  "air_p50_mm": 11.6,
+  "air_p95_mm": 49.5,
+  "fill_vs_box": 0.311
+ }
+}

@@ -1,0 +1,473 @@
+# 由 stage3/scripts/physics_data.py 生成，勿手改。est 行列出估算项；逐项来源见 车型档案.json 的 dynamics
+# e46gtr est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、turns、assist、spring、roll、rollf、shift、engine_inertia、前后配重、齿比、红线、风阻系数、扭矩曲线按实测加速修正 ×1.10、风阻按实测极速修正 ×1.02
+e46gtr mass 1425
+e46gtr cg 1.3655 1.3655 0.47
+e46gtr inertia 477.099 2628.88 2710.18
+e46gtr dims 4.492 1.88 1.35
+e46gtr mu 0.959671 1.00882
+e46gtr mux 1.1772
+e46gtr tyre 0.116626 0.107738 0.42 0.405 0.0906673 0.0814469
+e46gtr spring 32000 42000
+e46gtr roll 3.2 0.56
+e46gtr aero 0.683062 -0.0394 -0.197
+e46gtr gears 4.23 2.53 1.67 1.23 1 0.83
+e46gtr final 3.62
+e46gtr reverse 4.0185
+e46gtr red 7600
+e46gtr idle 850
+e46gtr shift 0.32
+e46gtr engineI 0.15
+e46gtr eff 0.9 1
+e46gtr turbo 0
+e46gtr torque 850 248.93 3132.5 337.26 5000 401.5 7250 373.806 7600 321.473 8100 205.593
+e46gtr drive 1 0
+e46gtr diff 1 60 0.45
+e46gtr vmax 0
+e46gtr steer 37.423 15.4 3 0.75 0
+e46gtr rear 0 0.000698132
+e46gtr brake 2529.97 905.39 4085.21 3222.8 450
+e46gtr wheelF 1.3655 0.804 0.325 0.265 0.058
+e46gtr wheelR -1.3655 0.8015 0.33 0.295 0.048
+e46gtr ref 4.7 81.9444
+e46gtr refx 37 0.89 11 1
+# ae86 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、brake100、roll、rollf、shift、engine_inertia、风阻按实测极速修正 ×1.13
+ae86 mass 1015
+ae86 cg 1.128 1.272 0.5
+ae86 inertia 280.575 1440.9 1485.47
+ae86 dims 4.205 1.625 1.335
+ae86 mu 0.890172 0.936968
+ae86 mux 1.1126
+ae86 tyre 0.146126 0.139269 0.51 0.51 0.0980577 0.0869569
+ae86 spring 19000 17000
+ae86 roll 6.5 0.58
+ae86 aero 0.702246 0.1424 0.1424
+ae86 gears 3.587 2.022 1.384 1 0.861
+ae86 final 4.3
+ae86 reverse 3.484
+ae86 red 7700
+ae86 idle 850
+ae86 shift 0.38
+ae86 engineI 0.13
+ae86 eff 0.9 1
+ae86 turbo 0
+ae86 torque 850 92.38 3242.5 125.16 5200 149 6600 137.452 7700 118.209 8200 75.5986
+ae86 drive 1 0
+ae86 diff 1 60 0.45
+ae86 vmax 0
+ae86 steer 37.2326 16.5 3.3 0 0
+ae86 rear 0.000174533 0.000523599
+ae86 brake 1501.7 419.228 1974.83 1749 380
+ae86 wheelF 1.2 0.6775 0.292 0.185 0.058
+ae86 wheelR -1.2 0.6725 0.292 0.185 0.065
+ae86 ref 8.5 55.5556
+ae86 refx 47 0.79 9.6 0
+# e30m3 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、roll、rollf、shift、engine_inertia、扭矩曲线按实测加速修正 ×1.02、风阻按实测极速修正 ×1.15
+e30m3 mass 1275
+e30m3 cg 1.22607 1.33893 0.5
+e30m3 inertia 374.475 2070.88 2134.93
+e30m3 dims 4.345 1.68 1.37
+e30m3 mu 0.895724 0.939792
+e30m3 mux 1.0784
+e30m3 tyre 0.139236 0.134417 0.465 0.465 0.109481 0.100253
+e30m3 spring 24000 21000
+e30m3 roll 5.2 0.55
+e30m3 aero 0.712343 0.094 0.0376
+e30m3 gears 3.72 2.4 1.77 1.26 1
+e30m3 final 3.25
+e30m3 reverse 3.534
+e30m3 red 7250
+e30m3 idle 850
+e30m3 shift 0.36
+e30m3 engineI 0.17
+e30m3 eff 0.9 1
+e30m3 turbo 0
+e30m3 torque 850 151.776 2995 205.632 4750 244.8 6750 212.122 7250 182.425 7750 116.667
+e30m3 drive 1 0
+e30m3 diff 1 40 0.25
+e30m3 vmax 0
+e30m3 steer 33.6062 19.6 3.5 0.6 0
+e30m3 rear 0.000523599 0.00610865
+e30m3 brake 1852.7 601.447 3017.66 2567.27 380
+e30m3 wheelF 1.2825 0.706 0.305 0.205 0.058
+e30m3 wheelR -1.2825 0.7165 0.305 0.205 0.058
+e30m3 ref 6.7 65.2778
+e30m3 refx 43 0.81 11 1
+# santana est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、ratio、turns、spring、roll、rollf、shift、engine_inertia、前后配重、终传、红线、风阻系数、风阻按实测极速修正 ×0.96
+santana mass 1145
+santana cg 1.0192 1.5288 0.54
+santana inertia 350.114 1765.17 1819.77
+santana dims 4.546 1.69 1.427
+santana mu 0.83688 0.90637
+santana mux 1.261
+santana tyre 0.161144 0.137018 0.51 0.51 0.125227 0.0834844
+santana spring 18000 17000
+santana roll 8 0.52
+santana aero 0.805224 0.2 0.2
+santana gears 3.455 1.944 1.286 0.969 0.8
+santana final 4.111
+santana reverse 3.167
+santana red 6000
+santana idle 850
+santana shift 0.45
+santana engineI 0.16
+santana eff 0.9 1
+santana turbo 0
+santana torque 850 89.9 2087.5 121.8 3100 145 5200 128.548 6000 110.551 6500 70.7015
+santana drive 0 0
+santana diff 0 0 0
+santana vmax 0
+santana steer 36.1178 21 3.9 0 0
+santana rear 0.0010472 0.00174533
+santana brake 1988.54 378.769 2103.21 1932 380
+santana wheelF 1.274 0.707 0.295 0.185 0.058
+santana wheelR -1.274 0.711 0.295 0.185 0.058
+santana ref 13.9 45.8333
+santana refx 46 0.75 10.29 0
+# golf2 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、spring、roll、rollf、shift、engine_inertia、风阻按实测极速修正 ×1.07
+golf2 mass 995
+golf2 cg 0.9405 1.5345 0.53
+golf2 inertia 295.157 1420.76 1464.7
+golf2 dims 3.985 1.665 1.405
+golf2 mu 0.88934 0.971319
+golf2 mux 1.0996
+golf2 tyre 0.145274 0.119438 0.48 0.48 0.112449 0.0689202
+golf2 spring 19000 16000
+golf2 roll 6 0.45
+golf2 aero 0.701412 0.1544 0.1544
+golf2 gears 3.455 2.118 1.444 1.129 0.894
+golf2 final 3.667
+golf2 reverse 3.28225
+golf2 red 6500
+golf2 idle 850
+golf2 shift 0.4
+golf2 engineI 0.15
+golf2 eff 0.9 1
+golf2 turbo 0
+golf2 torque 850 96.1 2087.5 130.2 3100 155 5500 142.371 6500 122.439 7000 78.3042
+golf2 drive 0 0
+golf2 diff 0 0 0
+golf2 vmax 0
+golf2 steer 34.1824 17.5 3.25 0 0.012
+golf2 rear 0.000872665 0.00174533
+golf2 brake 1581.08 301.158 2142.66 1801.66 380
+golf2 wheelF 1.2375 0.7135 0.29 0.185 0.052
+golf2 wheelR -1.2375 0.711 0.29 0.185 0.058
+golf2 ref 9.7 53.0556
+golf2 refx 48.3 0.81 10.5 0
+# r34 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、ratio、spring、roll、rollf、shift、turbo、engine_inertia、扭矩曲线按实测加速修正 ×1.08
+r34 mass 1635
+r34 cg 1.19925 1.46575 0.5
+r34 inertia 514.598 2843.54 2931.48
+r34 dims 4.6 1.785 1.36
+r34 mu 0.955066 1.0134
+r34 mux 1.1619
+r34 tyre 0.132088 0.1219 0.42 0.42 0.123773 0.101269
+r34 spring 36000 33000
+r34 roll 3.8 0.52
+r34 aero 0.6766 0.0398 -0.0398
+r34 gears 3.827 2.36 1.685 1.312 1 0.793
+r34 final 3.545
+r34 reverse 3.28
+r34 red 8000
+r34 idle 850
+r34 shift 0.34
+r34 engineI 0.24
+r34 eff 0.86 1
+r34 turbo 1
+r34 spool 0.6 0.42 4400
+r34 torque 850 211.347 2802.5 355.063 4400 422.694 6800 311.939 8000 268.267 8500 171.566
+r34 drive 2 3200
+r34 diff 1 60 0.45
+r34 vmax 50
+r34 steer 34.8024 15 2.7 0.75 0
+r34 rear 0 0.000698132
+r34 brake 3165.46 768.961 4290.46 3039.06 450
+r34 wheelF 1.3325 0.74 0.33 0.245 0.058
+r34 wheelR -1.3325 0.745 0.33 0.245 0.052
+r34 ref 5.5 50
+r34 refx 37.8 0.89 11.2 1
+# supra est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、ratio、roll、rollf、shift、turbo、engine_inertia、扭矩曲线按实测加速修正 ×1.18
+supra mass 1565
+supra cg 1.1985 1.3515 0.48
+supra inertia 479.45 2508.07 2585.64
+supra dims 4.515 1.81 1.275
+supra mu 1.06084 1.12616
+supra mux 1.04
+supra tyre 0.14177 0.130593 0.45 0.45 0.124314 0.101241
+supra spring 27000 24000
+supra roll 4.2 0.57
+supra aero 0.5859 0.0945 -0.0378
+supra gears 3.827 2.36 1.685 1.312 1 0.793
+supra final 3.266
+supra reverse 3.28
+supra red 6800
+supra idle 850
+supra shift 0.34
+supra engineI 0.27
+supra eff 0.9 1
+supra turbo 1
+supra spool 0.58 0.34 3200
+supra torque 850 254.585 2362.5 427.703 3600 509.17 5600 414.508 6800 356.477 7300 227.979
+supra drive 1 0
+supra diff 2 20 2.6
+supra vmax 71.1111
+supra steer 34.8613 16 3 0.75 0
+supra rear 0 0.000698132
+supra brake 2865.23 796.43 4493 2717.58 380
+supra wheelF 1.275 0.76 0.322 0.225 0.058
+supra wheelR -1.275 0.7625 0.325 0.245 0.044
+supra ref 5.5 71.1111
+supra refx 38.4 0.95 10.8 1
+# fd3s est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、assist、roll、rollf、shift、turbo、engine_inertia、风阻按实测极速修正 ×1.25
+fd3s mass 1335
+fd3s cg 1.2125 1.2125 0.45
+fd3s inertia 384.689 1941.85 2001.91
+fd3s dims 4.285 1.76 1.23
+fd3s mu 1.09444 1.13821
+fd3s mux 1.0343
+fd3s tyre 0.129972 0.129972 0.45 0.45 0.100042 0.100042
+fd3s spring 17000 16000
+fd3s roll 3.6 0.55
+fd3s aero 0.693625 0.0716 0
+fd3s gears 3.483 2.015 1.391 1 0.806
+fd3s final 4.1
+fd3s reverse 3.288
+fd3s red 8000
+fd3s idle 850
+fd3s shift 0.34
+fd3s engineI 0.13
+fd3s eff 0.9 1
+fd3s turbo 1
+fd3s spool 0.62 0.34 3000
+fd3s torque 850 147 3132.5 246.96 5000 294 6500 276.195 8000 237.528 8500 151.907
+fd3s drive 1 0
+fd3s diff 2 20 2.4
+fd3s vmax 0
+fd3s steer 35.2796 15 2.9 0.6 0
+fd3s rear 0 0.000698132
+fd3s brake 2335.24 760.834 2955.15 2770.13 380
+fd3s wheelF 1.2125 0.73 0.315 0.225 0.052
+fd3s wheelR -1.2125 0.73 0.315 0.225 0.058
+fd3s ref 5.9 69.7222
+fd3s refx 37.5 0.97 10.2 1
+# nsx est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、roll、rollf、shift、engine_inertia、风阻按实测极速修正 ×1.04
+nsx mass 1425
+nsx cg 1.4674 1.0626 0.45
+nsx inertia 413.695 1939.76 1999.75
+nsx dims 4.43 1.81 1.17
+nsx mu 1.0059 1.02238
+nsx mux 1.0935
+nsx tyre 0.129141 0.141568 0.45 0.45 0.0984514 0.123872
+nsx spring 18000 31000
+nsx roll 3.6 0.54
+nsx aero 0.578905 0.0696 0
+nsx gears 3.071 1.952 1.4 1.033 0.771
+nsx final 4.062
+nsx reverse 3.186
+nsx red 8000
+nsx idle 850
+nsx shift 0.33
+nsx engineI 0.16
+nsx eff 0.9 1
+nsx turbo 0
+nsx torque 850 182.28 3352.5 246.96 5400 294 7300 269.473 8000 231.747 8500 148.21
+nsx drive 1 0
+nsx diff 2 20 2.4
+nsx vmax 0
+nsx steer 31.2418 19.5 3.24 0 0
+nsx rear 0 0.000698132
+nsx brake 1986.83 1087.94 3303.06 2707.29 380
+nsx wheelF 1.265 0.755 0.3 0.205 0.058
+nsx wheelR -1.265 0.765 0.315 0.225 0.048
+nsx ref 6 75
+nsx refx 37.7 0.86 11.6 1
+# evo9 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、roll、rollf、shift、turbo、engine_inertia、风阻系数、扭矩曲线按实测加速修正 ×1.08
+evo9 mass 1485
+evo9 cg 1.05 1.575 0.52
+evo9 inertia 485.911 2429.79 2504.94
+evo9 dims 4.49 1.77 1.45
+evo9 mu 0.994822 1.07743
+evo9 mux 1.1158
+evo9 tyre 0.138593 0.117843 0.435 0.435 0.127856 0.0852374
+evo9 spring 26500 21000
+evo9 roll 3.6 0.48
+evo9 aero 0.756 0.063 -0.105
+evo9 gears 2.909 1.944 1.434 1.1 0.868 0.693
+evo9 final 4.583
+evo9 reverse 2.707
+evo9 red 7000
+evo9 idle 850
+evo9 shift 0.34
+evo9 engineI 0.18
+evo9 eff 0.86 1
+evo9 turbo 1
+evo9 spool 0.46 0.38 3000
+evo9 torque 850 216 2032.5 362.88 3000 432 6500 326.85 7000 281.091 7500 179.768
+evo9 drive 3 2300
+evo9 diff 1 40 0.35
+evo9 vmax 69.4444
+evo9 steer 33.045 13 2.1 0.8 0
+evo9 rear 0 0.000698132
+evo9 brake 2942.64 560.502 4426.94 3039.06 450
+evo9 wheelF 1.3125 0.7575 0.32 0.235 0.052
+evo9 wheelR -1.3125 0.7575 0.32 0.235 0.044
+evo9 ref 5.2 69.4444
+evo9 refx 37.2 0.92 11.8 1
+# p993 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、turn、ratio、brake100、roll、rollf、shift、engine_inertia、扭矩曲线按实测加速修正 ×1.02、差速器按选装机械限滑、风阻按实测极速修正 ×0.96
+p993 mass 1445
+p993 cg 1.3791 0.892896 0.47
+p993 inertia 424.489 1846.81 1903.92
+p993 dims 4.245 1.735 1.3
+p993 mu 1.11904 1.13433
+p993 mux 1.0015
+p993 tyre 0.130673 0.135449 0.465 0.435 0.0934154 0.120726
+p993 spring 24000 34000
+p993 roll 3.9 0.55
+p993 aero 0.582973 0.092 0.0368
+p993 gears 3.818 2.15 1.56 1.242 1.024 0.82
+p993 final 3.444
+p993 reverse 2.857
+p993 red 6700
+p993 idle 850
+p993 shift 0.33
+p993 engineI 0.17
+p993 eff 0.9 1
+p993 turbo 0
+p993 torque 850 208.569 3132.5 282.578 5000 336.402 6100 319.166 6700 274.482 7200 175.541
+p993 drive 1 0
+p993 diff 1 60 0.4
+p993 vmax 0
+p993 steer 27.2492 16.5 2.5 0.6 0
+p993 rear 0.000349066 0.00349066
+p993 brake 2161.76 1109.81 4085.01 3216.32 380
+p993 wheelF 1.136 0.7025 0.312 0.205 0.065
+p993 wheelR -1.136 0.722 0.32 0.245 0.048
+p993 ref 5.6 75
+p993 refx 38 0.92 11.7 1
+# r35 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、ratio、turns、roll、rollf、shift、turbo、engine_inertia、扭矩曲线按实测加速修正 ×1.02、风阻按实测极速修正 ×1.08
+r35 mass 1815
+r35 cg 1.25934 1.52066 0.49
+r35 inertia 620.268 3438.93 3545.29
+r35 dims 4.655 1.895 1.37
+r35 mu 1.02137 1.09455
+r35 mux 1.144
+r35 tyre 0.135241 0.115674 0.42 0.405 0.131291 0.0972841
+r35 spring 50000 43000
+r35 roll 2.9 0.5
+r35 aero 0.622603 -0.0426 -0.1278
+r35 gears 4.056 2.301 1.595 1.248 1.001 0.796
+r35 final 3.7
+r35 reverse 3.383
+r35 red 7000
+r35 idle 850
+r35 shift 0.12
+r35 engineI 0.24
+r35 eff 0.86 1
+r35 turbo 1
+r35 spool 0.6 0.26 3200
+r35 torque 850 265.2 2000 408 2600 530.4 3200 599.76 5200 599.76 6400 537.54 7000 464.1 7500 278.46
+r35 drive 2 4800
+r35 diff 1 80 0.45
+r35 vmax 0
+r35 steer 36.1963 15 2.5 0.8 0
+r35 rear 0 0.000698132
+r35 brake 3957.27 987.297 6174.42 5556.25 450
+r35 wheelF 1.39 0.795 0.353 0.255 0.052
+r35 wheelR -1.39 0.8 0.353 0.285 0.041
+r35 ref 3.9 86.1111
+r35 refx 36 0.96 11.4 1
+# f40 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、ratio、turns、spring、roll、rollf、shift、turbo、engine_inertia、风阻按实测极速修正 ×0.94
+f40 mass 1329
+f40 cg 1.4896 0.9604 0.44
+f40 inertia 427.296 1659.82 1711.15
+f40 dims 4.358 1.97 1.124
+f40 mu 1.18065 1.2125
+f40 mux 1.0565
+f40 tyre 0.106178 0.107681 0.42 0.405 0.0717062 0.0813384
+f40 spring 32000 46000
+f40 roll 2.6 0.5
+f40 aero 0.582291 -0.0364 -0.2184
+f40 gears 3.692 2.296 1.636 1.284 1.022
+f40 final 2.73
+f40 reverse 3.5074
+f40 red 7750
+f40 idle 850
+f40 shift 0.5
+f40 engineI 0.17
+f40 eff 0.9 1
+f40 turbo 1
+f40 spool 0.46 0.6 4000
+f40 torque 850 200 2000 270 2500 320 3000 400 3500 510 4000 577 5000 565 6000 530 7000 480 7750 415 8250 249
+f40 drive 1 0
+f40 diff 1 60 0.4
+f40 vmax 0
+f40 steer 30.7735 17.5 2.9 0 0
+f40 rear 0 0.000698132
+f40 brake 2259.32 1241.95 4649.55 4183.35 380
+f40 wheelF 1.225 0.797 0.32 0.245 0.043
+f40 wheelR -1.225 0.803 0.34 0.335 0.043
+f40 ref 4.6 89.1667
+f40 refx 37.5 1.01 11.6 0
+# v60 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、spring、roll、rollf、shift、turbo、engine_inertia、前后配重、扭矩曲线按实测加速修正 ×1.02
+v60 mass 1855
+v60 cg 1.23496 1.63704 0.55
+v60 inertia 636.203 3710.46 3825.22
+v60 dims 4.778 1.85 1.437
+v60 mu 0.940269 1.00583
+v60 mux 1.3
+v60 tyre 0.148415 0.132592 0.435 0.435 0.151727 0.114461
+v60 spring 32000 27000
+v60 roll 5.2 0.54
+v60 aero 0.6467 0.1115 0.1115
+v60 gears 5.057 3.07 2.05 1.52 1.262 1 0.792 0.661
+v60 final 3.075
+v60 reverse 3.992
+v60 red 6200
+v60 idle 850
+v60 shift 0.18
+v60 engineI 0.21
+v60 eff 0.86 1.8
+v60 turbo 1
+v60 spool 0.55 0.22 1800
+v60 torque 850 234.6 1400 316.2 1800 357 4800 357 5400 331.5 6200 270.3 6700 162.18
+v60 drive 4 2200
+v60 diff 0 0 0
+v60 vmax 50
+v60 steer 39.0204 16.6 3 0.88 0.012
+v60 rear 0 0.000698132
+v60 brake 4197.89 799.598 4741.53 3111.84 450
+v60 wheelF 1.436 0.8 0.334 0.235 0.058
+v60 wheelR -1.436 0.8 0.334 0.235 0.052
+v60 ref 6.6 50
+v60 refx 35 0.85 11 1
+# p406 est: 重心高、升力系数、转动惯量、胶料抓地（实测侧向 g 反推）、纵横抓地比（实测制动反推）、制动力分配、ratio、brake100、latg、spring、roll、rollf、shift、engine_inertia、前后配重、终传、扭矩曲线按实测加速修正 ×1.02、风阻按实测极速修正 ×1.08
+p406 mass 1510
+p406 cg 1.026 1.674 0.53
+p406 inertia 477.919 2565.97 2645.33
+p406 dims 4.555 1.765 1.396
+p406 mu 0.886948 0.968706
+p406 mux 1.1051
+p406 tyre 0.164746 0.135448 0.48 0.48 0.154002 0.0943884
+p406 spring 25000 20000
+p406 roll 6.2 0.5
+p406 aero 0.698564 0.1616 0.1616
+p406 gears 3.25 1.78 1.19 0.88 0.7
+p406 final 4.529
+p406 reverse 3.0875
+p406 red 6750
+p406 idle 850
+p406 shift 0.4
+p406 engineI 0.21
+p406 eff 0.9 1
+p406 turbo 0
+p406 torque 850 168.851 2582.5 228.766 4000 272.34 5500 247.934 6750 213.224 7250 136.364
+p406 drive 0 0
+p406 diff 0 0 0
+p406 vmax 0
+p406 steer 33.7683 16.5 3 0.75 0.012
+p406 rear 0 0.000872665
+p406 brake 2587.39 492.836 3148.56 2371.72 380
+p406 wheelF 1.35 0.75 0.312 0.205 0.052
+p406 wheelR -1.35 0.741 0.312 0.205 0.058
+p406 ref 8.2 64.4444
+p406 refx 43 0.8 11.5 1

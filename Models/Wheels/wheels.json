@@ -1,0 +1,24 @@
+{
+  "units": "m",
+  "radius": 0.32,
+  "width": 0.235,
+  "styles": [
+    "multi11",
+    "star5",
+    "wide5",
+    "cup5",
+    "wata8",
+    "twin6",
+    "twin5",
+    "twin7",
+    "volvo5",
+    "mesh",
+    "y5",
+    "steel",
+    "turbine"
+  ],
+  "caliper": [
+    "Caliper_F.glb",
+    "Caliper_R.glb"
+  ]
+}

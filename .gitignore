@@ -1,0 +1,44 @@
+# 密钥与本机环境
+config/*.env
+.venv/
+.DS_Store
+__pycache__/
+*.log
+
+# 虚幻引擎生成物
+SpeedAwakening/Binaries/
+SpeedAwakening/Intermediate/
+SpeedAwakening/Saved/
+SpeedAwakening/DerivedDataCache/
+# 每次编译自增的计数
+SpeedAwakening/Build/Mac/*.PackageVersionCounter
+
+# 安装包，用 SpeedAwakening/Scripts/package.sh 重打
+打包/
+
+# 城市流水线的本机基准，约 3 GB，用 stage3/pipeline/city.py full 重建；只留重建起点 in
+stage3/基准城市*/*
+!stage3/基准城市/in/
+
+# 检查缓存、编译出的程序、试听与走查输出
+out/
+stage3/build/check/
+stage3/build/seal_audit
+stage3/physics_test/physics_test
+
+# 验收截图，生产流程不读它们
+stage1/shots/
+stage2/shots/
+stage2/建筑验收/
+stage3/shots/
+stage3/验收/
+
+# 已被取代：旧版提示词，以及只和已移走的旧备份作比对的工具
+/重庆李子坝竞速游戏_开发提示词_v1.md
+/重庆李子坝竞速游戏_开发提示词_v2.md
+stage2/scripts/tools/instcmp.py
+stage2/scripts/tools/roadhit.py
+
+# 公开仓库不放：对话原话；Esri 卫星图（用 stage0/scripts/fetch_refs.py 重新下载）
+开发留档/用户决定.md
+stage0/reference/satellite_z17.jpg

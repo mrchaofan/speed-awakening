@@ -1,0 +1,7159 @@
+[
+ {
+  "id": "e46gtr",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "TailgateLamp",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Diffuser",
+    "parent": "BumperR"
+   },
+   {
+    "child": "GrilleL",
+    "parent": "Hood"
+   },
+   {
+    "child": "GrilleR",
+    "parent": "Hood"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "TailgateLamp": [
+    -1.18,
+    0,
+    1.05
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Diffuser": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "GrilleL": [
+    1.99,
+    0.57,
+    0.46
+   ],
+   "GrilleR": [
+    1.99,
+    -0.57,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "BMW M3 GTR Straßenversion（E46）",
+  "code": "E46",
+  "years": "2001–2002",
+  "engine": "P60B40",
+  "power": 258,
+  "torque": 365,
+  "mass": 1350,
+  "drive": "FR",
+  "L": 4.492,
+  "W": 1.88,
+  "H": 1.35,
+  "xo": 2.3310378619153673,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.3655,
+    "y": 0.804,
+    "r": 0.325,
+    "w": 0.265
+   },
+   {
+    "bump_m": 0.048,
+    "x": -1.3655,
+    "y": 0.8015,
+    "r": 0.33,
+    "w": 0.295
+   }
+  ],
+  "head": [
+   1.8877662546752814,
+   0.574795168631671,
+   0.6093119944119902
+  ],
+  "tail": [
+   -2.1377578337328944,
+   0.6614015684775272,
+   0.6971629626626206
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.3,
+   0.31,
+   0.33
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.7306560448686903,
+     0.86848384141922,
+     0.5197061896324158
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.7308033875505751,
+     -0.86848384141922,
+     0.5203911662101746
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.7285462788622206,
+     0.0,
+     0.9159252047538757
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.6255572267491991,
+     0.0,
+     0.9959456920623779
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.62,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "TailgateLamp",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Diffuser",
+   "GrilleL",
+   "GrilleR",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 217766,
+  "part_meshes": [
+   "K_e46gtr_Body",
+   "K_e46gtr_BumperF",
+   "K_e46gtr_BumperR",
+   "K_e46gtr_DoorL",
+   "K_e46gtr_DoorR",
+   "K_e46gtr_FenderL",
+   "K_e46gtr_FenderR",
+   "K_e46gtr_Floor",
+   "K_e46gtr_Glass",
+   "KG_e46gtr_Glass",
+   "K_e46gtr_WiperF",
+   "K_e46gtr_Backglass",
+   "KG_e46gtr_Backglass",
+   "K_e46gtr_WindowFL",
+   "KG_e46gtr_WindowFL",
+   "K_e46gtr_QuarterL",
+   "KG_e46gtr_QuarterL",
+   "K_e46gtr_WindowFR",
+   "KG_e46gtr_WindowFR",
+   "K_e46gtr_QuarterR",
+   "KG_e46gtr_QuarterR",
+   "K_e46gtr_Hood",
+   "K_e46gtr_LampF",
+   "KG_e46gtr_LampF",
+   "K_e46gtr_LampR",
+   "KG_e46gtr_LampR",
+   "K_e46gtr_SkirtL",
+   "K_e46gtr_SkirtR",
+   "K_e46gtr_TailgateLamp",
+   "KG_e46gtr_TailgateLamp",
+   "K_e46gtr_Trunk",
+   "K_e46gtr_Interior",
+   "K_e46gtr_Spoiler",
+   "K_e46gtr_MirrorL",
+   "K_e46gtr_MirrorR",
+   "K_e46gtr_Diffuser",
+   "K_e46gtr_GrilleL",
+   "K_e46gtr_GrilleR",
+   "K_e46gtr_Intake",
+   "K_e46gtr_DuctL",
+   "K_e46gtr_DuctR",
+   "K_e46gtr_Exhaust",
+   "K_e46gtr_Spoiler_gt",
+   "K_e46gtr_Spoiler_duck",
+   "K_e46gtr_Lip_cf",
+   "K_e46gtr_Skirt_cf",
+   "K_e46gtr_Diff_cf",
+   "K_e46gtr_Engine"
+  ]
+ },
+ {
+  "id": "ae86",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "Backglass",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WiperR",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "IntakeUpper",
+    "parent": "BumperF"
+   },
+   {
+    "child": "IntakeLower",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WiperR": [
+    -0.92,
+    0,
+    1.34
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "PopUp": [
+    0.64,
+    0,
+    0.98
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "IntakeUpper": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "IntakeLower": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Toyota Sprinter Trueno 1600 GT-APEX 3 门（前期型）",
+  "code": "AE86（E-AE86）",
+  "years": "1983–1987",
+  "engine": "4A-GEU",
+  "power": 95,
+  "torque": 149,
+  "mass": 940,
+  "drive": "FR",
+  "L": 4.205,
+  "W": 1.625,
+  "H": 1.335,
+  "xo": 2.162571428571429,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.2000000000000002,
+    "y": 0.6775,
+    "r": 0.292,
+    "w": 0.185
+   },
+   {
+    "bump_m": 0.065,
+    "x": -1.2,
+    "y": 0.6725,
+    "r": 0.292,
+    "w": 0.185
+   }
+  ],
+  "head": [
+   1.884467635043264,
+   0.48499999941954325,
+   0.7025933219478422
+  ],
+  "tail": [
+   -2.031908565383007,
+   0.537935864958815,
+   0.7023651483167132
+  ],
+  "pop": 36.0,
+  "popx": 1.6924631774522179,
+  "popz": 0.7668540356166702,
+  "color": [
+   0.8,
+   0.8,
+   0.78
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.7200727479117255,
+     0.8002628684043884,
+     0.749848484992981
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.7200164811270575,
+     -0.8002636432647705,
+     0.7540531754493713
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.7003564850943427,
+     0.0,
+     0.9313474297523499
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "PopUp",
+    "p": [
+     1.6924631774522179,
+     0.0,
+     0.7668540356166702
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -36.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.1569209082467218,
+     0.0,
+     1.225549340248108
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.62,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WiperR",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "PopUp",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "IntakeUpper",
+   "IntakeLower",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 168578,
+  "part_meshes": [
+   "K_ae86_Body",
+   "K_ae86_BumperF",
+   "K_ae86_BumperR",
+   "K_ae86_DoorL",
+   "K_ae86_DoorR",
+   "K_ae86_FenderL",
+   "K_ae86_FenderR",
+   "K_ae86_Floor",
+   "K_ae86_FuelDoor",
+   "K_ae86_Glass",
+   "KG_ae86_Glass",
+   "K_ae86_WiperF",
+   "K_ae86_Backglass",
+   "KG_ae86_Backglass",
+   "K_ae86_WiperR",
+   "K_ae86_WindowFL",
+   "KG_ae86_WindowFL",
+   "K_ae86_QuarterL",
+   "KG_ae86_QuarterL",
+   "K_ae86_WindowFR",
+   "KG_ae86_WindowFR",
+   "K_ae86_QuarterR",
+   "KG_ae86_QuarterR",
+   "K_ae86_Hood",
+   "K_ae86_LampF",
+   "KG_ae86_LampF",
+   "K_ae86_LampR",
+   "KG_ae86_LampR",
+   "K_ae86_PopUp",
+   "KG_ae86_PopUp",
+   "K_ae86_SkirtL",
+   "K_ae86_SkirtR",
+   "K_ae86_Trunk",
+   "K_ae86_Interior",
+   "K_ae86_Spoiler",
+   "K_ae86_MirrorL",
+   "K_ae86_MirrorR",
+   "K_ae86_Grille",
+   "K_ae86_IntakeUpper",
+   "K_ae86_IntakeLower",
+   "K_ae86_PlateF",
+   "K_ae86_Exhaust",
+   "K_ae86_Spoiler_gt",
+   "K_ae86_Spoiler_duck",
+   "K_ae86_Lip_cf",
+   "K_ae86_Skirt_cf",
+   "K_ae86_Diff_cf",
+   "K_ae86_Engine"
+  ]
+ },
+ {
+  "id": "e30m3",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "BMW M3（E30）2.3，欧规无催化 200 PS",
+  "code": "E30",
+  "years": "1986–1991",
+  "engine": "S14B23",
+  "power": 147,
+  "torque": 240,
+  "mass": 1200,
+  "drive": "FR",
+  "L": 4.345,
+  "W": 1.68,
+  "H": 1.37,
+  "xo": 2.302649769585253,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.2824999999999998,
+    "y": 0.706,
+    "r": 0.305,
+    "w": 0.205
+   },
+   {
+    "bump_m": 0.058,
+    "x": -1.2825,
+    "y": 0.7165,
+    "r": 0.305,
+    "w": 0.205
+   }
+  ],
+  "head": [
+   1.881241100951975,
+   0.5259013042277384,
+   0.6159789435717481
+  ],
+  "tail": [
+   -2.203088653087845,
+   0.5667596254990663,
+   0.7068773026617661
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.42,
+   0.015,
+   0.012
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.7518353130410897,
+     0.8173430562019348,
+     0.5148058533668518
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.7520978118966806,
+     -0.8173430562019348,
+     0.5146787762641907
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     1.9358927871774423,
+     0.0,
+     0.8203834295272827
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 58.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.6183544729162467,
+     0.0,
+     0.9771227836608887
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.62,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 210864,
+  "part_meshes": [
+   "K_e30m3_Body",
+   "K_e30m3_BumperF",
+   "K_e30m3_BumperR",
+   "K_e30m3_DoorL",
+   "K_e30m3_DoorR",
+   "K_e30m3_FenderL",
+   "K_e30m3_FenderR",
+   "K_e30m3_Floor",
+   "K_e30m3_FuelDoor",
+   "K_e30m3_Glass",
+   "KG_e30m3_Glass",
+   "K_e30m3_WiperF",
+   "K_e30m3_Backglass",
+   "KG_e30m3_Backglass",
+   "K_e30m3_WindowFL",
+   "KG_e30m3_WindowFL",
+   "K_e30m3_QuarterL",
+   "KG_e30m3_QuarterL",
+   "K_e30m3_WindowFR",
+   "KG_e30m3_WindowFR",
+   "K_e30m3_QuarterR",
+   "KG_e30m3_QuarterR",
+   "K_e30m3_Hood",
+   "K_e30m3_LampF",
+   "KG_e30m3_LampF",
+   "K_e30m3_LampR",
+   "KG_e30m3_LampR",
+   "K_e30m3_SkirtL",
+   "K_e30m3_SkirtR",
+   "K_e30m3_Trunk",
+   "K_e30m3_Interior",
+   "K_e30m3_Spoiler",
+   "K_e30m3_MirrorL",
+   "K_e30m3_MirrorR",
+   "K_e30m3_Grille",
+   "K_e30m3_Intake",
+   "K_e30m3_DuctL",
+   "K_e30m3_DuctR",
+   "K_e30m3_PlateF",
+   "K_e30m3_Exhaust",
+   "K_e30m3_Spoiler_gt",
+   "K_e30m3_Spoiler_duck",
+   "K_e30m3_Lip_cf",
+   "K_e30m3_Skirt_cf",
+   "K_e30m3_Diff_cf",
+   "K_e30m3_Engine"
+  ]
+ },
+ {
+  "id": "santana",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "FrontVentL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowRL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "FrontVentR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowRR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "DoorRL": [
+    -0.25,
+    1.2,
+    0.15
+   ],
+   "DoorRR": [
+    -0.25,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "FrontVentL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowRL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "FrontVentR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowRR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "上海大众 桑塔纳（普桑）1.8L 5MT，参数以 GLi 基本型为准",
+  "code": "Typ 32B（Passat B2 平台，短轴距）",
+  "years": "1985–2012",
+  "engine": "JV（化油器版）；GLi 电喷版代号未核实",
+  "power": 70,
+  "torque": 145,
+  "mass": 1070,
+  "drive": "FF",
+  "L": 4.546,
+  "W": 1.69,
+  "H": 1.427,
+  "xo": 2.368125550660793,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.274,
+    "y": 0.707,
+    "r": 0.295,
+    "w": 0.185
+   },
+   {
+    "bump_m": 0.058,
+    "x": -1.274,
+    "y": 0.711,
+    "r": 0.295,
+    "w": 0.185
+   }
+  ],
+  "head": [
+   2.028170017219018,
+   0.5855203026851158,
+   0.6385353048274175
+  ],
+  "tail": [
+   -2.246989566660964,
+   0.5676917443099684,
+   0.7326708296963971
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.55,
+   0.55,
+   0.53
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.9197818113234599,
+     0.8471823334693909,
+     0.7569430470466614
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.9196056199935039,
+     -0.8472641706466675,
+     0.7089018821716309
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "DoorRL",
+    "p": [
+     -0.19014250508279007,
+     0.8403031826019287,
+     0.960541844367981
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorRR",
+    "p": [
+     -0.18770252934426468,
+     -0.8403071165084839,
+     0.9474844932556152
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.9086831880477031,
+     0.0,
+     0.9726621508598328
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.6474390553566853,
+     0.0,
+     0.999340295791626
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.6,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "DoorRL",
+   "DoorRR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "FrontVentL",
+   "WindowFL",
+   "WindowRL",
+   "QuarterL",
+   "FrontVentR",
+   "WindowFR",
+   "WindowRR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "Intake",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 161453,
+  "part_meshes": [
+   "K_santana_Body",
+   "K_santana_BumperF",
+   "K_santana_BumperR",
+   "K_santana_DoorL",
+   "K_santana_DoorR",
+   "K_santana_DoorRL",
+   "K_santana_DoorRR",
+   "K_santana_FenderL",
+   "K_santana_FenderR",
+   "K_santana_Floor",
+   "K_santana_FuelDoor",
+   "K_santana_Glass",
+   "KG_santana_Glass",
+   "K_santana_WiperF",
+   "K_santana_Backglass",
+   "KG_santana_Backglass",
+   "K_santana_FrontVentL",
+   "KG_santana_FrontVentL",
+   "K_santana_WindowFL",
+   "KG_santana_WindowFL",
+   "K_santana_WindowRL",
+   "KG_santana_WindowRL",
+   "K_santana_QuarterL",
+   "KG_santana_QuarterL",
+   "K_santana_FrontVentR",
+   "KG_santana_FrontVentR",
+   "K_santana_WindowFR",
+   "KG_santana_WindowFR",
+   "K_santana_WindowRR",
+   "KG_santana_WindowRR",
+   "K_santana_QuarterR",
+   "KG_santana_QuarterR",
+   "K_santana_Hood",
+   "K_santana_LampF",
+   "KG_santana_LampF",
+   "K_santana_LampR",
+   "KG_santana_LampR",
+   "K_santana_SkirtL",
+   "K_santana_SkirtR",
+   "K_santana_Trunk",
+   "K_santana_Interior",
+   "K_santana_MirrorL",
+   "K_santana_MirrorR",
+   "K_santana_Grille",
+   "K_santana_Intake",
+   "K_santana_PlateF",
+   "K_santana_Exhaust",
+   "K_santana_Spoiler_gt",
+   "K_santana_Spoiler_duck",
+   "K_santana_Lip_cf",
+   "K_santana_Skirt_cf",
+   "K_santana_Diff_cf",
+   "K_santana_Engine"
+  ]
+ },
+ {
+  "id": "golf2",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "Backglass",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WiperR",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WiperR": [
+    -0.92,
+    0,
+    1.34
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Volkswagen Golf GTI Mk2 1.8 8V（112 PS，无催化，3 门）",
+  "code": "Typ 19E",
+  "years": "1984–1991",
+  "engine": "EV",
+  "power": 82,
+  "torque": 155,
+  "mass": 920,
+  "drive": "FF",
+  "L": 3.985,
+  "W": 1.665,
+  "H": 1.405,
+  "xo": 1.9599591708542714,
+  "wheels": [
+   {
+    "bump_m": 0.052000000000000005,
+    "x": 1.2375,
+    "y": 0.7135,
+    "r": 0.29,
+    "w": 0.185
+   },
+   {
+    "bump_m": 0.058,
+    "x": -1.2375,
+    "y": 0.711,
+    "r": 0.29,
+    "w": 0.185
+   }
+  ],
+  "head": [
+   1.85481648331459,
+   0.48193846971440396,
+   0.6473655246315022
+  ],
+  "tail": [
+   -1.8051359090771704,
+   0.6530665954961729,
+   0.7303558644657077
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.02,
+   0.09,
+   0.05
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.8329068207381358,
+     0.8210645914077759,
+     0.698764979839325
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.8330224537490001,
+     -0.8210716843605042,
+     0.6925168037414551
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.8171192192671886,
+     0.0,
+     0.9490824937820435
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.3575595832230458,
+     0.0,
+     1.35488760471344
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.62,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WiperR",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "Intake",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 191616,
+  "part_meshes": [
+   "K_golf2_Body",
+   "K_golf2_BumperF",
+   "K_golf2_BumperR",
+   "K_golf2_DoorL",
+   "K_golf2_DoorR",
+   "K_golf2_FenderL",
+   "K_golf2_FenderR",
+   "K_golf2_Floor",
+   "K_golf2_FuelDoor",
+   "K_golf2_Glass",
+   "KG_golf2_Glass",
+   "K_golf2_WiperF",
+   "K_golf2_Backglass",
+   "KG_golf2_Backglass",
+   "K_golf2_WiperR",
+   "K_golf2_WindowFL",
+   "KG_golf2_WindowFL",
+   "K_golf2_QuarterL",
+   "KG_golf2_QuarterL",
+   "K_golf2_WindowFR",
+   "KG_golf2_WindowFR",
+   "K_golf2_QuarterR",
+   "KG_golf2_QuarterR",
+   "K_golf2_Hood",
+   "K_golf2_LampF",
+   "KG_golf2_LampF",
+   "K_golf2_LampR",
+   "KG_golf2_LampR",
+   "K_golf2_SkirtL",
+   "K_golf2_SkirtR",
+   "K_golf2_Trunk",
+   "K_golf2_Interior",
+   "K_golf2_MirrorL",
+   "K_golf2_MirrorR",
+   "K_golf2_Grille",
+   "K_golf2_Intake",
+   "K_golf2_PlateF",
+   "K_golf2_Exhaust",
+   "K_golf2_Spoiler_gt",
+   "K_golf2_Lip_cf",
+   "K_golf2_Skirt_cf",
+   "K_golf2_Diff_cf",
+   "K_golf2_Engine"
+  ]
+ },
+ {
+  "id": "r34",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WiperR",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctLowerL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctLowerR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WiperR": [
+    -0.92,
+    0,
+    1.34
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "DuctLowerL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctLowerR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Nissan Skyline GT-R V-Spec（R34），1999 款",
+  "code": "GF-BNR34",
+  "years": "1999–2002",
+  "engine": "RB26DETT",
+  "power": 206,
+  "torque": 392,
+  "mass": 1560,
+  "drive": "AWD：ATTESA E-TS Pro 电控扭矩分配，平时偏后驱，按需向前轴分配（约 0:100～50:50）",
+  "L": 4.6,
+  "W": 1.785,
+  "H": 1.36,
+  "xo": 2.3375816993464054,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.3325,
+    "y": 0.74,
+    "r": 0.33,
+    "w": 0.245
+   },
+   {
+    "bump_m": 0.052000000000000005,
+    "x": -1.3325,
+    "y": 0.745,
+    "r": 0.33,
+    "w": 0.245
+   }
+  ],
+  "head": [
+   2.0512238602956967,
+   0.6040698610285797,
+   0.6742157514153108
+  ],
+  "tail": [
+   -2.1873286709072106,
+   0.5683178162248056,
+   0.7219403284284615
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.015,
+   0.07,
+   0.34
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.7451257057439267,
+     0.857325553894043,
+     0.5227867364883423
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.744971448923248,
+     -0.857325553894043,
+     0.5225945711135864
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.7202855892430722,
+     0.0,
+     0.9813796281814575
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.6188104800928653,
+     0.0,
+     1.0169970989227295
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.7,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WiperR",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "DuctLowerL",
+   "DuctLowerR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 197969,
+  "part_meshes": [
+   "K_r34_Body",
+   "K_r34_BumperF",
+   "K_r34_BumperR",
+   "K_r34_DoorL",
+   "K_r34_DoorR",
+   "K_r34_FenderL",
+   "KG_r34_FenderL",
+   "K_r34_FenderR",
+   "KG_r34_FenderR",
+   "K_r34_Floor",
+   "K_r34_FuelDoor",
+   "K_r34_Glass",
+   "KG_r34_Glass",
+   "K_r34_WiperF",
+   "K_r34_Backglass",
+   "KG_r34_Backglass",
+   "K_r34_WiperR",
+   "K_r34_WindowFL",
+   "KG_r34_WindowFL",
+   "K_r34_QuarterL",
+   "KG_r34_QuarterL",
+   "K_r34_WindowFR",
+   "KG_r34_WindowFR",
+   "K_r34_QuarterR",
+   "KG_r34_QuarterR",
+   "K_r34_Hood",
+   "K_r34_LampF",
+   "KG_r34_LampF",
+   "K_r34_LampR",
+   "KG_r34_LampR",
+   "K_r34_SkirtL",
+   "K_r34_SkirtR",
+   "K_r34_Trunk",
+   "K_r34_Interior",
+   "K_r34_Spoiler",
+   "K_r34_MirrorL",
+   "K_r34_MirrorR",
+   "K_r34_Grille",
+   "K_r34_Intake",
+   "K_r34_DuctL",
+   "K_r34_DuctR",
+   "K_r34_DuctLowerL",
+   "K_r34_DuctLowerR",
+   "K_r34_PlateF",
+   "K_r34_Exhaust",
+   "K_r34_Spoiler_gt",
+   "K_r34_Spoiler_duck",
+   "K_r34_Lip_cf",
+   "K_r34_Skirt_cf",
+   "K_r34_Diff_cf",
+   "K_r34_Engine"
+  ]
+ },
+ {
+  "id": "supra",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "Backglass",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Toyota Supra RZ（E-JZA80）6MT，1993-05 日规",
+  "code": "JZA80",
+  "years": "1993–2002",
+  "engine": "2JZ-GTE",
+  "power": 206,
+  "torque": 431.5,
+  "mass": 1490,
+  "drive": "FR",
+  "L": 4.515,
+  "W": 1.81,
+  "H": 1.275,
+  "xo": 2.2274667405764967,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.275,
+    "y": 0.76,
+    "r": 0.322,
+    "w": 0.225
+   },
+   {
+    "bump_m": 0.044,
+    "x": -1.275,
+    "y": 0.7625000000000001,
+    "r": 0.325,
+    "w": 0.245
+   }
+  ],
+  "head": [
+   2.013036964540899,
+   0.5702161870477328,
+   0.5959337655530679
+  ],
+  "tail": [
+   -2.0423746617679734,
+   0.5037807379904692,
+   0.764451769892626
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.62,
+   0.12,
+   0.01
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.6430509901363939,
+     0.8940514326095581,
+     0.5776419639587402
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.6428097105343431,
+     -0.8941165804862976,
+     0.5822909474372864
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.6558700418789476,
+     0.0,
+     0.915479302406311
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -0.8511890554110915,
+     0.0,
+     1.2357934713363647
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.66,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 164596,
+  "part_meshes": [
+   "K_supra_Body",
+   "K_supra_BumperF",
+   "K_supra_BumperR",
+   "K_supra_DoorL",
+   "K_supra_DoorR",
+   "K_supra_FenderL",
+   "KG_supra_FenderL",
+   "K_supra_FenderR",
+   "KG_supra_FenderR",
+   "K_supra_Floor",
+   "K_supra_FuelDoor",
+   "K_supra_Glass",
+   "KG_supra_Glass",
+   "K_supra_WiperF",
+   "K_supra_Backglass",
+   "KG_supra_Backglass",
+   "K_supra_WindowFL",
+   "KG_supra_WindowFL",
+   "K_supra_QuarterL",
+   "KG_supra_QuarterL",
+   "K_supra_WindowFR",
+   "KG_supra_WindowFR",
+   "K_supra_QuarterR",
+   "KG_supra_QuarterR",
+   "K_supra_Hood",
+   "K_supra_LampF",
+   "KG_supra_LampF",
+   "K_supra_LampR",
+   "KG_supra_LampR",
+   "K_supra_SkirtL",
+   "K_supra_SkirtR",
+   "K_supra_Trunk",
+   "K_supra_Interior",
+   "K_supra_Spoiler",
+   "K_supra_MirrorL",
+   "K_supra_MirrorR",
+   "K_supra_Intake",
+   "K_supra_DuctL",
+   "K_supra_DuctR",
+   "K_supra_PlateF",
+   "K_supra_Exhaust",
+   "K_supra_Spoiler_gt",
+   "K_supra_Spoiler_duck",
+   "K_supra_Lip_cf",
+   "K_supra_Skirt_cf",
+   "K_supra_Diff_cf",
+   "K_supra_Engine"
+  ]
+ },
+ {
+  "id": "fd3s",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "Backglass",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "PopUp": [
+    0.64,
+    0,
+    0.98
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Mazda ɛ̃fini RX-7 Type R（FD3S），1991-12 首发",
+  "code": "E-FD3S",
+  "years": "1991–2002",
+  "engine": "13B-REW",
+  "power": 188,
+  "torque": 294,
+  "mass": 1260,
+  "drive": "FR",
+  "L": 4.285,
+  "W": 1.76,
+  "H": 1.23,
+  "xo": 2.197564252336449,
+  "wheels": [
+   {
+    "bump_m": 0.052000000000000005,
+    "x": 1.2125,
+    "y": 0.73,
+    "r": 0.315,
+    "w": 0.225
+   },
+   {
+    "bump_m": 0.058,
+    "x": -1.2125,
+    "y": 0.73,
+    "r": 0.315,
+    "w": 0.225
+   }
+  ],
+  "head": [
+   1.7628976314150475,
+   0.5689999997320305,
+   0.6618127070452811
+  ],
+  "tail": [
+   -2.01202664460103,
+   0.5102067188363731,
+   0.6785290772957282
+  ],
+  "pop": 30.0,
+  "popx": 1.497984302848757,
+  "popz": 0.734903727423001,
+  "color": [
+   0.5,
+   0.36,
+   0.01
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.5201030888958509,
+     0.863773763179779,
+     0.5681315064430237
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.520009390394264,
+     -0.8638284206390381,
+     0.5479348301887512
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.5689242997570569,
+     0.0,
+     0.8411446809768677
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "PopUp",
+    "p": [
+     1.497984302848757,
+     0.0,
+     0.734903727423001
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -30.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -0.7861644110278552,
+     0.0,
+     1.216138243675232
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.66,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "WindowFR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "PopUp",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 157687,
+  "part_meshes": [
+   "K_fd3s_Body",
+   "K_fd3s_BumperF",
+   "K_fd3s_BumperR",
+   "KG_fd3s_BumperR",
+   "K_fd3s_DoorL",
+   "K_fd3s_DoorR",
+   "K_fd3s_FenderL",
+   "KG_fd3s_FenderL",
+   "K_fd3s_FenderR",
+   "KG_fd3s_FenderR",
+   "K_fd3s_Floor",
+   "K_fd3s_Glass",
+   "KG_fd3s_Glass",
+   "K_fd3s_WiperF",
+   "K_fd3s_Backglass",
+   "KG_fd3s_Backglass",
+   "K_fd3s_WindowFL",
+   "KG_fd3s_WindowFL",
+   "K_fd3s_WindowFR",
+   "KG_fd3s_WindowFR",
+   "K_fd3s_Hood",
+   "K_fd3s_LampF",
+   "KG_fd3s_LampF",
+   "K_fd3s_LampR",
+   "KG_fd3s_LampR",
+   "K_fd3s_PopUp",
+   "KG_fd3s_PopUp",
+   "K_fd3s_SkirtL",
+   "K_fd3s_SkirtR",
+   "K_fd3s_Trunk",
+   "K_fd3s_Interior",
+   "K_fd3s_Spoiler",
+   "K_fd3s_MirrorL",
+   "K_fd3s_MirrorR",
+   "K_fd3s_Intake",
+   "K_fd3s_DuctL",
+   "K_fd3s_DuctR",
+   "K_fd3s_PlateF",
+   "K_fd3s_Exhaust",
+   "K_fd3s_Spoiler_gt",
+   "K_fd3s_Spoiler_duck",
+   "K_fd3s_Lip_cf",
+   "K_fd3s_Skirt_cf",
+   "K_fd3s_Diff_cf",
+   "K_fd3s_Engine"
+  ]
+ },
+ {
+  "id": "nsx",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "Intake"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "PopUp": [
+    0.64,
+    0,
+    0.98
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Honda NSX（E-NA1）5MT，1990-09 日规",
+  "code": "NA1",
+  "years": "1990–1997",
+  "engine": "C30A",
+  "power": 206,
+  "torque": 294,
+  "mass": 1350,
+  "drive": "MR",
+  "L": 4.43,
+  "W": 1.81,
+  "H": 1.17,
+  "xo": 2.235045248868778,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.2650000000000001,
+    "y": 0.755,
+    "r": 0.3,
+    "w": 0.205
+   },
+   {
+    "bump_m": 0.048,
+    "x": -1.265,
+    "y": 0.765,
+    "r": 0.315,
+    "w": 0.225
+   }
+  ],
+  "head": [
+   1.8595678280730001,
+   0.554999997958105,
+   0.6568788098841065
+  ],
+  "tail": [
+   -2.067891147970182,
+   0.4555193554922642,
+   0.6789829064095461
+  ],
+  "pop": 28.0,
+  "popx": 1.584661638534755,
+  "popz": 0.71482499340076,
+  "color": [
+   0.45,
+   0.012,
+   0.01
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.8747379237386439,
+     0.8819839954376221,
+     0.5240002870559692
+    ],
+    "axis": [
+     0.0,
+     -0.05491700075713547,
+     0.9984909228570086
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.8752219134542201,
+     -0.8820420503616333,
+     0.5077897906303406
+    ],
+    "axis": [
+     0.0,
+     0.05491700075713547,
+     0.9984909228570086
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.902208750841305,
+     0.0,
+     0.7936152815818787
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "PopUp",
+    "p": [
+     1.584661638534755,
+     0.0,
+     0.71482499340076
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -28.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.1185032671716955,
+     0.0,
+     0.8886694312095642
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.65,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "WindowFR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "PopUp",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 191620,
+  "part_meshes": [
+   "K_nsx_Body",
+   "KG_nsx_Body",
+   "K_nsx_BumperF",
+   "K_nsx_BumperR",
+   "K_nsx_DoorL",
+   "K_nsx_DoorR",
+   "K_nsx_FenderL",
+   "K_nsx_FenderR",
+   "K_nsx_Floor",
+   "K_nsx_Glass",
+   "KG_nsx_Glass",
+   "K_nsx_WiperF",
+   "K_nsx_Backglass",
+   "KG_nsx_Backglass",
+   "K_nsx_WindowFL",
+   "KG_nsx_WindowFL",
+   "K_nsx_WindowFR",
+   "KG_nsx_WindowFR",
+   "K_nsx_Hood",
+   "K_nsx_LampF",
+   "KG_nsx_LampF",
+   "K_nsx_LampR",
+   "KG_nsx_LampR",
+   "K_nsx_PopUp",
+   "KG_nsx_PopUp",
+   "K_nsx_SkirtL",
+   "K_nsx_SkirtR",
+   "K_nsx_Trunk",
+   "K_nsx_Interior",
+   "K_nsx_Spoiler",
+   "KG_nsx_Spoiler",
+   "K_nsx_MirrorL",
+   "K_nsx_MirrorR",
+   "K_nsx_Intake",
+   "K_nsx_DuctL",
+   "K_nsx_DuctR",
+   "K_nsx_PlateF",
+   "K_nsx_Exhaust",
+   "K_nsx_Spoiler_gt",
+   "K_nsx_Spoiler_duck",
+   "K_nsx_Lip_cf",
+   "K_nsx_Skirt_cf",
+   "K_nsx_Diff_cf",
+   "K_nsx_Engine"
+  ]
+ },
+ {
+  "id": "evo9",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowRL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "RearVentL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowRR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "RearVentR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "IntakeUpper",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intercooler",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "DoorRL": [
+    -0.25,
+    1.2,
+    0.15
+   ],
+   "DoorRR": [
+    -0.25,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowRL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "RearVentL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowRR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "RearVentR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "IntakeUpper": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "Intercooler": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.19,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Mitsubishi Lancer Evolution IX GSR 6MT，2005-03 日规",
+  "code": "GH-CT9A",
+  "years": "2005–2007",
+  "engine": "4G63（MIVEC，涡轮）",
+  "power": 206,
+  "torque": 400,
+  "mass": 1410,
+  "drive": "AWD：全时四驱，ACD 电控中央差速器（基准 50:50，锁止力可调）",
+  "L": 4.49,
+  "W": 1.77,
+  "H": 1.45,
+  "xo": 2.25,
+  "wheels": [
+   {
+    "bump_m": 0.052000000000000005,
+    "x": 1.3125,
+    "y": 0.7575000000000001,
+    "r": 0.32,
+    "w": 0.235
+   },
+   {
+    "bump_m": 0.044,
+    "x": -1.3125,
+    "y": 0.7575000000000001,
+    "r": 0.32,
+    "w": 0.235
+   }
+  ],
+  "head": [
+   1.911322284156495,
+   0.644021215469631,
+   0.6524487848127316
+  ],
+  "tail": [
+   -2.0258273009608194,
+   0.7125655342157999,
+   0.8364812472130357
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.78,
+   0.78,
+   0.77
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.8488912582397461,
+     0.8756977915763855,
+     0.5300800204277039
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.8487768173217773,
+     -0.8756977915763855,
+     0.5297754406929016
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "DoorRL",
+    "p": [
+     -0.12302017211914062,
+     0.8720401525497437,
+     0.5451840162277222
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorRR",
+    "p": [
+     -0.12190985679626465,
+     -0.8720401525497437,
+     0.5467263460159302
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     1.0088839530944824,
+     0.0,
+     0.959435760974884
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.6991581916809082,
+     0.0,
+     1.0627633333206177
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.68,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "DoorRL",
+   "DoorRR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "WindowRL",
+   "RearVentL",
+   "WindowFR",
+   "WindowRR",
+   "RearVentR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "IntakeUpper",
+   "Intercooler",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 206352,
+  "part_meshes": [
+   "K_evo9_Body",
+   "K_evo9_BumperF",
+   "K_evo9_BumperR",
+   "K_evo9_DoorL",
+   "K_evo9_DoorR",
+   "K_evo9_DoorRL",
+   "K_evo9_DoorRR",
+   "K_evo9_FenderL",
+   "KG_evo9_FenderL",
+   "K_evo9_FenderR",
+   "KG_evo9_FenderR",
+   "K_evo9_Floor",
+   "K_evo9_Glass",
+   "KG_evo9_Glass",
+   "K_evo9_WiperF",
+   "K_evo9_Backglass",
+   "KG_evo9_Backglass",
+   "K_evo9_WindowFL",
+   "KG_evo9_WindowFL",
+   "K_evo9_WindowRL",
+   "KG_evo9_WindowRL",
+   "K_evo9_RearVentL",
+   "KG_evo9_RearVentL",
+   "K_evo9_WindowFR",
+   "KG_evo9_WindowFR",
+   "K_evo9_WindowRR",
+   "KG_evo9_WindowRR",
+   "K_evo9_RearVentR",
+   "KG_evo9_RearVentR",
+   "K_evo9_Hood",
+   "K_evo9_LampF",
+   "KG_evo9_LampF",
+   "K_evo9_LampR",
+   "KG_evo9_LampR",
+   "K_evo9_SkirtL",
+   "K_evo9_SkirtR",
+   "K_evo9_Trunk",
+   "K_evo9_Interior",
+   "K_evo9_Spoiler",
+   "K_evo9_MirrorL",
+   "K_evo9_MirrorR",
+   "K_evo9_Grille",
+   "K_evo9_IntakeUpper",
+   "K_evo9_Intercooler",
+   "K_evo9_DuctL",
+   "K_evo9_DuctR",
+   "K_evo9_PlateF",
+   "K_evo9_Exhaust",
+   "K_evo9_Spoiler_gt",
+   "K_evo9_Spoiler_duck",
+   "K_evo9_Lip_cf",
+   "K_evo9_Skirt_cf",
+   "K_evo9_Diff_cf",
+   "K_evo9_Engine"
+  ]
+ },
+ {
+  "id": "p993",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "FrontVentL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "FrontVentR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "FrontVentL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "FrontVentR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Porsche 911 Carrera（993）Coupé 3.6 后驱 6MT，1994 款欧规",
+  "code": "993",
+  "years": "1993–1998",
+  "engine": "M64/05",
+  "power": 200,
+  "torque": 330,
+  "mass": 1370,
+  "drive": "RR",
+  "L": 4.245,
+  "W": 1.735,
+  "H": 1.3,
+  "xo": 2.2201149764150943,
+  "wheels": [
+   {
+    "bump_m": 0.065,
+    "x": 1.1360000000000001,
+    "y": 0.7025,
+    "r": 0.312,
+    "w": 0.205
+   },
+   {
+    "bump_m": 0.048,
+    "x": -1.136,
+    "y": 0.722,
+    "r": 0.32,
+    "w": 0.245
+   }
+  ],
+  "head": [
+   1.755498613206774,
+   0.6422140380497631,
+   0.6961168649798275
+  ],
+  "tail": [
+   -1.9282181906946614,
+   0.6044628167710397,
+   0.5523839718204214
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.4,
+   0.42,
+   0.45
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.6557905373483335,
+     0.8199663162231445,
+     0.6973937749862671
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.6557030377298032,
+     -0.8199405670166016,
+     0.6841797232627869
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.594918459406439,
+     0.0,
+     0.9155651926994324
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.4371925892919863,
+     0.0,
+     0.9669908285140991
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.66,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "FrontVentL",
+   "WindowFL",
+   "QuarterL",
+   "FrontVentR",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "MirrorL",
+   "MirrorR",
+   "Intake",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 177030,
+  "part_meshes": [
+   "K_p993_Body",
+   "K_p993_BumperF",
+   "K_p993_BumperR",
+   "K_p993_DoorL",
+   "K_p993_DoorR",
+   "K_p993_FenderL",
+   "KG_p993_FenderL",
+   "K_p993_FenderR",
+   "KG_p993_FenderR",
+   "K_p993_Floor",
+   "K_p993_Glass",
+   "KG_p993_Glass",
+   "K_p993_WiperF",
+   "K_p993_Backglass",
+   "KG_p993_Backglass",
+   "K_p993_FrontVentL",
+   "KG_p993_FrontVentL",
+   "K_p993_WindowFL",
+   "KG_p993_WindowFL",
+   "K_p993_QuarterL",
+   "KG_p993_QuarterL",
+   "K_p993_FrontVentR",
+   "KG_p993_FrontVentR",
+   "K_p993_WindowFR",
+   "KG_p993_WindowFR",
+   "K_p993_QuarterR",
+   "KG_p993_QuarterR",
+   "K_p993_Hood",
+   "K_p993_LampF",
+   "KG_p993_LampF",
+   "K_p993_LampR",
+   "KG_p993_LampR",
+   "K_p993_SkirtL",
+   "K_p993_SkirtR",
+   "K_p993_Trunk",
+   "K_p993_Interior",
+   "K_p993_MirrorL",
+   "K_p993_MirrorR",
+   "K_p993_Intake",
+   "K_p993_PlateF",
+   "K_p993_Exhaust",
+   "K_p993_Spoiler_gt",
+   "K_p993_Spoiler_duck",
+   "K_p993_Lip_cf",
+   "K_p993_Skirt_cf",
+   "K_p993_Diff_cf",
+   "K_p993_Engine"
+  ]
+ },
+ {
+  "id": "r35",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Diffuser",
+    "parent": "BumperR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Diffuser": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Nissan GT-R（R35）首发版，2007-12 日规",
+  "code": "CBA-R35",
+  "years": "2007–2010",
+  "engine": "VR38DETT",
+  "power": 353,
+  "torque": 588,
+  "mass": 1740,
+  "drive": "AWD：ATTESA E-TS 电控，后置变速驱动桥，平时偏后驱、按需向前轴分配（约 0:100～50:50）",
+  "L": 4.655,
+  "W": 1.895,
+  "H": 1.37,
+  "xo": 2.362537634408602,
+  "wheels": [
+   {
+    "bump_m": 0.052000000000000005,
+    "x": 1.3900000000000001,
+    "y": 0.795,
+    "r": 0.353,
+    "w": 0.255
+   },
+   {
+    "bump_m": 0.041,
+    "x": -1.39,
+    "y": 0.8,
+    "r": 0.353,
+    "w": 0.285
+   }
+  ],
+  "head": [
+   1.973121493178907,
+   0.7260203760362296,
+   0.6851233464052683
+  ],
+  "tail": [
+   -2.1460725288423435,
+   0.5784278085276184,
+   0.8521542909837909
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.24,
+   0.25,
+   0.27
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.6817474245666175,
+     0.9063003063201904,
+     0.7920818328857422
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.6821784853576331,
+     -0.9062891602516174,
+     0.7940071821212769
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.7426867365478187,
+     0.0,
+     0.9971166849136353
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.541637909448275,
+     0.0,
+     1.0727200508117676
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.72,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "QuarterL",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Diffuser",
+   "Grille",
+   "Intake",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 178018,
+  "part_meshes": [
+   "K_r35_Body",
+   "K_r35_BumperF",
+   "KG_r35_BumperF",
+   "K_r35_BumperR",
+   "K_r35_DoorL",
+   "K_r35_DoorR",
+   "K_r35_FenderL",
+   "K_r35_FenderR",
+   "K_r35_Floor",
+   "K_r35_FuelDoor",
+   "K_r35_Glass",
+   "KG_r35_Glass",
+   "K_r35_WiperF",
+   "K_r35_Backglass",
+   "KG_r35_Backglass",
+   "K_r35_WindowFL",
+   "KG_r35_WindowFL",
+   "K_r35_QuarterL",
+   "KG_r35_QuarterL",
+   "K_r35_WindowFR",
+   "KG_r35_WindowFR",
+   "K_r35_QuarterR",
+   "KG_r35_QuarterR",
+   "K_r35_Hood",
+   "K_r35_LampF",
+   "KG_r35_LampF",
+   "K_r35_LampR",
+   "KG_r35_LampR",
+   "K_r35_SkirtL",
+   "K_r35_SkirtR",
+   "K_r35_Trunk",
+   "K_r35_Interior",
+   "K_r35_Spoiler",
+   "KG_r35_Spoiler",
+   "K_r35_MirrorL",
+   "K_r35_MirrorR",
+   "K_r35_Diffuser",
+   "K_r35_Grille",
+   "K_r35_Intake",
+   "K_r35_PlateF",
+   "K_r35_Exhaust",
+   "K_r35_Spoiler_gt",
+   "K_r35_Spoiler_duck",
+   "K_r35_Lip_cf",
+   "K_r35_Skirt_cf",
+   "K_r35_Diff_cf",
+   "K_r35_Engine"
+  ]
+ },
+ {
+  "id": "f40",
+  "links": [
+   {
+    "child": "FuelDoorL",
+    "parent": "Trunk"
+   },
+   {
+    "child": "FuelDoorR",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "Backglass",
+    "parent": "Trunk"
+   },
+   {
+    "child": "FrontVentL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "FrontVentR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "LampF",
+    "parent": "Hood"
+   },
+   {
+    "child": "LampR",
+    "parent": "Trunk"
+   },
+   {
+    "child": "PopUp",
+    "parent": "Hood"
+   },
+   {
+    "child": "Reflector",
+    "parent": "BumperR"
+   },
+   {
+    "child": "Spoiler",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoorL": [
+    -0.51,
+    0.87,
+    1.08
+   ],
+   "FuelDoorR": [
+    -0.51,
+    -0.87,
+    1.08
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "FrontVentL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "FrontVentR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "PopUp": [
+    0.64,
+    0,
+    0.98
+   ],
+   "Reflector": [
+    -1.4,
+    0,
+    0.48
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Spoiler": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Ferrari F40（欧规）",
+  "code": "F120",
+  "years": "1987–1992",
+  "engine": "F120A",
+  "power": 352,
+  "torque": 577,
+  "mass": 1254,
+  "drive": "MR",
+  "L": 4.358,
+  "W": 1.97,
+  "H": 1.124,
+  "xo": 2.146440229885057,
+  "wheels": [
+   {
+    "bump_m": 0.043000000000000003,
+    "x": 1.225,
+    "y": 0.797,
+    "r": 0.32,
+    "w": 0.245
+   },
+   {
+    "bump_m": 0.043000000000000003,
+    "x": -1.225,
+    "y": 0.803,
+    "r": 0.34,
+    "w": 0.335
+   }
+  ],
+  "head": [
+   1.907222559091899,
+   0.6672999948742221,
+   0.536964683512154
+  ],
+  "tail": [
+   -2.086217951036738,
+   0.7517803824097685,
+   0.6645352810412885
+  ],
+  "pop": 32.0,
+  "popx": 1.6666125791762347,
+  "popz": 0.6123342313699942,
+  "color": [
+   0.5,
+   0.01,
+   0.008
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.8063002009468523,
+     0.9513431787490845,
+     0.6040244698524475
+    ],
+    "axis": [
+     0.0,
+     -0.05491700075713547,
+     0.9984909228570086
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.8064206023292986,
+     -0.9513664245605469,
+     0.6284605264663696
+    ],
+    "axis": [
+     0.0,
+     0.05491700075713547,
+     0.9984909228570086
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     2.161559770114943,
+     0.0,
+     0.35
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 51.0
+   },
+   {
+    "name": "PopUp",
+    "p": [
+     1.6666125791762347,
+     0.0,
+     0.6123342313699942
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -32.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -2.1524402298850567,
+     0.0,
+     0.446
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -48.0
+   }
+  ],
+  "rr": 0.69,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "Floor",
+   "FuelDoorL",
+   "FuelDoorR",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "FrontVentL",
+   "WindowFL",
+   "QuarterL",
+   "FrontVentR",
+   "WindowFR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "PopUp",
+   "Reflector",
+   "SkirtL",
+   "SkirtR",
+   "Trunk",
+   "Interior",
+   "Spoiler",
+   "MirrorL",
+   "MirrorR",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 200060,
+  "part_meshes": [
+   "K_f40_Body",
+   "K_f40_BumperF",
+   "K_f40_BumperR",
+   "K_f40_DoorL",
+   "K_f40_DoorR",
+   "K_f40_Floor",
+   "K_f40_FuelDoorL",
+   "K_f40_FuelDoorR",
+   "K_f40_Glass",
+   "KG_f40_Glass",
+   "K_f40_WiperF",
+   "K_f40_Backglass",
+   "KG_f40_Backglass",
+   "K_f40_FrontVentL",
+   "KG_f40_FrontVentL",
+   "K_f40_WindowFL",
+   "KG_f40_WindowFL",
+   "K_f40_QuarterL",
+   "KG_f40_QuarterL",
+   "K_f40_FrontVentR",
+   "KG_f40_FrontVentR",
+   "K_f40_WindowFR",
+   "KG_f40_WindowFR",
+   "K_f40_QuarterR",
+   "KG_f40_QuarterR",
+   "K_f40_Hood",
+   "KG_f40_Hood",
+   "K_f40_LampF",
+   "KG_f40_LampF",
+   "K_f40_LampR",
+   "KG_f40_LampR",
+   "K_f40_PopUp",
+   "KG_f40_PopUp",
+   "K_f40_Reflector",
+   "KG_f40_Reflector",
+   "K_f40_SkirtL",
+   "K_f40_SkirtR",
+   "K_f40_Trunk",
+   "K_f40_Interior",
+   "K_f40_Spoiler",
+   "K_f40_MirrorL",
+   "K_f40_MirrorR",
+   "K_f40_Intake",
+   "K_f40_DuctL",
+   "K_f40_DuctR",
+   "K_f40_PlateF",
+   "K_f40_Exhaust",
+   "K_f40_Spoiler_gt",
+   "K_f40_Spoiler_duck",
+   "K_f40_Lip_cf",
+   "K_f40_Skirt_cf",
+   "K_f40_Diff_cf",
+   "K_f40_Engine"
+  ]
+ },
+ {
+  "id": "v60",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "Backglass",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WiperR",
+    "parent": "Trunk"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowRL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "RearVentL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowRR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "RearVentR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "TailgateLamp",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctL",
+    "parent": "BumperF"
+   },
+   {
+    "child": "DuctR",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "DoorRL": [
+    -0.25,
+    1.2,
+    0.15
+   ],
+   "DoorRR": [
+    -0.25,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WiperR": [
+    -0.92,
+    0,
+    1.34
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowRL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "RearVentL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "QuarterL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowRR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "RearVentR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "QuarterR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "TailgateLamp": [
+    -1.18,
+    0,
+    1.05
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "DuctL": [
+    1.99,
+    0.57,
+    -0.02
+   ],
+   "DuctR": [
+    1.99,
+    -0.57,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Volvo V60 B5 AWD 轻混（第二代，SPA 平台，2022 年改款后外形）",
+  "code": "225",
+  "years": "2018–今",
+  "engine": "B420T2",
+  "power": 184,
+  "torque": 350,
+  "mass": 1850,
+  "drive": "AWD：电控多片离合，平时以前轮为主，按需向后轴分配",
+  "L": 4.778,
+  "W": 1.85,
+  "H": 1.437,
+  "xo": 2.487,
+  "wheels": [
+   {
+    "bump_m": 0.058,
+    "x": 1.436,
+    "y": 0.8,
+    "r": 0.334,
+    "w": 0.235
+   },
+   {
+    "bump_m": 0.052000000000000005,
+    "x": -1.4360000000000002,
+    "y": 0.8,
+    "r": 0.334,
+    "w": 0.235
+   }
+  ],
+  "head": [
+   2.02129142976971,
+   0.7446254774941437,
+   0.7231195669772628
+  ],
+  "tail": [
+   -2.1764738187026462,
+   0.7292363289292055,
+   0.9358430263858902
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.55,
+   0.56,
+   0.56
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.8459312801361083,
+     0.9054593443870544,
+     0.8110433220863342
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.8459672813415526,
+     -0.9053694605827332,
+     0.7926533222198486
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "DoorRL",
+    "p": [
+     -0.2156221981048585,
+     0.9038245677947998,
+     0.7519032955169678
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorRR",
+    "p": [
+     -0.21560121726989756,
+     -0.9038245677947998,
+     0.7541954517364502
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.8439395313262938,
+     0.0,
+     1.0043703317642212
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.835466694355011,
+     0.0,
+     1.3726928234100342
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.66,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "DoorRL",
+   "DoorRR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WiperR",
+   "WindowFL",
+   "WindowRL",
+   "RearVentL",
+   "QuarterL",
+   "WindowFR",
+   "WindowRR",
+   "RearVentR",
+   "QuarterR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "TailgateLamp",
+   "Trunk",
+   "Interior",
+   "Grille",
+   "Intake",
+   "DuctL",
+   "DuctR",
+   "PlateF",
+   "MirrorL",
+   "MirrorR",
+   "Spoiler_gt",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 224724,
+  "part_meshes": [
+   "K_v60_Body",
+   "K_v60_BumperF",
+   "K_v60_BumperR",
+   "KG_v60_BumperR",
+   "K_v60_DoorL",
+   "K_v60_DoorR",
+   "K_v60_DoorRL",
+   "K_v60_DoorRR",
+   "K_v60_FenderL",
+   "K_v60_FenderR",
+   "K_v60_Floor",
+   "K_v60_FuelDoor",
+   "K_v60_Glass",
+   "KG_v60_Glass",
+   "K_v60_WiperF",
+   "K_v60_Backglass",
+   "KG_v60_Backglass",
+   "K_v60_WiperR",
+   "K_v60_WindowFL",
+   "KG_v60_WindowFL",
+   "K_v60_WindowRL",
+   "KG_v60_WindowRL",
+   "K_v60_RearVentL",
+   "KG_v60_RearVentL",
+   "K_v60_QuarterL",
+   "KG_v60_QuarterL",
+   "K_v60_WindowFR",
+   "KG_v60_WindowFR",
+   "K_v60_WindowRR",
+   "KG_v60_WindowRR",
+   "K_v60_RearVentR",
+   "KG_v60_RearVentR",
+   "K_v60_QuarterR",
+   "KG_v60_QuarterR",
+   "K_v60_Hood",
+   "K_v60_LampF",
+   "KG_v60_LampF",
+   "K_v60_LampR",
+   "KG_v60_LampR",
+   "K_v60_SkirtL",
+   "K_v60_SkirtR",
+   "K_v60_TailgateLamp",
+   "KG_v60_TailgateLamp",
+   "K_v60_Trunk",
+   "K_v60_Interior",
+   "K_v60_Grille",
+   "K_v60_Intake",
+   "K_v60_DuctL",
+   "K_v60_DuctR",
+   "K_v60_PlateF",
+   "K_v60_MirrorL",
+   "K_v60_MirrorR",
+   "K_v60_Spoiler_gt",
+   "K_v60_Lip_cf",
+   "K_v60_Skirt_cf",
+   "K_v60_Diff_cf",
+   "K_v60_Engine"
+  ]
+ },
+ {
+  "id": "p406",
+  "links": [
+   {
+    "child": "WiperF",
+    "parent": "Body"
+   },
+   {
+    "child": "WindowFL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "WindowRL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "RearVentL",
+    "parent": "DoorRL"
+   },
+   {
+    "child": "WindowFR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "WindowRR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "RearVentR",
+    "parent": "DoorRR"
+   },
+   {
+    "child": "TailgateLamp",
+    "parent": "Trunk"
+   },
+   {
+    "child": "MirrorL",
+    "parent": "DoorL"
+   },
+   {
+    "child": "MirrorR",
+    "parent": "DoorR"
+   },
+   {
+    "child": "Grille",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Intake",
+    "parent": "BumperF"
+   },
+   {
+    "child": "PlateF",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Exhaust",
+    "parent": "Floor"
+   },
+   {
+    "child": "Spoiler_gt",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Spoiler_duck",
+    "parent": "Trunk"
+   },
+   {
+    "child": "Lip_cf",
+    "parent": "BumperF"
+   },
+   {
+    "child": "Diff_cf",
+    "parent": "BumperR"
+   }
+  ],
+  "explode": {
+   "Body": [
+    0,
+    0,
+    0.63
+   ],
+   "BumperF": [
+    1.25,
+    0,
+    0.09
+   ],
+   "BumperR": [
+    -1.21,
+    0,
+    0.09
+   ],
+   "DoorL": [
+    0.11,
+    1.2,
+    0.15
+   ],
+   "DoorR": [
+    0.11,
+    -1.2,
+    0.15
+   ],
+   "DoorRL": [
+    -0.25,
+    1.2,
+    0.15
+   ],
+   "DoorRR": [
+    -0.25,
+    -1.2,
+    0.15
+   ],
+   "FenderL": [
+    0.48,
+    0.82,
+    0.38
+   ],
+   "FenderR": [
+    0.48,
+    -0.82,
+    0.38
+   ],
+   "Floor": [
+    0,
+    0,
+    0
+   ],
+   "FuelDoor": [
+    -0.35,
+    -0.95,
+    0.87
+   ],
+   "Glass": [
+    0.4,
+    0,
+    1.62
+   ],
+   "WiperF": [
+    0.69,
+    0.06,
+    1.25
+   ],
+   "Backglass": [
+    -0.55,
+    0,
+    1.63
+   ],
+   "WindowFL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowRL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "RearVentL": [
+    0,
+    1.44,
+    0.82
+   ],
+   "WindowFR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "WindowRR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "RearVentR": [
+    0,
+    -1.44,
+    0.82
+   ],
+   "Hood": [
+    0.34,
+    0,
+    1.35
+   ],
+   "LampF": [
+    0.98,
+    0,
+    0.83
+   ],
+   "LampR": [
+    -0.92,
+    0,
+    0.82
+   ],
+   "SkirtL": [
+    0,
+    0.86,
+    -0.1
+   ],
+   "SkirtR": [
+    0,
+    -0.86,
+    -0.1
+   ],
+   "TailgateLamp": [
+    -1.18,
+    0,
+    1.05
+   ],
+   "Trunk": [
+    -0.46,
+    0,
+    1.28
+   ],
+   "Interior": [
+    0,
+    0,
+    0.11
+   ],
+   "MirrorL": [
+    0.32,
+    1.81,
+    0.56
+   ],
+   "MirrorR": [
+    0.32,
+    -1.81,
+    0.56
+   ],
+   "Grille": [
+    1.99,
+    0.0,
+    0.46
+   ],
+   "Intake": [
+    1.99,
+    0.0,
+    -0.02
+   ],
+   "PlateF": [
+    2.6,
+    0.0,
+    0.09
+   ],
+   "Exhaust": [
+    -0.75,
+    0,
+    -0.09
+   ],
+   "Spoiler_gt": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Spoiler_duck": [
+    -0.85,
+    0,
+    1.6
+   ],
+   "Lip_cf": [
+    1.59,
+    0,
+    -0.05
+   ],
+   "Skirt_cf": [
+    0,
+    0,
+    -0.15
+   ],
+   "Diff_cf": [
+    -1.59,
+    0,
+    -0.05
+   ],
+   "Engine": [
+    0.1,
+    0,
+    0.39
+   ]
+  },
+  "name": "Peugeot 406 3.0 V6 24V 四门轿车（Phase 1）5MT",
+  "code": "8B",
+  "years": "1995–1999",
+  "engine": "ES9J4（XFZ）",
+  "power": 140,
+  "torque": 267,
+  "mass": 1435,
+  "drive": "FF",
+  "L": 4.555,
+  "W": 1.765,
+  "H": 1.396,
+  "xo": 2.312538461538461,
+  "wheels": [
+   {
+    "bump_m": 0.052000000000000005,
+    "x": 1.35,
+    "y": 0.75,
+    "r": 0.312,
+    "w": 0.205
+   },
+   {
+    "bump_m": 0.058,
+    "x": -1.35,
+    "y": 0.741,
+    "r": 0.312,
+    "w": 0.205
+   }
+  ],
+  "head": [
+   2.0332711054810644,
+   0.5447293581580175,
+   0.5810629937220184
+  ],
+  "tail": [
+   -2.1159867621658925,
+   0.6267104950659148,
+   0.8016719458811258
+  ],
+  "pop": 0,
+  "popx": 0,
+  "popz": 0.0,
+  "color": [
+   0.03,
+   0.07,
+   0.16
+  ],
+  "hinges": [
+   {
+    "name": "DoorL",
+    "p": [
+     0.9263734056032624,
+     0.8822186589241028,
+     0.8039701581001282
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorR",
+    "p": [
+     0.9263972474611726,
+     -0.882222592830658,
+     0.8018667101860046
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "DoorRL",
+    "p": [
+     -0.16198738083472586,
+     0.8825675845146179,
+     0.9036849737167358
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": -62.0
+   },
+   {
+    "name": "DoorRR",
+    "p": [
+     -0.1615501211606536,
+     -0.8824807405471802,
+     0.924231767654419
+    ],
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "deg": 62.0
+   },
+   {
+    "name": "Hood",
+    "p": [
+     0.9391528798616853,
+     0.0,
+     0.9575637578964233
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": -55.0
+   },
+   {
+    "name": "Trunk",
+    "p": [
+     -1.6535146997891936,
+     0.0,
+     1.0439345836639404
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "deg": 62.0
+   }
+  ],
+  "rr": 0.62,
+  "parts": [
+   "Body",
+   "BumperF",
+   "BumperR",
+   "DoorL",
+   "DoorR",
+   "DoorRL",
+   "DoorRR",
+   "FenderL",
+   "FenderR",
+   "Floor",
+   "FuelDoor",
+   "Glass",
+   "WiperF",
+   "Backglass",
+   "WindowFL",
+   "WindowRL",
+   "RearVentL",
+   "WindowFR",
+   "WindowRR",
+   "RearVentR",
+   "Hood",
+   "LampF",
+   "LampR",
+   "SkirtL",
+   "SkirtR",
+   "TailgateLamp",
+   "Trunk",
+   "Interior",
+   "MirrorL",
+   "MirrorR",
+   "Grille",
+   "Intake",
+   "PlateF",
+   "Exhaust",
+   "Spoiler_gt",
+   "Spoiler_duck",
+   "Lip_cf",
+   "Skirt_cf",
+   "Diff_cf",
+   "Engine"
+  ],
+  "tris": 174455,
+  "part_meshes": [
+   "K_p406_Body",
+   "K_p406_BumperF",
+   "K_p406_BumperR",
+   "K_p406_DoorL",
+   "K_p406_DoorR",
+   "K_p406_DoorRL",
+   "K_p406_DoorRR",
+   "K_p406_FenderL",
+   "KG_p406_FenderL",
+   "K_p406_FenderR",
+   "KG_p406_FenderR",
+   "K_p406_Floor",
+   "K_p406_FuelDoor",
+   "K_p406_Glass",
+   "KG_p406_Glass",
+   "K_p406_WiperF",
+   "K_p406_Backglass",
+   "KG_p406_Backglass",
+   "K_p406_WindowFL",
+   "KG_p406_WindowFL",
+   "K_p406_WindowRL",
+   "KG_p406_WindowRL",
+   "K_p406_RearVentL",
+   "KG_p406_RearVentL",
+   "K_p406_WindowFR",
+   "KG_p406_WindowFR",
+   "K_p406_WindowRR",
+   "KG_p406_WindowRR",
+   "K_p406_RearVentR",
+   "KG_p406_RearVentR",
+   "K_p406_Hood",
+   "K_p406_LampF",
+   "KG_p406_LampF",
+   "K_p406_LampR",
+   "KG_p406_LampR",
+   "K_p406_SkirtL",
+   "K_p406_SkirtR",
+   "K_p406_TailgateLamp",
+   "KG_p406_TailgateLamp",
+   "K_p406_Trunk",
+   "K_p406_Interior",
+   "K_p406_MirrorL",
+   "K_p406_MirrorR",
+   "K_p406_Grille",
+   "K_p406_Intake",
+   "K_p406_PlateF",
+   "K_p406_Exhaust",
+   "K_p406_Spoiler_gt",
+   "K_p406_Spoiler_duck",
+   "K_p406_Lip_cf",
+   "K_p406_Skirt_cf",
+   "K_p406_Diff_cf",
+   "K_p406_Engine"
+  ]
+ }
+]

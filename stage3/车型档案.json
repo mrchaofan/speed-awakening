@@ -1,0 +1,2690 @@
+{
+  "e46gtr": {
+    "model_full": "BMW M3 GTR Straßenversion（E46）",
+    "chassis_code": "E46",
+    "year_from": 2001,
+    "year_to": 2002,
+    "body_type": "2 门双座 Coupé",
+    "length_mm": 4617,
+    "width_mm": 1784,
+    "height_mm": 1345,
+    "wheelbase_mm": 2731,
+    "track_f_mm": null,
+    "track_r_mm": null,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 95,
+    "curb_weight_kg": 1350,
+    "weight_dist_front_pct": null,
+    "drag_cd": null,
+    "frontal_area_m2": null,
+    "engine_code": "P60B40",
+    "engine_layout": "前置纵置 V8，自然吸气，干式油底壳",
+    "displacement_cc": 3997,
+    "power_kw": 258,
+    "power_rpm": 7250,
+    "torque_nm": 365,
+    "torque_rpm": 5000,
+    "redline_rpm": null,
+    "drivetrain": "FR",
+    "gearbox": "6 挡手动",
+    "gear_ratios": null,
+    "final_drive": null,
+    "reverse_ratio": null,
+    "tire_f": "225/40R19",
+    "tire_r": "255/35R19",
+    "rim_f": "8x19",
+    "rim_r": "9.5x19",
+    "brake_f_mm": 325,
+    "brake_r_mm": 328,
+    "suspension_f": "麦弗逊支柱",
+    "suspension_r": "Zentrallenker 中央连杆多连杆",
+    "differential": "M 可变锁止差速锁（Variable M Differential Lock）",
+    "top_speed_kmh": 295,
+    "accel_0_100_s": 4.7,
+    "overhang_sum_mm": 1886,
+    "frontal_area_m2_est": 1.97,
+    "fields_unverified": [
+      "year_to"
+    ],
+    "variants": {
+      "alms_race": {
+        "model_full": "BMW M3 GTR（E46）ALMS 赛车版，2001",
+        "length_mm": 4613,
+        "width_mm": 1900,
+        "height_mm": 1318,
+        "wheelbase_mm": 2731,
+        "track_f_mm": 1608,
+        "track_r_mm": 1603,
+        "curb_weight_kg": 1120,
+        "displacement_cc": 3997,
+        "power_kw": 331,
+        "power_rpm": 7500,
+        "torque_nm": 468,
+        "torque_rpm": 5500,
+        "redline_rpm": 8500,
+        "gearbox": "Hewland 6 挡",
+        "gear_ratios": [
+          2.5,
+          2.07,
+          1.69,
+          1.38,
+          1.18,
+          1.04
+        ],
+        "final_drive": 3.87,
+        "tire_f": "270/650-18",
+        "tire_r": "270/680-18",
+        "rim_f": "11x18",
+        "rim_r": "11x18",
+        "sources": [
+          "https://www.supercars.net/blog/2001-bmw-m3-gtr-2/"
+        ],
+        "notes": "另一来源（carpassion 论坛）给宽 1884 mm、轮距 1609/1602 mm、车重 1250 kg；赛车随赛季规则变化，数值仅供参考。"
+      },
+      "e46_m3_standard_ref": {
+        "说明": "普通版 E46 M3（S54 直六，Getrag 420G），不是 GTR 数据；GTR 公路版齿比缺失时可作替代起点",
+        "gear_ratios": [
+          4.23,
+          2.53,
+          1.67,
+          1.23,
+          1.0,
+          0.83
+        ],
+        "reverse_ratio": 3.75,
+        "final_drive": 3.62,
+        "track_f_mm": 1508,
+        "track_r_mm": 1525,
+        "sources": [
+          "https://thebuildjournal.com/tech-guides/bmw-gear-ratio-final-drive-e30-e36-e46-e90-e92-e93-m3/",
+          "https://www.carpassion.com/forum/thema/13579-bmw-m3-gtr-e46-suche-infos/"
+        ]
+      }
+    },
+    "sources": {
+      "尺寸/离地/车重/轮胎/轮圈/制动/悬架": [
+        "https://www.auto-treff.com/forum/index.php?thread%2F7434-extrem-der-bmw-m3-gtr%2F="
+      ],
+      "轴距/车重/功率/扭矩/极速": [
+        "https://www.bmw-m.com/en/topics/magazine-article-pool/bmw-m3-gtr-strassenversion.html",
+        "https://www.carfolio.com/specifications/models/car/?car=88385"
+      ],
+      "加速/轮胎": [
+        "https://www.encycarpedia.com/us/bmw/01-m3-gtr-e46-strassenversion-coupe"
+      ],
+      "未经网页核实": [
+        "year_to"
+      ]
+    },
+    "notes": [
+      "功率矛盾：BMW M 官方文章与 Carfolio 为 258 kW（350 PS），取此值；encyCARpedia、终极驾驶博物馆、德语维基为 380～382 PS（约 285 kW）/7000 rpm。",
+      "公路版齿比、终传比、倒挡、轮距、红线、前重比、Cd 均查不到，留 null。variants.e46_m3_standard_ref 给出普通 E46 M3 的齿比与轮距供替代，不能当 GTR 实测值。",
+      "accel_0_100_s 的 4.7 实为 0～62 mph（99.8 km/h）。",
+      "多数细节参数来自 2001 年论坛帖转载的发布资料，早于计划投产时间，量产状态可能有出入。年款跨度按极少量生产处理，未核实。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.0,
+        "confidence": "代用",
+        "source": "普通 E46 M3 36.1 ft：https://www.bimmerfest.com/threads/whats-the-real-0-60-time-for-an-e46-m3.164157/"
+      },
+      "ratio": {
+        "value": 15.4,
+        "confidence": "代用",
+        "source": "普通 E46 M3：https://www.topspeed.com/cars/bmw/2000-bmw-e46-m3-review/"
+      },
+      "turns": {
+        "value": 3.0,
+        "confidence": "估算",
+        "source": "按转向比与最大转角反推"
+      },
+      "assist": {
+        "value": 0.75,
+        "confidence": "估算",
+        "source": "液压助力"
+      },
+      "brake100": {
+        "value": 37.0,
+        "confidence": "代用",
+        "source": "普通 E46 M3：60-0 111~112 ft（https://autotrimdb.com/bmw/m3/e46/）折合 36.4 m，70-0 161 ft 折合 38.7 m，取中间"
+      },
+      "latg": {
+        "value": 0.89,
+        "confidence": "代用",
+        "source": "普通 E46 M3 0.87~0.89 g（Edmunds，经 autotrimdb）。赛车版 1.20 g 不采用"
+      },
+      "spring": {
+        "value": [
+          32,
+          42
+        ],
+        "confidence": "估算",
+        "source": "普通 M3 弹簧约 25/60~65 N/mm（nam3forum），乘杠杆比平方，公路版 GTR 调硬约三成"
+      },
+      "roll": {
+        "value": 3.2,
+        "confidence": "估算",
+        "source": "低重心硬悬挂"
+      },
+      "rollf": {
+        "value": 0.56,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          325,
+          28,
+          328,
+          20
+        ],
+        "confidence": "厂方",
+        "source": "盘径见档案；厚度代用普通 M3"
+      },
+      "shift": {
+        "value": 0.32,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.15,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "ae86": {
+    "model_full": "Toyota Sprinter Trueno 1600 GT-APEX 3 门（前期型）",
+    "chassis_code": "AE86（E-AE86）",
+    "year_from": 1983,
+    "year_to": 1987,
+    "body_type": "3 门掀背",
+    "length_mm": 4205,
+    "width_mm": 1625,
+    "height_mm": 1335,
+    "wheelbase_mm": 2400,
+    "track_f_mm": 1355,
+    "track_r_mm": 1345,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 150,
+    "curb_weight_kg": 940,
+    "weight_dist_front_pct": 53,
+    "drag_cd": 0.35,
+    "frontal_area_m2": null,
+    "engine_code": "4A-GEU",
+    "engine_layout": "前置纵置直列 4 缸，自然吸气 DOHC 16V",
+    "displacement_cc": 1587,
+    "power_kw": 95,
+    "power_rpm": 6600,
+    "torque_nm": 149,
+    "torque_rpm": 5200,
+    "redline_rpm": 7700,
+    "drivetrain": "FR",
+    "gearbox": "5 挡手动（T50）",
+    "gear_ratios": [
+      3.587,
+      2.022,
+      1.384,
+      1.0,
+      0.861
+    ],
+    "final_drive": 4.3,
+    "reverse_ratio": 3.484,
+    "tire_f": "185/70R13",
+    "tire_r": "185/70R13",
+    "rim_f": "5.5Jx13",
+    "rim_r": "5.5Jx13",
+    "brake_f_mm": 234,
+    "brake_r_mm": 231,
+    "suspension_f": "麦弗逊支柱 + 稳定杆",
+    "suspension_r": "整体桥，多连杆定位 + 螺旋弹簧 + 稳定杆",
+    "differential": "机械片式 LSD（是否标配未确认）",
+    "top_speed_kmh": 200,
+    "accel_0_100_s": 8.5,
+    "overhang_sum_mm": 1805,
+    "frontal_area_m2_est": 1.78,
+    "fields_unverified": [
+      "displacement_cc"
+    ],
+    "sources": {
+      "尺寸/轴距/轮距/车重": [
+        "https://meisha.co.jp/?p=10638&page=1&page=2",
+        "https://www.carfolio.com/toyota-sprinter-trueno-coupe-gt-apex-262493",
+        "https://w.atwiki.jp/grasoturismo/pages/267.html"
+      ],
+      "离地间隙": [
+        "https://www.carfolio.com/toyota-sprinter-trueno-coupe-gt-apex-262493",
+        "https://tire.greeco-channel.com/sprinter_trueno-20/"
+      ],
+      "功率/扭矩": [
+        "https://www.carsales.com.au/research/toyota/sprinter/1984/trueno-gt-apex/"
+      ],
+      "齿比/终传/倒挡": [
+        "https://86garage.com/forums/viewtopic.php?t=867",
+        "https://projectjdm.org/wiki/specs/toyota-ae86/corolla/trueno",
+        "https://www.toymods.org.au/forums/threads/1118-AE86-Gearbox-Conversion-Options",
+        "https://tire.greeco-channel.com/sprinter_trueno-20/"
+      ],
+      "前重比/Cd/制动/红线/轮圈/性能": [
+        "https://www.aeu86.org/technical/ae86-specifications/"
+      ],
+      "未经网页核实": [
+        "displacement_cc"
+      ]
+    },
+    "notes": [
+      "功率矛盾：95 kW/149 N·m 为日规标称（推断为毛功率），aeu86 给 91 kW/145 N·m。",
+      "车长：1983 前期 4205 mm，后期型 4215 mm；aeu86 写 4285 mm，与其他来源不符，未采用。后轮距 Carfolio 为 1350 mm，取多数来源的 1345 mm。",
+      "车重：GT-APEX 三门 940 kg；另有 905、925、950～970 kg 的说法，对应不同车身或配置。",
+      "Cd、前重比、制动盘径、红线、加速、极速只有车迷社区一个来源，且未注明具体配置。轮胎另有 185/60R14 的说法。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 9.6,
+        "confidence": "资料库",
+        "source": "最小转弯半径 4.8 m：https://ucarpac.com/catalog/m001/n059/g14930/B885536 ；https://motrs.au/toyota/ae86-corolla/specs"
+      },
+      "ratio": {
+        "value": 16.5,
+        "confidence": "资料库",
+        "source": "https://projectjdm.org/wiki/specs/toyota-ae86/corolla/trueno"
+      },
+      "turns": {
+        "value": 3.3,
+        "confidence": "资料库",
+        "source": "https://motrs.au/toyota/ae86-corolla/specs"
+      },
+      "assist": {
+        "value": 0,
+        "confidence": "资料库",
+        "source": "手动齿条"
+      },
+      "brake100": {
+        "value": 47.0,
+        "confidence": "估算",
+        "source": "未查到实测；同期同胎级 CRX Si 70-0 209 ft 折合 50.2 m、VW GTI 16V 48.3 m，本车四轮盘刹且轻，取 47"
+      },
+      "latg": {
+        "value": 0.79,
+        "confidence": "资料库",
+        "source": "200 ft 圆场原厂胎：https://projectjdm.org/wiki/specs/toyota-ae86/corolla/trueno"
+      },
+      "spring": {
+        "value": [
+          19,
+          17
+        ],
+        "confidence": "资料库",
+        "source": "弹簧 2.0/1.8 kg/mm（projectjdm），支柱与整体桥杠杆比约 0.97"
+      },
+      "roll": {
+        "value": 6.5,
+        "confidence": "估算",
+        "source": "软弹簧、70 系胎"
+      },
+      "rollf": {
+        "value": 0.58,
+        "confidence": "估算",
+        "source": "前杆 20 mm 空心、后杆 16 mm（projectjdm）"
+      },
+      "brk": {
+        "value": [
+          234,
+          18,
+          231,
+          9
+        ],
+        "confidence": "资料库",
+        "source": "盘径见档案，厚度估算"
+      },
+      "shift": {
+        "value": 0.38,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.13,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "e30m3": {
+    "model_full": "BMW M3（E30）2.3，欧规无催化 200 PS",
+    "chassis_code": "E30",
+    "year_from": 1986,
+    "year_to": 1991,
+    "body_type": "2 门轿跑",
+    "length_mm": 4346,
+    "width_mm": 1680,
+    "height_mm": 1370,
+    "wheelbase_mm": 2562,
+    "track_f_mm": 1412,
+    "track_r_mm": 1433,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": null,
+    "curb_weight_kg": 1200,
+    "weight_dist_front_pct": 52.2,
+    "drag_cd": 0.33,
+    "frontal_area_m2": 1.88,
+    "engine_code": "S14B23",
+    "engine_layout": "前置纵置直列 4 缸，自然吸气 DOHC 16V",
+    "displacement_cc": 2302,
+    "power_kw": 147,
+    "power_rpm": 6750,
+    "torque_nm": 240,
+    "torque_rpm": 4750,
+    "redline_rpm": 7250,
+    "drivetrain": "FR",
+    "gearbox": "5 挡手动（Getrag 265，狗腿式 1 挡）",
+    "gear_ratios": [
+      3.72,
+      2.4,
+      1.77,
+      1.26,
+      1.0
+    ],
+    "final_drive": 3.25,
+    "reverse_ratio": null,
+    "tire_f": "205/55VR15",
+    "tire_r": "205/55VR15",
+    "rim_f": "7Jx15",
+    "rim_r": "7Jx15",
+    "brake_f_mm": 280,
+    "brake_r_mm": 282,
+    "suspension_f": "支柱式独立 + 稳定杆",
+    "suspension_r": "半拖曳臂独立",
+    "differential": "机械 LSD，标配（锁止率 25% 的说法无权威出处）",
+    "top_speed_kmh": 235,
+    "accel_0_100_s": 6.7,
+    "overhang_sum_mm": 1784,
+    "frontal_area_m2_est": null,
+    "fields_unverified": [],
+    "sources": {
+      "尺寸/轮距/Cd/迎风面积/前重比/轮胎": [
+        "https://carfolio.com/specifications/models/car/?car=56155",
+        "https://www.ultimatespecs.com/car-specs/BMW/1463/BMW-E30-3-Series-M3.html"
+      ],
+      "车重/功率/扭矩/制动/悬架/终传/性能": [
+        "https://s14.de/en/models/e30-m3/"
+      ],
+      "齿比": [
+        "https://s14net.vbulletin.net/forum/s14/general-e30-m3-discussion/51246-m3-history"
+      ],
+      "红线": [
+        "https://www.tradeuniquecars.com.au/bmw-e30-m3-50-years-bmw-m-cars-part-two/"
+      ]
+    },
+    "notes": [
+      "车重矛盾：s14.de 引厂方值 1200 kg，取此值；Carfolio 1165 kg，杂志实测 1295 kg。",
+      "功率随年份变化：带催化 143 kW，1989-09 起 158 kW，Evo II 162 kW（终传 3.15）。",
+      "齿比只有论坛一处来源；北美版用 Getrag 260：3.83/2.20/1.40/1.00/0.81，终传 4.10，不要混用。",
+      "尺寸另有 4360×1675×1365（ultimatespecs）与 4345 mm、轴距 2565 mm（auto-data）。",
+      "普通 E30 Coupé 前后悬为 761/994 mm（auto-data），M3 保险杠不同，只能作建模参考。倒挡比、离地间隙查不到。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.0,
+        "confidence": "实测",
+        "source": "左 10.9 右 11.0 m：https://www.auto-motor-und-sport.de/test/bmw-m3-e30/technische-daten/"
+      },
+      "ratio": {
+        "value": 19.6,
+        "confidence": "实测",
+        "source": "同左；https://bmwmregistry.com/model_faq.php?id=8"
+      },
+      "turns": {
+        "value": 3.5,
+        "confidence": "实测",
+        "source": "auto-motor-und-sport 3.5；Carfolio 3.7"
+      },
+      "assist": {
+        "value": 0.6,
+        "confidence": "厂方",
+        "source": "液压助力"
+      },
+      "brake100": {
+        "value": 43.0,
+        "confidence": "实测",
+        "source": "70-0 179 ft，https://motor-news.space/2020/car-reviews/tested-1988-bmw-m3-races-its-way-into-our-hearts/（Car and Driver 1987-11 转载，美规 192 hp）"
+      },
+      "latg": {
+        "value": 0.81,
+        "confidence": "实测",
+        "source": "300 ft 圆场，https://motor-news.space/2020/car-reviews/tested-1988-bmw-m3-races-its-way-into-our-hearts/（Car and Driver 1987-11 转载，美规 192 hp）"
+      },
+      "spring": {
+        "value": [
+          24,
+          21
+        ],
+        "confidence": "论坛",
+        "source": "弹簧约 26/44 N/mm（https://www.rtsauto.com/e30-stock-spring-options-and-spring-rates/），后半拖臂杠杆比约 0.69"
+      },
+      "roll": {
+        "value": 5.2,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.55,
+        "confidence": "估算",
+        "source": "收油可控转过头（C/D 描述）"
+      },
+      "brk": {
+        "value": [
+          280,
+          25,
+          282,
+          12
+        ],
+        "confidence": "厂方",
+        "source": "盘径见档案"
+      },
+      "shift": {
+        "value": 0.36,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.17,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "santana": {
+    "model_full": "上海大众 桑塔纳（普桑）1.8L 5MT，参数以 GLi 基本型为准",
+    "chassis_code": "Typ 32B（Passat B2 平台，短轴距）",
+    "year_from": 1985,
+    "year_to": 2012,
+    "body_type": "4 门三厢",
+    "length_mm": 4546,
+    "width_mm": 1710,
+    "height_mm": 1427,
+    "wheelbase_mm": 2548,
+    "track_f_mm": 1414,
+    "track_r_mm": 1422,
+    "front_overhang_mm": 945,
+    "rear_overhang_mm": 1053,
+    "ground_clearance_mm": 138,
+    "curb_weight_kg": 1070,
+    "weight_dist_front_pct": null,
+    "drag_cd": null,
+    "frontal_area_m2": null,
+    "engine_code": "JV（化油器版）；GLi 电喷版代号未核实",
+    "engine_layout": "前置纵置直列 4 缸，自然吸气 SOHC 8V",
+    "displacement_cc": 1781,
+    "power_kw": 70,
+    "power_rpm": 5200,
+    "torque_nm": 145,
+    "torque_rpm": 3100,
+    "redline_rpm": null,
+    "drivetrain": "FF",
+    "gearbox": "5 挡手动（早期车为 4 挡）",
+    "gear_ratios": [
+      3.455,
+      1.944,
+      1.286,
+      0.969,
+      0.8
+    ],
+    "final_drive": null,
+    "reverse_ratio": 3.167,
+    "tire_f": "185/70R13",
+    "tire_r": "185/70R13",
+    "rim_f": null,
+    "rim_r": null,
+    "brake_f_mm": null,
+    "brake_r_mm": null,
+    "suspension_f": "麦弗逊滑柱式独立",
+    "suspension_r": "纵向摆臂（扭力梁式）非独立",
+    "differential": "开放式",
+    "top_speed_kmh": 165,
+    "accel_0_100_s": 13.9,
+    "overhang_sum_mm": 1998,
+    "frontal_area_m2_est": 2.0,
+    "fields_unverified": [
+      "chassis_code",
+      "year_to",
+      "differential"
+    ],
+    "variants": {
+      "lx_carb_1991": {
+        "model_full": "桑塔纳 LX（化油器，JV）",
+        "power_kw": 66,
+        "power_rpm": 5200,
+        "torque_nm": 145,
+        "torque_rpm": 3300,
+        "gearbox": "4 挡手动",
+        "gear_ratios": null,
+        "sources": [
+          "https://auto.news18a.com/model/6314/"
+        ]
+      }
+    },
+    "sources": {
+      "尺寸/轮距/离地/车重/功率/扭矩/轮胎/性能": [
+        "https://zhidao.baidu.com/question/14054902.html",
+        "https://www.pcauto.com.cn/jxwd/4054/40545974.html"
+      ],
+      "前后悬": [
+        "https://cn.auto-che.com/v/svw/svw7180led-231-volkswagen-santana.html"
+      ],
+      "齿比/倒挡": [
+        "https://www.ephua.com/che/baike/920c3ddf70d0f120108d32e4f72e7199.html",
+        "https://www.ephua.com/che/baike/cfcbcf2acbcca729e27c874ef584f8b6.html"
+      ],
+      "化油器版": [
+        "https://auto.news18a.com/model/6314/"
+      ],
+      "未经网页核实": [
+        "chassis_code",
+        "year_to",
+        "differential"
+      ]
+    },
+    "notes": [
+      "主减速比查不到。记忆中有 4.111、4.444 两种说法，两次搜索都没有找到出处，留 null。估算：若物理系统必须有值，可暂用 4.1～4.4。",
+      "齿比来源标为桑塔纳 2000 系列五挡箱（型号 013 300 043B），出自变速器设计文与拆装手册转载，用于普桑属推断；另有车主换装齿轮 4 挡 0.909、5 挡 0.684。",
+      "前后悬 945/1053 mm 出自后期 SVW7180LED 公告类页面，车长和轴距与普桑相同，三段相加正好 4546 mm。",
+      "车宽矛盾：多数为 1710 mm，另有 1690、1727 mm。车重：2001 款 1070 kg，2007 款 1100 kg。扭矩转速另有 3000 rpm；0-100 另有 12.9 s（2007 款）。",
+      "Cd、前重比、制动盘/鼓直径、轮圈宽度、红线查不到（制动为前盘后鼓）。改款后轮胎有 195/60R14。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 10.29,
+        "confidence": "论坛",
+        "source": "无助力版：https://zhidao.baidu.com/question/14054902.html"
+      },
+      "ratio": {
+        "value": 21.0,
+        "confidence": "估算",
+        "source": "无助力齿条常见 20~22"
+      },
+      "turns": {
+        "value": 3.9,
+        "confidence": "估算",
+        "source": ""
+      },
+      "assist": {
+        "value": 0,
+        "confidence": "论坛",
+        "source": "无助力版"
+      },
+      "brake100": {
+        "value": 46.0,
+        "confidence": "代用",
+        "source": "同平台 VW Quantum 1.8（巴西）100-0 151 ft：https://fastestlaps.com/models/vw-quantum-1-8 ；GL5 70-0 207 ft 折合 49.7 m"
+      },
+      "latg": {
+        "value": 0.75,
+        "confidence": "代用",
+        "source": "VW Quantum GL5：https://fastestlaps.com/models/vw-quantum-gl5"
+      },
+      "spring": {
+        "value": [
+          18,
+          17
+        ],
+        "confidence": "估算",
+        "source": "按 1.2/1.4 Hz 乘坐频率"
+      },
+      "roll": {
+        "value": 8.0,
+        "confidence": "估算",
+        "source": "软悬挂"
+      },
+      "rollf": {
+        "value": 0.52,
+        "confidence": "估算",
+        "source": "后扭力梁兼作防倾"
+      },
+      "brk": {
+        "value": [
+          239,
+          12,
+          200,
+          0
+        ],
+        "confidence": "代用",
+        "source": "B2 前盘 239×12：https://www.mecatechnic.com/en-GB/p/1-front-brake-disc-239-x-12-mm-for-vw-passat-2_GH28610 ；后鼓 200 mm 估算"
+      },
+      "shift": {
+        "value": 0.45,
+        "confidence": "估算",
+        "source": "手动换挡，行程长"
+      },
+      "engine_inertia": {
+        "value": 0.16,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "golf2": {
+    "model_full": "Volkswagen Golf GTI Mk2 1.8 8V（112 PS，无催化，3 门）",
+    "chassis_code": "Typ 19E",
+    "year_from": 1984,
+    "year_to": 1991,
+    "body_type": "3 门掀背",
+    "length_mm": 3985,
+    "width_mm": 1665,
+    "height_mm": 1415,
+    "wheelbase_mm": 2475,
+    "track_f_mm": 1427,
+    "track_r_mm": 1422,
+    "front_overhang_mm": 810,
+    "rear_overhang_mm": 700,
+    "ground_clearance_mm": 120,
+    "curb_weight_kg": 920,
+    "weight_dist_front_pct": 62,
+    "drag_cd": 0.34,
+    "frontal_area_m2": null,
+    "engine_code": "EV",
+    "engine_layout": "前置横置直列 4 缸，自然吸气 SOHC 8V",
+    "displacement_cc": 1781,
+    "power_kw": 82,
+    "power_rpm": 5500,
+    "torque_nm": 155,
+    "torque_rpm": 3100,
+    "redline_rpm": 6500,
+    "drivetrain": "FF",
+    "gearbox": "5 挡手动（020 型）",
+    "gear_ratios": [
+      3.455,
+      2.118,
+      1.444,
+      1.129,
+      0.894
+    ],
+    "final_drive": 3.667,
+    "reverse_ratio": null,
+    "tire_f": "185/60R14",
+    "tire_r": "185/60R14",
+    "rim_f": "6Jx14",
+    "rim_r": "6Jx14",
+    "brake_f_mm": 239,
+    "brake_r_mm": 226,
+    "suspension_f": "麦弗逊支柱 + 稳定杆",
+    "suspension_r": "扭力梁 + 稳定杆",
+    "differential": "开放式",
+    "top_speed_kmh": 191,
+    "accel_0_100_s": 9.7,
+    "overhang_sum_mm": 1510,
+    "frontal_area_m2_est": 1.93,
+    "fields_unverified": [
+      "chassis_code",
+      "rim_f",
+      "rim_r",
+      "differential"
+    ],
+    "sources": {
+      "前后悬/离地/悬架/功率/扭矩/性能": [
+        "https://www.auto-data.net/en/volkswagen-golf-ii-3-door-1.8-gti-8v-112hp-43569"
+      ],
+      "尺寸/车重": [
+        "https://ultimatespecs.com/car-specs/Volkswagen/336/1984-Volkswagen-Golf-2-GTI.html",
+        "https://www.auto-data.net/en/volkswagen-golf-ii-3-door-1.8-gti-8v-112hp-43569"
+      ],
+      "轮距": [
+        "https://de-academic.com/dic.nsf/dewiki/532900",
+        "https://doppel-wobber.de/lexicon/index.php?entry%2F1709-allgemeine-infos-vw-golf-2%2F="
+      ],
+      "齿比/终传": [
+        "https://www.dutchbuild.com/tech-info/gearbox-info/golf-mk2-gearbox-info/",
+        "https://www.scribd.com/document/677724846/VW-Gearbox-Ratios"
+      ],
+      "轮胎": [
+        "https://www.autoevolution.com/cars/volkswagen-golf-ii-gti-3-doors-1984.html",
+        "https://zeperfs.com/en/fiche711-vw-golf-ii-gti.htm"
+      ],
+      "红线": [
+        "https://zeperfs.com/en/fiche711-vw-golf-ii-gti.htm"
+      ],
+      "制动/发动机代号": [
+        "https://de.wikipedia.org/wiki/VW_Golf_II",
+        "https://www.autodoc.de/autoteile/bremsscheibe-10132/vw/golf/golf-ii-19e-1g1/1654-1-8-gti"
+      ],
+      "前重比": [
+        "https://tech-racingcars.wikidot.com/vw-golf-mk-ii-gti"
+      ],
+      "未经网页核实": [
+        "chassis_code",
+        "rim_f",
+        "rim_r",
+        "differential"
+      ]
+    },
+    "notes": [
+      "车重矛盾：920 kg（多数，3 门）、960 kg（automobile-catalog）、909 kg（autoevolution）；德语资料另有 1020～1095 kg，疑含后期重配置车。取 920 kg。",
+      "轮胎矛盾：185/60R14（autoevolution、zeperfs）与 175/70R13 配 5.5J×13（auto-data、encyCARpedia）；取前者。",
+      "扭矩矛盾：155 N·m/3100 rpm 与 159 N·m/4000 rpm。功率转速另有 5400 rpm。0-100 另有 10 s。",
+      "后盘 226 mm 有德语维基与配件商支持；一处写 179 mm、一处写鼓刹，未采用。",
+      "前重比 62% 出自 A 组赛车资料页，用于公路版需谨慎。齿比为箱代号 9A/ACD/AEN；16V 用 2Y 箱（5 挡 0.912）。倒挡比查不到。",
+      "1984～91 为 GTI 系列年份；此处的 112 PS 无催化版约到 1987 年，之后主要为 107 PS 催化版。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 10.5,
+        "confidence": "资料库",
+        "source": "https://www.carfolio.com/volkswagen-golf-gti-39534"
+      },
+      "ratio": {
+        "value": 17.5,
+        "confidence": "资料库",
+        "source": "https://tech-racingcars.wikidot.com/vw-golf-mk-ii-gti"
+      },
+      "turns": {
+        "value": 3.25,
+        "confidence": "资料库",
+        "source": "同左"
+      },
+      "assist": {
+        "value": 0,
+        "confidence": "资料库",
+        "source": "标配无助力：https://de.wikipedia.org/wiki/VW_Golf_II"
+      },
+      "brake100": {
+        "value": 48.3,
+        "confidence": "代用",
+        "source": "GTI 16V 70-0 201 ft：https://fastestlaps.com/models/vw-golf-gti-16v"
+      },
+      "latg": {
+        "value": 0.81,
+        "confidence": "代用",
+        "source": "GTI 16V，同页"
+      },
+      "spring": {
+        "value": [
+          19,
+          16
+        ],
+        "confidence": "估算",
+        "source": "按 1.25/1.45 Hz"
+      },
+      "roll": {
+        "value": 6.0,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.45,
+        "confidence": "估算",
+        "source": "后扭力梁加稳定杆，弯中后内轮离地"
+      },
+      "brk": {
+        "value": [
+          239,
+          20,
+          226,
+          10
+        ],
+        "confidence": "论坛",
+        "source": "https://www.motor-talk.de/forum/uebersicht-bremsscheiben-am-golf2-t893250.html"
+      },
+      "shift": {
+        "value": 0.4,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.15,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "r34": {
+    "model_full": "Nissan Skyline GT-R V-Spec（R34），1999 款",
+    "chassis_code": "GF-BNR34",
+    "year_from": 1999,
+    "year_to": 2002,
+    "body_type": "2 门轿跑",
+    "length_mm": 4600,
+    "width_mm": 1785,
+    "height_mm": 1360,
+    "wheelbase_mm": 2665,
+    "track_f_mm": 1480,
+    "track_r_mm": 1490,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 130,
+    "curb_weight_kg": 1560,
+    "weight_dist_front_pct": 55,
+    "drag_cd": 0.34,
+    "frontal_area_m2": null,
+    "engine_code": "RB26DETT",
+    "engine_layout": "前置纵置直列 6 缸，双涡轮增压中冷",
+    "displacement_cc": 2568,
+    "power_kw": 206,
+    "power_rpm": 6800,
+    "torque_nm": 392,
+    "torque_rpm": 4400,
+    "redline_rpm": 8000,
+    "drivetrain": "AWD：ATTESA E-TS Pro 电控扭矩分配，平时偏后驱，按需向前轴分配（约 0:100～50:50）",
+    "gearbox": "6 挡手动（Getrag）",
+    "gear_ratios": [
+      3.827,
+      2.36,
+      1.685,
+      1.312,
+      1.0,
+      0.793
+    ],
+    "final_drive": 3.545,
+    "reverse_ratio": 3.28,
+    "tire_f": "245/40ZR18",
+    "tire_r": "245/40ZR18",
+    "rim_f": "9JJx18",
+    "rim_r": "9JJx18",
+    "brake_f_mm": 324,
+    "brake_r_mm": 300,
+    "suspension_f": "多连杆",
+    "suspension_r": "多连杆（带电动 Super HICAS 后轮转向）",
+    "differential": "后：主动式 LSD（A-LSD）",
+    "top_speed_kmh": 180,
+    "accel_0_100_s": 4.9,
+    "overhang_sum_mm": 1935,
+    "frontal_area_m2_est": 1.99,
+    "fields_unverified": [],
+    "sources": {
+      "尺寸/轮距/离地/车重/发动机/齿比/轮胎/轮圈/悬架": [
+        "https://www.fantasycars.com/nissan/skyline-gt-r-r34"
+      ],
+      "尺寸复核": [
+        "https://www.carfolio.com/nissan-skyline-gt-r-v%C2%B7spec-721248",
+        "https://www.auto-data.net/en/nissan-skyline-gt-r-x-r34-2.6-i-24v-turbo-4wd-280hp-360"
+      ],
+      "制动/红线/Cd/前重比/加速": [
+        "https://motrs.au/nissan/skyline-r32-r34/specs/"
+      ],
+      "Cd": [
+        "https://en.wikipedia.org/wiki/List_of_automobile_drag_coefficients"
+      ],
+      "极速": [
+        "https://www.fantasycars.com/nissan/skyline-gt-r-r34"
+      ]
+    },
+    "notes": [
+      "扭矩分配的 0:100～50:50 范围未经网页核实，来源只确认是 E-TS Pro 电控按需分配。",
+      "功率 206 kW 是日本自主限额标称值，业内普遍认为实际更高。极速 180 km/h 是日规限速，解除后约 250～270 km/h（motrs.au）。",
+      "前重比矛盾：53、54、55、57%，取 55%。0-100 矛盾：4.4～5.1 s，取标准车 4.9 s。",
+      "Cd：0.34；论坛转述的尾翼角度测试为 0.36（0°）～0.40（30°）。",
+      "车重 1560 kg；杂志称重英规车 1666 kg。迎风面积有一处模拟站给 2.167 m²，依据不明，未采用。",
+      "V-Spec 实际生产于 1999～2000 年，此后为 V-Spec II；year_to 为 R34 GT-R 系列截止年。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.2,
+        "confidence": "资料库",
+        "source": "半径 5.6 m：https://trustplanning.co.jp/gtr/bnr34/ ；https://www.carfolio.com/nissan-skyline-gt-r-29546"
+      },
+      "ratio": {
+        "value": 15.0,
+        "confidence": "估算",
+        "source": "同期 GT-R 齿条量级"
+      },
+      "turns": {
+        "value": 2.7,
+        "confidence": "资料库",
+        "source": "2.4（whichcar）与 2.9（strikeengine）矛盾，取中"
+      },
+      "assist": {
+        "value": 0.75,
+        "confidence": "厂方",
+        "source": "液压助力"
+      },
+      "brake100": {
+        "value": 37.8,
+        "confidence": "资料库",
+        "source": "60-0 120 ft 与 70-0 151 ft 折合 39.2/36.3 m：https://www.jbskyline.net/r34/gtr/specs/"
+      },
+      "latg": {
+        "value": 0.89,
+        "confidence": "实测",
+        "source": "Road & Track：https://www.geocities.ws/nissanskyline_uk/r34randt.HTM"
+      },
+      "spring": {
+        "value": [
+          36,
+          33
+        ],
+        "confidence": "估算",
+        "source": "按 1.4/1.5 Hz"
+      },
+      "roll": {
+        "value": 3.8,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.52,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          324,
+          30,
+          300,
+          22
+        ],
+        "confidence": "资料库",
+        "source": "盘径见档案；Brembo"
+      },
+      "shift": {
+        "value": 0.34,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "a100": {
+        "value": 5.5,
+        "confidence": "实测",
+        "source": "Road & Track 0-60 5.2 s、1/4 英里 13.7 s 加 0.3 s（geocities 转载）；另有 4.4~4.9 s，出处弱或为轻量版"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.6,
+          "spool_tau_s": 0.42,
+          "spool_rpm": 4400
+        },
+        "confidence": "估算",
+        "source": "并联双涡轮，原厂增压 0.69 bar（jdmmeikan）；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.24,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "supra": {
+    "model_full": "Toyota Supra RZ（E-JZA80）6MT，1993-05 日规",
+    "chassis_code": "JZA80",
+    "year_from": 1993,
+    "year_to": 2002,
+    "body_type": "3 门掀背轿跑",
+    "length_mm": 4520,
+    "width_mm": 1810,
+    "height_mm": 1275,
+    "wheelbase_mm": 2550,
+    "track_f_mm": 1520,
+    "track_r_mm": 1525,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 130,
+    "curb_weight_kg": 1490,
+    "weight_dist_front_pct": 53,
+    "drag_cd": 0.31,
+    "frontal_area_m2": null,
+    "engine_code": "2JZ-GTE",
+    "engine_layout": "前置纵置直列 6 缸，双涡轮增压中冷（顺序式）",
+    "displacement_cc": 2997,
+    "power_kw": 206,
+    "power_rpm": 5600,
+    "torque_nm": 431.5,
+    "torque_rpm": 3600,
+    "redline_rpm": 6800,
+    "drivetrain": "FR",
+    "gearbox": "6 挡手动（Getrag V160）",
+    "gear_ratios": [
+      3.827,
+      2.36,
+      1.685,
+      1.312,
+      1.0,
+      0.793
+    ],
+    "final_drive": 3.266,
+    "reverse_ratio": 3.28,
+    "tire_f": "225/50ZR16",
+    "tire_r": "245/50ZR16",
+    "rim_f": "8Jx16",
+    "rim_r": "9.5Jx16",
+    "brake_f_mm": null,
+    "brake_r_mm": null,
+    "suspension_f": "双叉臂",
+    "suspension_r": "双叉臂",
+    "differential": "LSD 标配（托森式）",
+    "top_speed_kmh": 256,
+    "accel_0_100_s": 5.1,
+    "overhang_sum_mm": 1970,
+    "frontal_area_m2_est": 1.89,
+    "fields_unverified": [],
+    "sources": {
+      "尺寸/轮距/车重/功率/扭矩/终传/倒挡/LSD": [
+        "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SUPRA/199305/1000910/"
+      ],
+      "齿比/终传/轮胎": [
+        "https://www.goo-net-exchange.com/catalog/TOYOTA__SUPRA/1000972/",
+        "https://www.turbosupras.com/pages/en/pages/specifications/JZA80/jza80.htm"
+      ],
+      "离地间隙": [
+        "https://autoc-one.jp/catalog/toyota/supra/fmc519-mc4895/57349/"
+      ],
+      "Cd/前重比/红线": [
+        "https://www.turbosupras.com/pages/en/pages/specifications/JZA80/jza80.htm",
+        "https://jz-engine.blogspot.com/2010/09/toyota-supra-jza80-2jz-gte.html",
+        "https://www.supraforums.com/threads/jza80-specifications-link.661484/"
+      ],
+      "轮圈/悬架/性能": [
+        "https://www.auto-data.net/en/toyota-supra-iv-a80-3.0i-24v-turbo-280hp-3455"
+      ]
+    },
+    "notes": [
+      "终传比矛盾：日规 RZ 6MT 为 3.266（丰田日本官方目录与 goo-net），3.133 是出口型；取 3.266。",
+      "车重：6MT 1490 kg（丰田官方目录）；1510 kg 是自动挡或后期型。",
+      "制动盘径留 null：配件目录中前 323/后 324 mm 对应 17 寸轮车型；16 寸轮的 1993 年 RZ 尺寸未能确认。",
+      "Cd：无尾翼 0.31，带大尾翼 0.33；若模型带尾翼请用 0.33。后轮圈宽另有 9J 的说法。1994-08 起才有 17 寸选装（235/45、255/40）。",
+      "极速 256 km/h 为 auto-data 数值，日规车有 180 km/h 限速。LSD 标配有官方目录依据，“托森式”由配件商页面推断。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 10.8,
+        "confidence": "资料库",
+        "source": "https://www.ultimatespecs.com/car-specs/Toyota/5400/Toyota-Supra-MK4-30i-Turbo.html"
+      },
+      "ratio": {
+        "value": 16.0,
+        "confidence": "估算",
+        "source": "由 3.0 圈与最大转角反推"
+      },
+      "turns": {
+        "value": 3.0,
+        "confidence": "资料库",
+        "source": "同左"
+      },
+      "assist": {
+        "value": 0.75,
+        "confidence": "厂方",
+        "source": "液压助力"
+      },
+      "brake100": {
+        "value": 38.4,
+        "confidence": "实测",
+        "source": "70-0 160 ft，https://longtermcar.com/comparison-test-1993-toyota-supra-turbo-takes-on-the-best-sports-cars-of-the-early-1990s-car-and-driver/（Car and Driver 1993-09 转载）"
+      },
+      "latg": {
+        "value": 0.95,
+        "confidence": "实测",
+        "source": "https://longtermcar.com/comparison-test-1993-toyota-supra-turbo-takes-on-the-best-sports-cars-of-the-early-1990s-car-and-driver/（Car and Driver 1993-09 转载）；美规 17 寸宽胎，本车 16 寸胎实际应略低"
+      },
+      "spring": {
+        "value": [
+          27,
+          24
+        ],
+        "confidence": "论坛",
+        "source": "弹簧约 75/38 N/mm（supraforums.com.au），前双叉臂杠杆比约 0.6；帖中后轮数值可能已含杠杆比"
+      },
+      "roll": {
+        "value": 4.2,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.57,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          323,
+          32,
+          324,
+          16
+        ],
+        "confidence": "资料库",
+        "source": "ultimatespecs 323/324 mm；日规 16 寸车可能更小"
+      },
+      "shift": {
+        "value": 0.34,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "a100": {
+        "value": 5.5,
+        "confidence": "实测",
+        "source": "Car and Driver 0-60 5.2 s 加 0.3 s，https://longtermcar.com/comparison-test-1993-toyota-supra-turbo-takes-on-the-best-sports-cars-of-the-early-1990s-car-and-driver/（Car and Driver 1993-09 转载）；档案旧值 5.1 s 无测试出处，不采用"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.58,
+          "spool_tau_s": 0.34,
+          "spool_rpm": 3200
+        },
+        "confidence": "估算",
+        "source": "顺序双涡轮，第二只约 3500~4000 rpm 接上，0.85 bar；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.27,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "fd3s": {
+    "model_full": "Mazda ɛ̃fini RX-7 Type R（FD3S），1991-12 首发",
+    "chassis_code": "E-FD3S",
+    "year_from": 1991,
+    "year_to": 2002,
+    "body_type": "2 门轿跑（带尾门）",
+    "length_mm": 4295,
+    "width_mm": 1760,
+    "height_mm": 1230,
+    "wheelbase_mm": 2425,
+    "track_f_mm": 1460,
+    "track_r_mm": 1460,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 135,
+    "curb_weight_kg": 1260,
+    "weight_dist_front_pct": 50,
+    "drag_cd": 0.31,
+    "frontal_area_m2": 1.79,
+    "engine_code": "13B-REW",
+    "engine_layout": "前中置纵置双转子（汪克尔），顺序双涡轮增压中冷",
+    "displacement_cc": 1308,
+    "power_kw": 188,
+    "power_rpm": 6500,
+    "torque_nm": 294,
+    "torque_rpm": 5000,
+    "redline_rpm": 8000,
+    "drivetrain": "FR",
+    "gearbox": "5 挡手动",
+    "gear_ratios": [
+      3.483,
+      2.015,
+      1.391,
+      1.0,
+      0.806
+    ],
+    "final_drive": 4.1,
+    "reverse_ratio": 3.288,
+    "tire_f": "225/50R16",
+    "tire_r": "225/50R16",
+    "rim_f": "8JJx16",
+    "rim_r": "8JJx16",
+    "brake_f_mm": 294,
+    "brake_r_mm": 294,
+    "suspension_f": "双叉臂",
+    "suspension_r": "双叉臂 / 多连杆式",
+    "differential": "托森 LSD，标配",
+    "top_speed_kmh": 251,
+    "accel_0_100_s": 5.9,
+    "overhang_sum_mm": 1870,
+    "frontal_area_m2_est": null,
+    "fields_unverified": [
+      "suspension_f",
+      "suspension_r"
+    ],
+    "sources": {
+      "尺寸/轮距/车重/功率/齿比/终传": [
+        "https://www.goo-net.com/catalog/MAZDA/EFINI_RX7/2501590/",
+        "https://car.motor-fan.jp/catalog/MAZDA/10251501/2501590"
+      ],
+      "离地间隙": [
+        "https://autoc-one.jp/catalog/mazda/enfini_rx-7/fmc1322-mc501/15457/",
+        "https://www.rx7.net.nz/jpnspc.htm"
+      ],
+      "制动/轮圈": [
+        "https://www.rx7.net.nz/jpnspc.htm"
+      ],
+      "Cd/迎风面积": [
+        "https://www.rx7club.com/3rd-generation-specific-1993-2002-16/rx7-fd-aerodynamics-1089541/"
+      ],
+      "前重比/红线": [
+        "https://www.stevemullin.com/rx7home.htm",
+        "https://www.rx7club.com/3rd-generation-specific-1993-2002-16/rx7-fd3s-specs-all-youll-ever-need-694523/"
+      ],
+      "加速": [
+        "https://www.carfolio.com/mazda-rx-7-22616"
+      ],
+      "极速": [
+        "https://www.rx7club.com/3rd-generation-specific-1993-2002-16/fd-top-speed-773550/"
+      ],
+      "排量/扭矩": [
+        "https://www.auto-data.net/en/mazda-rx-7-iv-1.3-wankel-255hp-11124"
+      ],
+      "未经网页核实": [
+        "suspension_f",
+        "suspension_r"
+      ]
+    },
+    "notes": [
+      "5 挡齿比矛盾：goo-net 的 1991-12 Type R 条目为 0.806，取此值；rx7.net.nz 的日规页为 0.719（与美规一致的可能性大）。",
+      "车长：4295 mm（三处）对 4280 mm（两处）；后期型 4285 mm。车宽 rx7.net.nz 写 1780 mm，多数为 1760 mm。",
+      "前重比：50%（多数）对 48%（Carfolio）。Cd：0.31 为 R1 类带空力套件车型，基本型 0.29。",
+      "排量 1308 cc 为几何排量（654×2）；计税或对比时常乘 1.5～2。",
+      "加速与极速为美规/海外测试值，日规有 180 km/h 限速。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 10.2,
+        "confidence": "资料库",
+        "source": "https://www.carsguide.com.au/mazda/rx-7/car-dimensions/1993 ；美国论坛 35.4 ft"
+      },
+      "ratio": {
+        "value": 15.0,
+        "confidence": "论坛",
+        "source": "https://www.rx7club.com/3rd-generation-specific-1993-2002-16/steering-ratio-fd-374451/（另有 16.6）"
+      },
+      "turns": {
+        "value": 2.9,
+        "confidence": "论坛",
+        "source": "同左"
+      },
+      "assist": {
+        "value": 0.6,
+        "confidence": "估算",
+        "source": "助力"
+      },
+      "brake100": {
+        "value": 37.5,
+        "confidence": "实测",
+        "source": "70-0 156 ft，https://longtermcar.com/comparison-test-1993-toyota-supra-turbo-takes-on-the-best-sports-cars-of-the-early-1990s-car-and-driver/（Car and Driver 1993-09 转载）"
+      },
+      "latg": {
+        "value": 0.97,
+        "confidence": "实测",
+        "source": "R1 正文 0.99 g（https://longtermcar.com/comparison-test-1993-toyota-supra-turbo-takes-on-the-best-sports-cars-of-the-early-1990s-car-and-driver/（Car and Driver 1993-09 转载）），另有厂方 0.95 g，取中"
+      },
+      "spring": {
+        "value": [
+          17,
+          16
+        ],
+        "confidence": "论坛",
+        "source": "弹簧 4.8/3.6 kg/mm、杠杆比 0.6/0.68：http://www.fd3s.net/suspension.html"
+      },
+      "roll": {
+        "value": 3.6,
+        "confidence": "估算",
+        "source": "重心低"
+      },
+      "rollf": {
+        "value": 0.55,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          294,
+          22,
+          294,
+          20
+        ],
+        "confidence": "厂方",
+        "source": "盘径见档案"
+      },
+      "shift": {
+        "value": 0.34,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.62,
+          "spool_tau_s": 0.34,
+          "spool_rpm": 3000
+        },
+        "confidence": "估算",
+        "source": "顺序双涡轮，第一只约 2500 rpm 起压，4500 rpm 切换；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.13,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "nsx": {
+    "model_full": "Honda NSX（E-NA1）5MT，1990-09 日规",
+    "chassis_code": "NA1",
+    "year_from": 1990,
+    "year_to": 1997,
+    "body_type": "2 门双座轿跑",
+    "length_mm": 4430,
+    "width_mm": 1810,
+    "height_mm": 1170,
+    "wheelbase_mm": 2530,
+    "track_f_mm": 1510,
+    "track_r_mm": 1530,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 135,
+    "curb_weight_kg": 1350,
+    "weight_dist_front_pct": 42,
+    "drag_cd": 0.32,
+    "frontal_area_m2": null,
+    "engine_code": "C30A",
+    "engine_layout": "中置横置 V6，自然吸气 DOHC VTEC",
+    "displacement_cc": 2977,
+    "power_kw": 206,
+    "power_rpm": 7300,
+    "torque_nm": 294,
+    "torque_rpm": 5400,
+    "redline_rpm": 8000,
+    "drivetrain": "MR",
+    "gearbox": "5 挡手动",
+    "gear_ratios": [
+      3.071,
+      1.952,
+      1.4,
+      1.033,
+      0.771
+    ],
+    "final_drive": 4.062,
+    "reverse_ratio": 3.186,
+    "tire_f": "205/50ZR15",
+    "tire_r": "225/50ZR16",
+    "rim_f": "6.5JJx15",
+    "rim_r": "8JJx16",
+    "brake_f_mm": 282,
+    "brake_r_mm": 282,
+    "suspension_f": "双叉臂 + 稳定杆",
+    "suspension_r": "双叉臂 + 稳定杆",
+    "differential": "LSD（1995-03 起 MT 改扭矩感应式；早期类型未确认）",
+    "top_speed_kmh": 270,
+    "accel_0_100_s": 6.0,
+    "overhang_sum_mm": 1900,
+    "frontal_area_m2_est": 1.74,
+    "fields_unverified": [
+      "year_to"
+    ],
+    "sources": {
+      "尺寸/轮距/离地/车重/功率/扭矩/齿比/终传/倒挡/轮胎/轮圈/悬架": [
+        "https://www.honda.co.jp/factbook/auto/NSX/19900913/ns90-036.html"
+      ],
+      "Cd/前重比": [
+        "https://hondanews.com/en-US/releases/release-ff6633ebcc698302413a3d004c34ca74-1991-acura-nsx-specifications",
+        "https://www.jdmbuysell.com/learn/honda/nsx/na1/"
+      ],
+      "制动/红线": [
+        "https://www.supercars.net/blog/1990-honda-nsx-3-0/",
+        "https://projectjdm.org/blog/nsx-na1-na2-specs"
+      ],
+      "性能": [
+        "https://www.carfolio.com/honda-nsx-27665",
+        "https://www.automobile-catalog.com/performance/1990/63110/honda_nsx.html"
+      ],
+      "未经网页核实": [
+        "year_to"
+      ]
+    },
+    "notes": [
+      "本车主要参数出自本田官网 1990 年新闻资料，可信度最高。",
+      "前重比 42% 为厂方值（一人乘坐）；Carfolio 41%。0-100 取厂方宣称 6.0 s，另有 5.7、5.9 s。",
+      "supercars.net 的车重 1200 kg、前胎 215/50R16 与官方不符，未采用。制动盘径 282 mm 仅二手来源。",
+      "NA1 编号的截止年 1997 按 NA2（3.2L）换代推定。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.6,
+        "confidence": "厂方",
+        "source": "38.2 ft：https://acuranews.com/en-US/releases/release-4edb8848ab8a9f2f9a24ee004c34ca7a-1991-acura-nsx-introduction"
+      },
+      "ratio": {
+        "value": 19.5,
+        "confidence": "厂方",
+        "source": "可变 18.2~20.8，取中，同左"
+      },
+      "turns": {
+        "value": 3.24,
+        "confidence": "厂方",
+        "source": "同左"
+      },
+      "assist": {
+        "value": 0,
+        "confidence": "厂方",
+        "source": "手动挡无助力"
+      },
+      "brake100": {
+        "value": 37.7,
+        "confidence": "实测",
+        "source": "Car and Driver 70-0 157 ft：https://fastestlaps.com/models/honda-nsx-3-0"
+      },
+      "latg": {
+        "value": 0.86,
+        "confidence": "实测",
+        "source": "300 ft 圆场，同页"
+      },
+      "spring": {
+        "value": [
+          18,
+          31
+        ],
+        "confidence": "资料库",
+        "source": "弹簧 29.8/38.5 N/mm：https://nsxfaq.com/suspension/ ；前杠杆比约 0.78，后减振器直连轮毂约 0.9"
+      },
+      "roll": {
+        "value": 3.6,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.54,
+        "confidence": "估算",
+        "source": "前杆 18.3、后杆 17.5 mm（slashgear）"
+      },
+      "brk": {
+        "value": [
+          282,
+          28,
+          282,
+          21
+        ],
+        "confidence": "厂方",
+        "source": "11.1 in 通风盘"
+      },
+      "shift": {
+        "value": 0.33,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.16,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "evo9": {
+    "model_full": "Mitsubishi Lancer Evolution IX GSR 6MT，2005-03 日规",
+    "chassis_code": "GH-CT9A",
+    "year_from": 2005,
+    "year_to": 2007,
+    "body_type": "4 门三厢",
+    "length_mm": 4490,
+    "width_mm": 1770,
+    "height_mm": 1450,
+    "wheelbase_mm": 2625,
+    "track_f_mm": 1515,
+    "track_r_mm": 1515,
+    "front_overhang_mm": 930,
+    "rear_overhang_mm": 935,
+    "ground_clearance_mm": 140,
+    "curb_weight_kg": 1410,
+    "weight_dist_front_pct": 60,
+    "drag_cd": null,
+    "frontal_area_m2": null,
+    "engine_code": "4G63（MIVEC，涡轮）",
+    "engine_layout": "前置横置直列 4 缸，单涡轮增压中冷",
+    "displacement_cc": 1997,
+    "power_kw": 206,
+    "power_rpm": 6500,
+    "torque_nm": 400,
+    "torque_rpm": 3000,
+    "redline_rpm": 7000,
+    "drivetrain": "AWD：全时四驱，ACD 电控中央差速器（基准 50:50，锁止力可调）",
+    "gearbox": "6 挡手动",
+    "gear_ratios": [
+      2.909,
+      1.944,
+      1.434,
+      1.1,
+      0.868,
+      0.693
+    ],
+    "final_drive": 4.583,
+    "reverse_ratio": 2.707,
+    "tire_f": "235/45ZR17",
+    "tire_r": "235/45ZR17",
+    "rim_f": "8Jx17",
+    "rim_r": "8Jx17",
+    "brake_f_mm": 320,
+    "brake_r_mm": 300,
+    "suspension_f": "麦弗逊支柱（倒置减振器）+ 稳定杆",
+    "suspension_r": "多连杆 + 稳定杆",
+    "differential": "前：螺旋齿 LSD；中：ACD；后：Super AYC 主动横摆控制",
+    "top_speed_kmh": null,
+    "accel_0_100_s": null,
+    "overhang_sum_mm": 1865,
+    "frontal_area_m2_est": 2.1,
+    "fields_unverified": [
+      "rim_f",
+      "rim_r"
+    ],
+    "sources": {
+      "尺寸/轮距/齿比/终传/倒挡/制动/悬架/差速器": [
+        "https://autocatalogarchive.com/wp-content/uploads/2017/05/Mitsubishi-Lancer-Evolution-2005-EU.pdf"
+      ],
+      "日规复核": [
+        "https://car.motor-fan.jp/catalog/MITSUBISHI/10401014/10026561",
+        "https://www.nextage.jp/carcatalog/mitsubishi/lancer/gh-ct9a/10026561/"
+      ],
+      "功率/扭矩/车重": [
+        "https://www.nextage.jp/carcatalog/mitsubishi/lancer/gh-ct9a/10026561/",
+        "https://www.carfolio.com/mitsubishi-lancer-evolution-ix-gsr-126544"
+      ],
+      "前后悬": [
+        "https://www.auto-data.net/en/mitsubishi-lancer-evolution-ix-2.0-mivec-280hp-4wd-15649"
+      ],
+      "前重比/红线": [
+        "https://www.theautochannel.com/news/2005/08/11/140100.html"
+      ],
+      "未经网页核实": [
+        "rim_f",
+        "rim_r"
+      ]
+    },
+    "notes": [
+      "齿比、终传、尺寸由三菱欧规宣传册与日规目录相互印证。车重：日规 1410 kg，欧规册 1400 kg。",
+      "日规 GSR 的 0-100 与极速查不到，留 null（日规有 180 km/h 限速）。参考：欧规 FQ-300（228 kW）为 4.7 s（厂方估计）/限速 253 km/h。",
+      "前重比 60%、红线 7000 rpm 出自 2006 美规车型。Cd 查不到。ACD 基准 50:50 未经网页核实。",
+      "5MT 的 GT/RS 齿比不同（终传 4.529），不要混用。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.8,
+        "confidence": "厂方",
+        "source": "https://www.theautochannel.com/news/2005/08/11/140100.html"
+      },
+      "ratio": {
+        "value": 13.0,
+        "confidence": "资料库",
+        "source": "https://www.velocityjournal.com/models/13008/configuration/27049"
+      },
+      "turns": {
+        "value": 2.1,
+        "confidence": "厂方",
+        "source": "theautochannel"
+      },
+      "assist": {
+        "value": 0.8,
+        "confidence": "厂方",
+        "source": "助力"
+      },
+      "brake100": {
+        "value": 37.2,
+        "confidence": "实测",
+        "source": "Car and Driver 70-0 155 ft：https://www.vwvortex.com/threads/c-d-review-2006-mitsubishi-lancer-evolution-ix.1937026/"
+      },
+      "latg": {
+        "value": 0.92,
+        "confidence": "实测",
+        "source": "Road & Track 0.91、Edmunds 0.93：https://www.evolutionm.net/forums/evo-general/169152-road-track-evo-ix-mr-vs-wrx-sti.html"
+      },
+      "spring": {
+        "value": [
+          26.5,
+          21
+        ],
+        "confidence": "论坛",
+        "source": "弹簧 180/225 lb/in、杠杆比 0.91/0.73：https://www.evolutionm.net/forums/evo-tires-wheels-brakes-suspension/66296-spring-rate-chart-24.html"
+      },
+      "roll": {
+        "value": 3.6,
+        "confidence": "估算",
+        "source": "前杆 24、后杆 22 mm（evolutionm 引认证文件）"
+      },
+      "rollf": {
+        "value": 0.48,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          320,
+          32,
+          300,
+          22
+        ],
+        "confidence": "厂方",
+        "source": "theautochannel"
+      },
+      "shift": {
+        "value": 0.34,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "a100": {
+        "value": 5.2,
+        "confidence": "实测",
+        "source": "Road & Track 4.7 s、Edmunds 4.9 s 到 60 mph，加约 0.3~0.4 s；日规 GSR"
+      },
+      "top": {
+        "value": 250,
+        "confidence": "资料库",
+        "source": "日规限速 180，海外 250"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.46,
+          "spool_tau_s": 0.38,
+          "spool_rpm": 3000
+        },
+        "confidence": "估算",
+        "source": "单涡轮，约 1.2 bar；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.18,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "p993": {
+    "model_full": "Porsche 911 Carrera（993）Coupé 3.6 后驱 6MT，1994 款欧规",
+    "chassis_code": "993",
+    "year_from": 1993,
+    "year_to": 1998,
+    "body_type": "2 门轿跑",
+    "length_mm": 4245,
+    "width_mm": 1735,
+    "height_mm": 1300,
+    "wheelbase_mm": 2272,
+    "track_f_mm": 1405,
+    "track_r_mm": 1444,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 120,
+    "curb_weight_kg": 1370,
+    "weight_dist_front_pct": 39.3,
+    "drag_cd": 0.33,
+    "frontal_area_m2": 1.84,
+    "engine_code": "M64/05",
+    "engine_layout": "后置纵置水平对置 6 缸，风冷，自然吸气",
+    "displacement_cc": 3600,
+    "power_kw": 200,
+    "power_rpm": 6100,
+    "torque_nm": 330,
+    "torque_rpm": 5000,
+    "redline_rpm": 6700,
+    "drivetrain": "RR",
+    "gearbox": "6 挡手动（G50/21）",
+    "gear_ratios": [
+      3.818,
+      2.15,
+      1.56,
+      1.242,
+      1.024,
+      0.82
+    ],
+    "final_drive": 3.444,
+    "reverse_ratio": 2.857,
+    "tire_f": "205/55ZR16",
+    "tire_r": "245/45ZR16",
+    "rim_f": "7Jx16",
+    "rim_r": "9Jx16",
+    "brake_f_mm": 304,
+    "brake_r_mm": 299,
+    "suspension_f": "麦弗逊支柱 + 稳定杆",
+    "suspension_r": "多连杆（LSA）+ 稳定杆",
+    "differential": "开放式（LSD/ABD 为选装）",
+    "top_speed_kmh": 270,
+    "accel_0_100_s": 5.6,
+    "overhang_sum_mm": 1973,
+    "frontal_area_m2_est": null,
+    "fields_unverified": [
+      "engine_code",
+      "differential",
+      "accel_0_100_s"
+    ],
+    "sources": {
+      "尺寸/车重/前重比/Cd/迎风面积": [
+        "https://www.carfolio.com/porsche-911-carrera-5632"
+      ],
+      "轴距/轮距/离地/制动/轮胎/轮圈/红线": [
+        "https://www.excellence-mag.com/resources/specs/314"
+      ],
+      "功率/扭矩/悬架/极速": [
+        "https://www.supercars.net/blog/1994-porsche-911-carrera/"
+      ],
+      "齿比": [
+        "https://members.rennlist.com/david_t/gears.htm",
+        "https://911uk.com/porsche/re-gearing-the-993-gear-ratios.128401/",
+        "http://www.gboxweb.com/993specs.html"
+      ],
+      "终传/倒挡": [
+        "https://raw.githubusercontent.com/anstack/anstack.github.io/master/static/993/Technical%20-%20993%20Technical%20Specification%20Booklet.pdf"
+      ],
+      "车重复核": [
+        "https://www.elferspot.com/en/magazine/buyers-guide-porsche-993-carrera/"
+      ],
+      "未经网页核实": [
+        "engine_code",
+        "differential",
+        "accel_0_100_s"
+      ]
+    },
+    "notes": [
+      "变速箱两种：欧规 G50/21（取此）与美/瑞/奥 G50/20（3.818/2.048/1.407/1.118/0.921/0.775 左右），终传同为 3.444。",
+      "车高矛盾：Carfolio 1300 mm（1993 欧规，取此），supercars.net/Excellence 1315～1316 mm（美规资料）。车长 4245 mm，美规 4260 mm。",
+      "车重：1370 kg（DIN，到 1995 年款），1996 年款起 1400 kg；1445 kg 是欧盟口径（含驾驶员）。",
+      "前重比、迎风面积只有 Carfolio 一处来源。扭矩转速另见 5250 rpm，那可能属于 1996 起的 285 PS 版。",
+      "1996 年款起功率升为 210 kW（285 PS），此处不采用（未经网页核实）。",
+      "制动盘径 304/299 与部分来源的 305/300 为取整差异。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.7,
+        "confidence": "估算",
+        "source": "未查到来源；按同代 911 量级"
+      },
+      "ratio": {
+        "value": 16.5,
+        "confidence": "估算",
+        "source": "未查到来源；由 2.5 圈与最大转角反推"
+      },
+      "turns": {
+        "value": 2.5,
+        "confidence": "资料库",
+        "source": "https://www.carfolio.com/porsche-911-carrera-170489"
+      },
+      "assist": {
+        "value": 0.6,
+        "confidence": "资料库",
+        "source": "助力齿条，同左"
+      },
+      "brake100": {
+        "value": 38.0,
+        "confidence": "估算",
+        "source": "未查到实测；同期 968 为 70-0 167 ft 折合 40.1 m、NSX 37.7 m，后置车制动载荷更均匀，取 38"
+      },
+      "latg": {
+        "value": 0.92,
+        "confidence": "实测",
+        "source": "https://fastestlaps.com/models/porsche-911-carrera"
+      },
+      "spring": {
+        "value": [
+          24,
+          34
+        ],
+        "confidence": "论坛",
+        "source": "弹簧约 26/53 N/mm：https://rennlist.com/forums/993-forum/707761-993-spring-rates.html ，后杠杆比约 0.8"
+      },
+      "roll": {
+        "value": 3.9,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.55,
+        "confidence": "估算",
+        "source": "后重车靠前轴侧倾刚度稳住"
+      },
+      "brk": {
+        "value": [
+          304,
+          32,
+          299,
+          24
+        ],
+        "confidence": "资料库",
+        "source": "https://www.auto-data.net/en/porsche-911-993-carrera-3.6-272hp-6607"
+      },
+      "shift": {
+        "value": 0.33,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.17,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "r35": {
+    "model_full": "Nissan GT-R（R35）首发版，2007-12 日规",
+    "chassis_code": "CBA-R35",
+    "year_from": 2007,
+    "year_to": 2010,
+    "body_type": "2 门轿跑",
+    "length_mm": 4655,
+    "width_mm": 1895,
+    "height_mm": 1370,
+    "wheelbase_mm": 2780,
+    "track_f_mm": 1590,
+    "track_r_mm": 1600,
+    "front_overhang_mm": null,
+    "rear_overhang_mm": null,
+    "ground_clearance_mm": 105,
+    "curb_weight_kg": 1740,
+    "weight_dist_front_pct": 54.7,
+    "drag_cd": 0.27,
+    "frontal_area_m2": null,
+    "engine_code": "VR38DETT",
+    "engine_layout": "前中置纵置 V6，双涡轮增压中冷",
+    "displacement_cc": 3799,
+    "power_kw": 353,
+    "power_rpm": 6400,
+    "torque_nm": 588,
+    "torque_rpm": 3200,
+    "redline_rpm": 7000,
+    "drivetrain": "AWD：ATTESA E-TS 电控，后置变速驱动桥，平时偏后驱、按需向前轴分配（约 0:100～50:50）",
+    "gearbox": "6 挡双离合（GR6，后置）",
+    "gear_ratios": [
+      4.056,
+      2.301,
+      1.595,
+      1.248,
+      1.001,
+      0.796
+    ],
+    "final_drive": 3.7,
+    "reverse_ratio": 3.383,
+    "tire_f": "255/40ZRF20",
+    "tire_r": "285/35ZRF20",
+    "rim_f": "9.5Jx20",
+    "rim_r": "10.5Jx20",
+    "brake_f_mm": 380,
+    "brake_r_mm": 380,
+    "suspension_f": "双叉臂",
+    "suspension_r": "多连杆",
+    "differential": "后：机械 LSD（1.5 way）",
+    "top_speed_kmh": 310,
+    "accel_0_100_s": null,
+    "overhang_sum_mm": 1875,
+    "frontal_area_m2_est": 2.13,
+    "fields_unverified": [
+      "year_to",
+      "suspension_r",
+      "differential"
+    ],
+    "sources": {
+      "尺寸/轮距/车重/发动机/轮胎/Cd": [
+        "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/418_nissan_gt-r.html",
+        "https://global.nissannews.com/en/releases/071024-01-e"
+      ],
+      "齿比/终传/倒挡": [
+        "https://www.scribd.com/document/627628280/NISSAN-GT-R-Press-Information",
+        "https://www.supercars.net/blog/2008-nissan-gt-r/"
+      ],
+      "离地/制动/轮圈": [
+        "https://www.auto-data.net/en/nissan-gt-r-r35-3.8-v6-485hp-awd-dct-841"
+      ],
+      "前重比": [
+        "https://www.carfolio.com/specifications/models/car/?car=191884"
+      ],
+      "红线/极速": [
+        "https://www.supercars.net/blog/2008-nissan-gt-r/"
+      ],
+      "未经网页核实": [
+        "year_to",
+        "suspension_r",
+        "differential"
+      ]
+    },
+    "notes": [
+      "首发版为 480 PS（353 kW）；485 PS 是 2009 款，部分数据库混标为 2007 款。最大扭矩平台 3200～5200 rpm，torque_rpm 取起点。",
+      "车重：日产官方 1740 kg；另有 1750、1766 kg。车长 auto-data 写 4650 mm，官方 4655 mm。",
+      "0-100 查不到可靠值，留 null；supercars.net 给 0～60 mph 约 3.5 s（正文另写早期车 3.2 s）。",
+      "离地间隙 105 mm、前重比 54.7% 各只有一处来源。扭矩分配的数值范围未经网页核实。后悬架：supercars.net 笼统写作 A 臂，“多连杆”出自本人知识。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。",
+      "前后悬分项查不到，留 null；overhang_sum_mm = 车长 − 轴距，为计算值。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.4,
+        "confidence": "资料库",
+        "source": "半径 5.7 m：https://www.carsensor.net/catalog/nissan/gt_r/F001/M001G001/"
+      },
+      "ratio": {
+        "value": 15.0,
+        "confidence": "估算",
+        "source": "未查到来源"
+      },
+      "turns": {
+        "value": 2.5,
+        "confidence": "估算",
+        "source": ""
+      },
+      "assist": {
+        "value": 0.8,
+        "confidence": "厂方",
+        "source": "助力"
+      },
+      "brake100": {
+        "value": 36.0,
+        "confidence": "实测",
+        "source": "70-0 145~156 ft 折合 34.8~37.5 m（https://fastestlaps.com/models/nissan-gt-r），Edmunds 60-0 108 ft 折合 35.3 m"
+      },
+      "latg": {
+        "value": 0.96,
+        "confidence": "实测",
+        "source": "Car and Driver 0.96 g，同页；Edmunds 0.91~0.93"
+      },
+      "spring": {
+        "value": [
+          50,
+          43
+        ],
+        "confidence": "论坛",
+        "source": "弹簧 140/67~78 N/mm（Eibach 测，https://www.gtrlife.com/threads/stock-spring-rate.41960/）乘杠杆比平方"
+      },
+      "roll": {
+        "value": 2.9,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.5,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          380,
+          34,
+          380,
+          30
+        ],
+        "confidence": "厂方",
+        "source": "盘径见档案"
+      },
+      "shift": {
+        "value": 0.12,
+        "confidence": "估算",
+        "source": "双离合"
+      },
+      "a100": {
+        "value": 3.9,
+        "confidence": "实测",
+        "source": "Edmunds 0-60 3.5~3.9 s（不同起步方式），折合 0-100 约 3.7~4.1"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.6,
+          "spool_tau_s": 0.26,
+          "spool_rpm": 3200
+        },
+        "confidence": "估算",
+        "source": "小双涡轮，低速扭矩平台；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.24,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "f40": {
+    "model_full": "Ferrari F40（欧规）",
+    "chassis_code": "F120",
+    "year_from": 1987,
+    "year_to": 1992,
+    "body_type": "2 门双座轿跑（后部整体掀起）",
+    "length_mm": 4358,
+    "width_mm": 1970,
+    "height_mm": 1124,
+    "wheelbase_mm": 2450,
+    "track_f_mm": 1594,
+    "track_r_mm": 1606,
+    "front_overhang_mm": 1048,
+    "rear_overhang_mm": 860,
+    "ground_clearance_mm": 125,
+    "curb_weight_kg": 1254,
+    "weight_dist_front_pct": 39.2,
+    "drag_cd": 0.34,
+    "frontal_area_m2": null,
+    "engine_code": "F120A",
+    "engine_layout": "中置纵置 90° V8，双涡轮增压中冷",
+    "displacement_cc": 2936,
+    "power_kw": 352,
+    "power_rpm": 7000,
+    "torque_nm": 577,
+    "torque_rpm": 4000,
+    "redline_rpm": 7750,
+    "drivetrain": "MR",
+    "gearbox": "5 挡手动（狗腿式 1 挡）",
+    "gear_ratios": [
+      2.77,
+      1.71,
+      1.23,
+      0.96,
+      0.77
+    ],
+    "final_drive": 2.73,
+    "reverse_ratio": null,
+    "tire_f": "245/40ZR17",
+    "tire_r": "335/35ZR17",
+    "rim_f": "8x17",
+    "rim_r": "13x17",
+    "brake_f_mm": 330,
+    "brake_r_mm": 330,
+    "suspension_f": "双叉臂 + 稳定杆",
+    "suspension_r": "双叉臂 + 稳定杆",
+    "differential": "机械 LSD",
+    "top_speed_kmh": 324,
+    "accel_0_100_s": 4.1,
+    "overhang_sum_mm": 1908,
+    "frontal_area_m2_est": 1.82,
+    "fields_unverified": [],
+    "extra_reduction_est": 1.33,
+    "sources": {
+      "尺寸/前后悬/轮距/加速": [
+        "https://www.auto-data.net/en/ferrari-f40-2.9-i-v8-32v-478hp-6524"
+      ],
+      "功率/扭矩/车重/Cd": [
+        "https://en.wikipedia.org/wiki/Ferrari_F40"
+      ],
+      "轮胎/轮圈/制动/悬架/差速器/极速": [
+        "http://mitorosso.com/f-40/"
+      ],
+      "离地间隙": [
+        "https://www.ultimatespecs.com/car-specs/Ferrari/17162/Ferrari-F40-.html"
+      ],
+      "齿比/红线": [
+        "https://www.supercars.net/blog/1990-ferrari-f40-us-spec/"
+      ],
+      "终传": [
+        "https://www.carfolio.com/ferrari-f40-27247",
+        "https://962group.com/historic_road_cars/ferrari_f40/index.htm"
+      ],
+      "前重比": [
+        "https://www.gtplanet.net/forum/threads/difficult-car-ferrari-f40.310621/"
+      ]
+    },
+    "notes": [
+      "【物理参数必看】公开的齿比 × 终传比算不出真实极速：0.77×2.73 在 7750 rpm 约合 460 km/h，而实际约 324 km/h，说明公布值漏了一级输入减速。估算：再乘约 1.33 的附加减速比（见 extra_reduction_est），五挡总比约 2.8；杂志实测五挡 43.5 km/h/千转反推总比约 2.89，两者接近。",
+      "终传比矛盾：2.73（11/30，Carfolio、962group）对 2.90（supercars.net、ultimatespecs），取 2.73。齿比另有 962group 的 3.45/2.14/1.53/1.20/0.95。",
+      "车长矛盾：4358 mm（auto-data、plethorecars；与前后悬加总一致，取此）对 4430 mm（维基、supercars.net）；宽 1970/1980 mm、高 1124/1130 mm 也分两派。建模前宜对照照片比例。",
+      "车重：欧规整备 1254 kg，美规 1369 kg；1100 kg 是干重。",
+      "前重比 39.2% 由论坛转述杂志实测（满油 1254 kg），非一手。0-100 矛盾：4.1 s（auto-data）对 4.7 s（Sport Auto 1988 实测）。前胎另有 235/45ZR17。极速杂志实测 315～321 km/h。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.6,
+        "confidence": "资料库",
+        "source": "https://www.cars-data.com/en/ferrari-f40/turning-circle ；auto-data.net"
+      },
+      "ratio": {
+        "value": 17.5,
+        "confidence": "估算",
+        "source": "无助力齿条，由直径与约 3 圈反推"
+      },
+      "turns": {
+        "value": 2.9,
+        "confidence": "估算",
+        "source": ""
+      },
+      "assist": {
+        "value": 0,
+        "confidence": "资料库",
+        "source": "无助力：https://www.topgear.com/car-news/supercars/how-drive-a-ferrari-f40"
+      },
+      "brake100": {
+        "value": 37.5,
+        "confidence": "资料库",
+        "source": "https://fastestlaps.com/models/ferrari-f40 ：100-0 37 m、120-0 54 m、160-0 96 m（折合约 37.5）；同页 113-0 66 m 与 supercars.net 218 ft 矛盾，折合 52 m，像抱死成绩"
+      },
+      "latg": {
+        "value": 1.01,
+        "confidence": "资料库",
+        "source": "同页，未注明测试方"
+      },
+      "spring": {
+        "value": [
+          32,
+          46
+        ],
+        "confidence": "估算",
+        "source": "按 1.75 Hz 乘坐频率"
+      },
+      "roll": {
+        "value": 2.6,
+        "confidence": "估算",
+        "source": "重心低、硬"
+      },
+      "rollf": {
+        "value": 0.5,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          330,
+          32,
+          330,
+          28
+        ],
+        "confidence": "资料库",
+        "source": "http://mitorosso.com/f-40/ ；无伺服、无 ABS"
+      },
+      "shift": {
+        "value": 0.5,
+        "confidence": "估算",
+        "source": "狗腿式 1 挡、开放式挡槽，1→2 要跨排换挡，比一般手动挡慢"
+      },
+      "gears": {
+        "value": [
+          3.692,
+          2.296,
+          1.636,
+          1.284,
+          1.022
+        ],
+        "confidence": "论坛",
+        "source": "https://www.gtplanet.net/forum/threads/difficult-car-ferrari-f40.310621/（论坛转述 auto motor und sport 齿比与各挡车速）；等于公布齿比 2.77/1.71/1.23/0.96/0.77（技术手册第 57 页齿数 13:36 等，https://www.manualslib.com/manual/467128/Ferrari-F40.html）再乘 1.33 输入减速。五挡实测 43.5 km/h/千转、一挡约 90 km/h 与之吻合；962group 的 3.45~0.95 对应 1.245，略低"
+      },
+      "a100": {
+        "value": 4.6,
+        "confidence": "实测",
+        "source": "auto motor und sport 4.6 s、0-200 11.0 s：https://www.mobile.de/magazin/artikel/ferrari-f40-legenden-der-autobahn-51344 ；厂方 4.1 s 不采用"
+      },
+      "top": {
+        "value": 321,
+        "confidence": "实测",
+        "source": "同左，厂方 324"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.46,
+          "spool_tau_s": 0.6,
+          "spool_rpm": 4000
+        },
+        "confidence": "估算",
+        "source": "大双涡轮 1.1 bar、压缩比 7.7；起压约 3500~4500 rpm（hotcars、theoutlierman）；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.17,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "p406": {
+    "model_full": "Peugeot 406 3.0 V6 24V 四门轿车（Phase 1）5MT",
+    "chassis_code": "8B",
+    "year_from": 1995,
+    "year_to": 1999,
+    "body_type": "4 门三厢",
+    "length_mm": 4600,
+    "width_mm": 1765,
+    "height_mm": 1396,
+    "wheelbase_mm": 2700,
+    "track_f_mm": 1500,
+    "track_r_mm": 1482,
+    "front_overhang_mm": 937,
+    "rear_overhang_mm": 963,
+    "ground_clearance_mm": null,
+    "curb_weight_kg": 1435,
+    "weight_dist_front_pct": null,
+    "drag_cd": 0.32,
+    "frontal_area_m2": null,
+    "engine_code": "ES9J4（XFZ）",
+    "engine_layout": "前置横置 60° V6，自然吸气 DOHC 24V",
+    "displacement_cc": 2946,
+    "power_kw": 140,
+    "power_rpm": 5500,
+    "torque_nm": 267,
+    "torque_rpm": 4000,
+    "redline_rpm": 6750,
+    "drivetrain": "FF",
+    "gearbox": "5 挡手动（ML5T）",
+    "gear_ratios": [
+      3.25,
+      1.78,
+      1.19,
+      0.88,
+      0.7
+    ],
+    "final_drive": null,
+    "reverse_ratio": null,
+    "tire_f": "205/60R15",
+    "tire_r": "205/60R15",
+    "rim_f": null,
+    "rim_r": null,
+    "brake_f_mm": 283,
+    "brake_r_mm": 290,
+    "suspension_f": "麦弗逊支柱",
+    "suspension_r": "多连杆",
+    "differential": "开放式",
+    "top_speed_kmh": 232,
+    "accel_0_100_s": 8.2,
+    "overhang_sum_mm": 1900,
+    "frontal_area_m2_est": 2.02,
+    "fields_unverified": [
+      "chassis_code",
+      "differential"
+    ],
+    "variants": {
+      "coupe_30_v6": {
+        "model_full": "Peugeot 406 Coupé 3.0 V6 24V 5MT，1997",
+        "length_mm": 4615,
+        "width_mm": 1780,
+        "height_mm": 1354,
+        "wheelbase_mm": 2700,
+        "track_f_mm": 1511,
+        "track_r_mm": 1525,
+        "ground_clearance_mm": 125,
+        "curb_weight_kg": 1464,
+        "drag_cd": 0.32,
+        "gear_ratios": [
+          3.08,
+          1.78,
+          1.19,
+          0.9,
+          0.73
+        ],
+        "final_drive": 4.31,
+        "tire_f": "215/55R16",
+        "tire_r": "215/55R16",
+        "brake_f_mm": 305,
+        "brake_r_mm": 290,
+        "top_speed_kmh": 235,
+        "sources": [
+          "https://www.largus.fr/fiche-technique/Peugeot/406+Coupe/I/1997/Coupe+2+Portes/30+V6-720299.html",
+          "https://www.motorsdb.com/fiche-technique/auto/498/Peugeot-406-Coupe-3-0-V6-1997-2000",
+          "https://www.auto-selection.com/fiche-technique/peugeot/406-coupe/1997/3-0-v6-pack-ba-13cv-720307",
+          "https://www.cars-data.com/en/peugeot-406-coupe-3-0-24v-v6-specs/36002",
+          "https://www.ultimatespecs.com/car-specs/Peugeot/2141/Peugeot-406-Coupe-30-24V-V6.html"
+        ],
+        "notes": "车重矛盾：L'Argus 1464 kg，motorsdb 1527 kg，取前者。"
+      }
+    },
+    "sources": {
+      "尺寸/前后悬/发动机代号": [
+        "https://www.auto-data.net/en/peugeot-406-phase-i-1995-3.0-24v-190hp-5308"
+      ],
+      "轮距/红线/Cd": [
+        "https://www.motorsdb.com/fiche-technique/auto/7167/Peugeot-406-3-0-V6-1997-2000.html"
+      ],
+      "Cd/车重/轮胎/极速": [
+        "https://www.autotitre.com/fiche-technique/Peugeot/406/V6/1997-2000",
+        "https://www.motorsdb.com/fiche-technique/auto/7167/Peugeot-406-3-0-V6-1997-2000.html"
+      ],
+      "齿比": [
+        "https://www.cars-data.com/en/peugeot-406-sv-3-0-24v-v6-specs/35746"
+      ],
+      "变速箱代号": [
+        "https://406oc.co.uk/viewtopic.php?t=7345"
+      ],
+      "功率/扭矩": [
+        "https://en.wikipedia.org/wiki/Peugeot_406"
+      ],
+      "制动/悬架/加速": [
+        "https://www.encycarpedia.com/peugeot/97-406-sv-3-0-v6-24v-saloon",
+        "https://www.ultimatespecs.com/car-specs/Peugeot/2164/Peugeot-406-30-24v-V6.html"
+      ],
+      "未经网页核实": [
+        "chassis_code",
+        "differential"
+      ]
+    },
+    "notes": [
+      "终传比、倒挡比查不到四门轿车的数值，留 null。Coupé 的终传为 4.31（ultimatespecs）；估算：轿车可暂用 4.31，未证实相同。",
+      "齿比来自 cars-data 的 1999 年款 SV 轿车页；Coupé 的 1、4、5 挡不同，不要混用。",
+      "车重矛盾：1435 kg（motorsdb、autotitre）、1430 kg（ultimatespecs）、约 1530 kg（encyCARpedia），取 1435 kg；差异可能是称重口径不同。",
+      "功率/扭矩矛盾：190 PS（140 kW）/267 N·m（维基、auto-data）对 194 ch/272 N·m（motorsdb、autotitre），取前者。",
+      "0-100 矛盾：8.2 s（encyCARpedia 0～62 mph、ultimatespecs）对 7.7 s（motorsdb），取 8.2 s。",
+      "轮距、红线（最高转速）只有 motorsdb 一处来源；2.0 Turbo 轿车轮距为 1502/1488 mm（auto-data），相近。该页 SCx 0.74 与 Cx 0.32 推出约 2.31 m²，偏大可疑，未采用。",
+      "406 轿车 1995 年上市，V6 约 1996～97 年才推出；年份字段按 Phase 1 整代填写。离地间隙、前重比、轮圈宽度查不到（Coupé 离地 125 mm，仅供参考）。",
+      "估算：frontal_area_m2_est = 0.82×宽×高（系数由 e30m3、p993、fd3s 三车的已知迎风面积反推，均约 0.82）；frontal_area_m2 本身查不到，留 null。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.5,
+        "confidence": "代用",
+        "source": "406 旅行版：https://www.largus.fr/fiche-technique/Peugeot/406+Break/I/2002/Break+5+Portes/30+V6+St+Pack+Confort-720272.html"
+      },
+      "ratio": {
+        "value": 16.5,
+        "confidence": "估算",
+        "source": "由 3.0 圈与最大转角反推"
+      },
+      "turns": {
+        "value": 3.0,
+        "confidence": "代用",
+        "source": "同左"
+      },
+      "assist": {
+        "value": 0.75,
+        "confidence": "资料库",
+        "source": "可变助力"
+      },
+      "brake100": {
+        "value": 43.0,
+        "confidence": "估算",
+        "source": "未查到可读实测；按同期 60 系胎中型车"
+      },
+      "latg": {
+        "value": 0.8,
+        "confidence": "估算",
+        "source": "未查到实测"
+      },
+      "spring": {
+        "value": [
+          25,
+          20
+        ],
+        "confidence": "估算",
+        "source": "按 1.15/1.3 Hz"
+      },
+      "roll": {
+        "value": 6.2,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.5,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          283,
+          26,
+          290,
+          10
+        ],
+        "confidence": "资料库",
+        "source": "盘径见档案"
+      },
+      "shift": {
+        "value": 0.4,
+        "confidence": "估算",
+        "source": "手动换挡"
+      },
+      "engine_inertia": {
+        "value": 0.21,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  },
+  "v60": {
+    "model_full": "Volvo V60 B5 AWD 轻混（第二代，SPA 平台，2022 年改款后外形）",
+    "chassis_code": "225",
+    "year_from": 2018,
+    "year_to": null,
+    "body_type": "5 门旅行车",
+    "length_mm": 4778,
+    "width_mm": 1850,
+    "height_mm": 1437,
+    "wheelbase_mm": 2872,
+    "track_f_mm": 1600,
+    "track_r_mm": 1600,
+    "front_overhang_mm": 855,
+    "rear_overhang_mm": 1051,
+    "ground_clearance_mm": 148,
+    "curb_weight_kg": 1850,
+    "weight_dist_front_pct": null,
+    "drag_cd": 0.29,
+    "frontal_area_m2": 2.23,
+    "engine_code": "B420T2",
+    "engine_layout": "前置横置直列 4 缸，单涡轮增压中冷，DOHC 16V，48V 轻混（电机 10 kW / 40 N·m）",
+    "displacement_cc": 1969,
+    "power_kw": 184,
+    "power_rpm": 5400,
+    "torque_nm": 350,
+    "torque_rpm": 1800,
+    "redline_rpm": 6200,
+    "drivetrain": "AWD：电控多片离合，平时以前轮为主，按需向后轴分配",
+    "gearbox": "8 挡自动（Aisin AWF8G45，液力变矩器）",
+    "gear_ratios": [
+      5.057,
+      3.07,
+      2.05,
+      1.52,
+      1.262,
+      1.0,
+      0.792,
+      0.661
+    ],
+    "final_drive": 3.075,
+    "reverse_ratio": 3.992,
+    "tire_f": "235/45R18",
+    "tire_r": "235/45R18",
+    "rim_f": "8Jx18 ET42",
+    "rim_r": "8Jx18 ET42",
+    "brake_f_mm": null,
+    "brake_r_mm": null,
+    "suspension_f": "双叉臂 + 螺旋弹簧 + 稳定杆",
+    "suspension_r": "整体式多连杆（Integral Axle）+ 横置复合材料板簧 + 稳定杆",
+    "differential": "前后开放式，中间为电控多片离合器",
+    "top_speed_kmh": 180,
+    "accel_0_100_s": 6.6,
+    "overhang_sum_mm": 1906,
+    "frontal_area_m2_est": null,
+    "curb_weight_kg_excl_driver_est": 1780,
+    "brake_f_mm_est": 345,
+    "brake_r_mm_est": 320,
+    "fields_unverified": [
+      "chassis_code",
+      "drivetrain",
+      "differential"
+    ],
+    "variants": {
+      "t8_recharge": {
+        "model_full": "Volvo V60 Recharge T8 AWD 插混（MY2024 长续航版）",
+        "engine_code": "B4204T56",
+        "power_kw": 228,
+        "power_rpm": 6000,
+        "torque_nm": 400,
+        "torque_rpm": 3000,
+        "motor_rear_kw": 107,
+        "motor_rear_nm": 309,
+        "combined_power_kw": 335,
+        "combined_torque_nm": 709,
+        "battery_kwh": 18.8,
+        "battery_usable_kwh": 14.7,
+        "drivetrain": "前轮由发动机驱动，后轮由电机驱动，无中间传动轴",
+        "height_mm": 1430,
+        "ground_clearance_mm": 144,
+        "curb_weight_kg": 1994,
+        "running_order_kg": 2064,
+        "gearbox": "8 挡自动（AW TG-81SD）",
+        "gear_ratios": [
+          5.25,
+          3.029,
+          1.95,
+          1.457,
+          1.221,
+          1.0,
+          0.809,
+          0.673
+        ],
+        "final_drive": 3.075,
+        "reverse_ratio": 4.015,
+        "top_speed_kmh": 180,
+        "accel_0_100_s": 4.6,
+        "sources": [
+          "https://proefritten.be/wp-content/uploads/2024/08/321758_2024_Volvo_V60_Technical_Specifications.pdf",
+          "https://volvoclub.org.uk/pdf/s60/s60-v60-specs-2024ed6.pdf"
+        ],
+        "notes": "发动机、电机、齿比、尺寸出自 MY2024 规格表，车重出自英国 MY2024 价目表（最低整备 / 含驾驶员）。MY2022 短续航版：发动机 223 kW/400 N·m（B4204T34），电机 65 kW/240 N·m，电池 11.6 kWh，0-100 为 4.9 s。“无中间传动轴”据电池布置在中央通道推断。"
+      },
+      "polestar_engineered": {
+        "model_full": "Volvo V60 T8 Polestar Engineered（2023 款，长续航版）",
+        "engine_code": null,
+        "power_kw": null,
+        "torque_nm": null,
+        "combined_power_kw": 335,
+        "combined_torque_nm": 709,
+        "curb_weight_kg": 2032,
+        "gearbox": "8 挡自动（AW TG-81 系列）",
+        "gear_ratios": [
+          5.25,
+          3.029,
+          1.95,
+          1.457,
+          1.221,
+          1.0,
+          0.809,
+          0.673
+        ],
+        "final_drive": 3.075,
+        "reverse_ratio": 4.015,
+        "tire_f": "235/40R19",
+        "tire_r": "235/40R19",
+        "rim_f": "8x19",
+        "rim_r": "8x19",
+        "brake_f_mm": 371,
+        "brake_r_mm": 320,
+        "suspension": "Öhlins 减振器 + Polestar 弹簧",
+        "spring_rate_f_n_per_mm": null,
+        "spring_rate_r_n_per_mm": null,
+        "top_speed_kmh": 180,
+        "accel_0_100_s": null,
+        "sources": [
+          "https://www.patrickvolvocars.com/2023-volvo-v60-recharge.htm",
+          "https://www.guideautoweb.com/en/makes/volvo/v60/2023/specifications/polestar-engineered-t8-awd/",
+          "https://www.ultimatespecs.com/car-specs/Volvo/129469/Volvo-V60-II-T8-AWD-Polestar-Engineered.html",
+          "https://www.volvoclub.org.uk/press/volvo2022/v60_2022_specs.pdf"
+        ],
+        "notes": "2023 款轮胎、制动、车重来自搜索摘要，未打开原页；车重另有 2039、2051、2078 kg。综合 335 kW 按 455 PS 换算；发动机单独功率来源写 312 hp，单位口径不明，故留 null。齿比和极速出自 MY2022 规格表的 Polestar Engineered 栏，沿用到 2023 款属推断。MY2022 版：发动机 233 kW/5800～6100 rpm、430 N·m/4500 rpm（B4204T48），后电机 65 kW/240 N·m，0-100 为 4.6 s。弹簧刚度查不到。"
+      }
+    },
+    "sources": {
+      "长/宽/高/轴距/前后悬/轮距/离地间隙（改款后）": [
+        "https://proefritten.be/wp-content/uploads/2024/08/321758_2024_Volvo_V60_Technical_Specifications.pdf",
+        "https://volvoclub.org.uk/pdf/s60/s60-v60-specs-2024ed6.pdf"
+      ],
+      "B5 AWD 发动机/齿比/终传/倒挡/最高转速/性能/迎风面积": [
+        "https://www.volvoclub.org.uk/press/volvo2022/v60_2022_specs.pdf"
+      ],
+      "Cd/悬架": [
+        "https://www.volvoclub.org.uk/press/volvo2022/v60_2022_specs.pdf",
+        "https://proefritten.be/wp-content/uploads/2024/08/321758_2024_Volvo_V60_Technical_Specifications.pdf"
+      ],
+      "功率扭矩复核": [
+        "https://volvoclub.org.uk/pdf/s60/s60-v60-specs-2024ed6.pdf",
+        "https://www.auto-data.net/en/volvo-v60-ii-2.0-b5-250hp-mild-hybrid-awd-automatic-40916"
+      ],
+      "车重": [
+        "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/s60-v60/3generation/322994/",
+        "https://www.angurten.de/is/technische-daten/Volvo-V60+II-B5+AWD+(250+PS)-184-kW-250-PS-1761-17444.html"
+      ],
+      "轮胎/轮圈": [
+        "https://www.wheel-size.com/size/volvo/v60/2023/",
+        "http://site.xgo.com.cn/h5/car/280152/config.html"
+      ],
+      "制动盘候选尺寸": [
+        "https://proefritten.be/wp-content/uploads/2024/08/321758_2024_Volvo_V60_Technical_Specifications.pdf"
+      ],
+      "改款前前后悬": [
+        "https://www.automoli.com/en/vehicles/volvo/v60/v60-ii-6137/"
+      ],
+      "前重比参考": [
+        "https://autos.yahoo.com/new-vehicles-and-reviews/articles/volvo-v60-111139770.html"
+      ],
+      "中国市场配置": [
+        "https://www.volvocars.com.cn/zh-cn/l/specifications/v60/",
+        "http://site.xgo.com.cn/h5/car/280152/config.html"
+      ],
+      "未经网页核实": [
+        "chassis_code",
+        "drivetrain（按需分配方式）",
+        "differential"
+      ]
+    },
+    "notes": [
+      "本条由两份规格表拼成：外形尺寸取 MY2024 规格表（改款后），B5 AWD 动力总成取 MY2022 规格表。MY2024 规格表已无 B5，只有 B3、B4、B6 AWD、T6、T8。",
+      "车长矛盾：改款后 4778 mm（取此值，前悬 855 + 轴距 2872 + 后悬 1051 正好相加吻合）；改款前 4761 mm（848 + 2872 + 1041），auto-data 等仍把旧值用于全部年款。前后悬是从 MY2024 规格表的尺寸图标注读出的。",
+      "车高 1437 mm、离地 148 mm 为空载；加 1 人后为 1432、142 mm。车宽 1850 mm 不含后视镜，折叠 1916 mm，展开 2040 mm。",
+      "轮距随轮圈变化，前后相同：16 寸 1610、17 寸 1603、18～19 寸 1600、20 寸 1593 mm。",
+      "车重 1850 kg 为 ADAC 所列 EU 口径，按 EU 定义含驾驶员，搜索摘要读取，对应 2021-12～2022-10 的 B5 AWD。与其他车的空车重比较时应扣除：沃尔沃 MY2024 资料中两种口径相差 70 kg，故估算空车约 1780 kg（curb_weight_kg_excl_driver_est）。",
+      "市场差异：中国 2025 款 B5 为前驱（184 kW/350 N·m，8AT，4778×1850×1437 mm，约 1778 kg），未见标准版四驱 B5；德国 B5 AWD 约到 2022-10 停售，之后四驱 B5 主要见于 V60 Cross Country（离地约 203 mm、终传 3.200，不可混用）。",
+      "功率平台 5400～5700 rpm，扭矩平台 1800～4800 rpm，power_rpm、torque_rpm 取起点。redline_rpm 取规格表的“最高发动机转速”6200 rpm。极速 180 km/h 为电子限速；0-100 另有 6.0 s 的说法（autoplenum）。",
+      "轮胎取 18 寸 235/45R18；另有 225/50R17、235/40R19（8Jx19 ET42）、245/35R20。18 寸规格有中国 B5 配置表与 wheel-size 支持，未确认是欧规 B5 AWD 的标配。",
+      "制动盘：规格表只列前 296/322/345/371 mm（对应 16/17/18/19 寸制动）、后 302/320 mm，未说明 B5 AWD 用哪种，留 null；brake_f_mm_est 345、brake_r_mm_est 320 为估算。",
+      "前重比查不到 B5 AWD 的数值。Yahoo 转载的英国 2024 年评测为 55:45（1730 kg，动力版本不明，疑为前驱 B3/B4），仅供参考。",
+      "chassis_code 225、四驱按需分配方式和开放式差速器出自已有知识，未经网页核实。year_to 留 null：截止年份未核实。",
+      "估算：frontal_area_m2 2.23 出自 MY2022 规格表，改款后的规格表未列，沿用。"
+    ],
+    "dynamics": {
+      "turn": {
+        "value": 11.0,
+        "confidence": "资料库",
+        "source": "ADAC：https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/s60-v60/3generation/322994/ ；Cross Country 11.3 m"
+      },
+      "ratio": {
+        "value": 16.6,
+        "confidence": "代用",
+        "source": "Cross Country B5 AWD 厂方表：https://www.volvoclub.org.uk/pdf/v60/v60cc-2025-specs.pdf"
+      },
+      "turns": {
+        "value": 3.0,
+        "confidence": "代用",
+        "source": "同左"
+      },
+      "assist": {
+        "value": 0.88,
+        "confidence": "厂方",
+        "source": "电动助力"
+      },
+      "brake100": {
+        "value": 35.0,
+        "confidence": "代用",
+        "source": "V60 D4，ADAC：https://www.carwow.de/volvo/v60"
+      },
+      "latg": {
+        "value": 0.85,
+        "confidence": "代用",
+        "source": "S60 Recharge，Car and Driver（被稳定系统压低）：https://motor-news.space/2022/car-reviews/tested-2023-volvo-s60-recharge-makes-the-leap/"
+      },
+      "spring": {
+        "value": [
+          32,
+          27
+        ],
+        "confidence": "估算",
+        "source": "按 1.25/1.3 Hz"
+      },
+      "roll": {
+        "value": 5.2,
+        "confidence": "估算",
+        "source": ""
+      },
+      "rollf": {
+        "value": 0.54,
+        "confidence": "估算",
+        "source": ""
+      },
+      "brk": {
+        "value": [
+          345,
+          30,
+          320,
+          20
+        ],
+        "confidence": "代用",
+        "source": "同 Cross Country 表"
+      },
+      "shift": {
+        "value": 0.18,
+        "confidence": "估算",
+        "source": "液力自动挡，动力不完全中断"
+      },
+      "turbo": {
+        "value": {
+          "na_torque_share": 0.55,
+          "spool_tau_s": 0.22,
+          "spool_rpm": 1800
+        },
+        "confidence": "估算",
+        "source": "小涡轮加 48 V 轻混补低速；份额按增压压力、时间常数按叶轮大小估算"
+      },
+      "engine_inertia": {
+        "value": 0.21,
+        "confidence": "估算",
+        "source": "曲轴加飞轮，按排量与缸数；转子机与短行程机较小"
+      }
+    }
+  }
+}
