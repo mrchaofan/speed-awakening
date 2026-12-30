@@ -38,7 +38,7 @@ for i,x in enumerate(SL):
     if "normalTexture" in j: nt=tex(j["normalTexture"]["index"],True); ME.set_material_instance_texture_parameter_value(mi,"Nrm",nt)
     ME.update_material_instance(mi); EA.save_loaded_asset(mi); m.set_material(i,mi)
 ns=m.get_editor_property("nanite_settings"); ns.enabled=True; ns.keep_percent_triangles=1; ns.trim_relative_error=0; m.set_editor_property("nanite_settings",ns); EA.save_loaded_asset(m)
-# 灯头发光材质：与 M_Glow 相同，只多“Red 半径内变红”。只换路灯网格那一槽；重跑 ue.sh city 之后要再跑一次本脚本
+# 灯头发光材质：与 M_Glow 相同，只多“Red 半径内闪烁、熄灭、变红”。只换路灯网格那一槽；重跑 ue.sh city 之后要再跑一次本脚本
 def new(n,cls,fac): return u.load_asset(D+"/"+n) if EA.does_asset_exist(D+"/"+n) else AT.create_asset(n,D,cls,fac)
 mpc=new("MPC_Ghost",u.MaterialParameterCollection,u.MaterialParameterCollectionFactoryNew())
 if not len(mpc.get_editor_property("vector_parameters")): v=u.CollectionVectorParameter(); v.set_editor_property("parameter_name","Red"); v.set_editor_property("default_value",u.LinearColor(0,0,0,0)); mpc.set_editor_property("vector_parameters",[v]); EA.save_loaded_asset(mpc)
@@ -50,7 +50,7 @@ def cus(code,y,**I):
     x.set_editor_property("inputs",q); [L(v[0],x,k,v[1]) for k,v in I.items()]; return x
 vc=E(u.MaterialExpressionVertexColor,0); wp=E(u.MaterialExpressionWorldPosition,200); nt=cp(u.load_asset("/Game/City/Materials/MPC_City"),"Night",400); rd=cp(mpc,"Red",600)
 O(cus("return C.rgb*0.6;",0,C=(vc,"")),X.MP_BASE_COLOR); O(E(u.MaterialExpressionConstant,900,r=.2),X.MP_ROUGHNESS)
-O(cus("float3 e=pow(C.rgb,1.2)*(CA>0.9?lerp(0.5,9.0,Night):lerp(0.03,2.4,Night)); float k=(R.w>0&&distance(WP.xy,R.xy)<R.w)?1:0; return lerp(e,float3(1,0.012,0.006)*min(max(max(e.r,e.g),e.b),1.5)*(1-R.z),k*Night);",300,C=(vc,""),CA=(vc,"A"),Night=(nt,""),WP=(wp,""),R=(rd,"")),X.MP_EMISSIVE_COLOR); ME.recompile_material(g); EA.save_loaded_asset(g)
+O(cus("float3 e=pow(C.rgb,1.2)*(CA>0.9?lerp(0.5,9.0,Night):lerp(0.03,2.4,Night)); float k=(R.w>0&&distance(WP.xy,R.xy)<R.w)?1:0; return lerp(e,e*max(R.z,0)+float3(1,0.012,0.006)*min(max(max(e.r,e.g),e.b),1.5)*max(-R.z,0),k*Night);",300,C=(vc,""),CA=(vc,"A"),Night=(nt,""),WP=(wp,""),R=(rd,"")),X.MP_EMISSIVE_COLOR); ME.recompile_material(g); EA.save_loaded_asset(g)
 fl=u.load_asset("/Game/City/Meshes/F_lamp"); gi=[i for i,x in enumerate(fl.static_materials) if str(x.material_slot_name)=="Glow"]; assert len(gi)==1; fl.set_material(gi[0],g); EA.save_loaded_asset(fl)
 gc=u.load_asset("/Game/City/Materials/M_GlowCar")                          # 公交、列车的灯换成不受熄灯影响的同款材质
 for n in ("T_car4","T_head","T_mid"):

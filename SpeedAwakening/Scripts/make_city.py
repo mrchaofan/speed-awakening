@@ -21,7 +21,7 @@ if not EA.does_asset_exist(P):
     c=AT.create_asset("MPC_City",MD,u.MaterialParameterCollection,u.MaterialParameterCollectionFactoryNew()); L=[]
     for n in("Night","Wet"): s=u.CollectionScalarParameter(); s.set_editor_property("parameter_name",n); s.set_editor_property("default_value",0.); L.append(s)
     c.set_editor_property("scalar_parameters",L); EA.save_loaded_asset(c)
-GP="/Game/Ghost/MPC_Ghost"                                                 # 夜里女鬼周围熄灯：Red = (中心 x, 中心 y, 路灯也熄灭的程度 0~1, 半径)，由 SACity::Redden 写
+GP="/Game/Ghost/MPC_Ghost"                                                 # 夜里女鬼周围的灯：Red = (中心 x, 中心 y, 1 原色全亮 / 0 全灭 / -1 全红, 半径)，由 SACity::Redden 写
 if not EA.does_asset_exist(GP):
     c=AT.create_asset("MPC_Ghost","/Game/Ghost",u.MaterialParameterCollection,u.MaterialParameterCollectionFactoryNew()); v=u.CollectionVectorParameter(); v.set_editor_property("parameter_name","Red"); v.set_editor_property("default_value",u.LinearColor(0,0,0,0)); c.set_editor_property("vector_parameters",[v]); EA.save_loaded_asset(c)
 GPC=u.load_asset(GP); LIT=("GlowCar","TrainGlass")                          # 公交、列车的灯不受影响
@@ -51,9 +51,9 @@ class Mt:
         s.c[n]=r; return r
     def cu(s,code,ty,prop,**I):
         """I: 着色器变量名=输入名"""
-        if prop==X.MP_EMISSIVE_COLOR and s.n not in LIT:                   # 灯：女鬼周围熄灭，边缘 20 m 过渡；远处路面上画的路灯光斑（Asphalt）跟着路灯先红后灭
-            i=code.rindex("return "); e=code[i+7:].strip().rstrip(";"); I=dict(I,WP="WP",RED="RED"); off="float3(e_.r,e_.r*0.03,e_.r*0.015)*(1-RED.z)" if s.n=="Asphalt" else "float3(0,0,0)"
-            code=code[:i]+"float3 e_="+e+"; if(RED.w<=0) return e_; float far_=saturate((distance(WP.xy,RED.xy)-RED.w)/2000.0+1); return lerp(%s,e_,far_);"%off
+        if prop==X.MP_EMISSIVE_COLOR and s.n not in LIT:                   # 灯：女鬼周围闪烁、熄灭、变红，边缘 20 m 过渡；红色亮度封顶 1.5，再亮会曝成粉白
+            i=code.rindex("return "); e=code[i+7:].strip().rstrip(";"); I=dict(I,WP="WP",RED="RED")
+            code=code[:i]+"float3 e_="+e+"; if(RED.w<=0) return e_; float far_=saturate((distance(WP.xy,RED.xy)-RED.w)/2000.0+1); return lerp(e_*max(RED.z,0)+float3(1,0.012,0.006)*min(max(max(e_.r,e_.g),e_.b),1.5)*max(-RED.z,0),e_,far_);"
         x=s.e(u.MaterialExpressionCustom,output_type=ty,code=code); L=[]
         for k in I: i=u.CustomInput(); i.set_editor_property("input_name",k); L.append(i)
         x.set_editor_property("inputs",L)

@@ -58,9 +58,10 @@ public:
 	/** 比赛层：全细节走廊改到新路线（分帧，黑幕下用）；清空/恢复赛道上的车流 */
 	void SetCorridor(const struct FSARoute& R); bool CorridorBusy() const { return CorBusy != 0; } void CloseRoad(const FSARoute* R); int32 Sweep(); int32 Mend();
 	/** 让 QuietP 周围 QuietR 厘米内少有车：看不见的车流先收走，也不在这一带复原；看得见的照常开走 */
-	FVector QuietP = FVector::ZeroVector, GhostP = FVector::ZeroVector; bool bGhost = false; float QuietR = 0; int32 Hush();
-	/** 女鬼周围熄灯：RedP 周围 RedGoal 厘米内（不分高低）窗、店铺、招牌、灯串全灭，路灯变红；bRedOut 时路灯也灭。从中心向外扩散、收回，RedR 是此刻的半径，RedOut 是路灯熄灭的程度。车灯、公交与列车的灯不受影响 */
-	FVector RedP = FVector::ZeroVector; float RedGoal = 0, RedR = 0; void Redden(float Dt); UPROPERTY() TObjectPtr<class UMaterialParameterCollection> RedMpc; int32 RedLit = 0, OutLit = 0; bool bRedOut = false; float RedOut = 0;
+	FVector QuietP = FVector::ZeroVector, GhostP = FVector::ZeroVector; bool bGhost = false, bGhostStill = false; float QuietR = 0; int32 Hush();
+	/** 女鬼周围的灯（RedP 周围 RedGoal 厘米内，不分高低：路灯、窗、店铺、招牌、灯串）：Flick 闪烁 → Dark 熄灭 → Crimson 变红。从中心向外扩散、收回，RedR 是此刻的半径；RedZ 1 原色全亮、0 全灭、-1 全红。车灯、公交与列车的灯不受影响 */
+	enum ERedMode : uint8 { Flick, Dark, Crimson }; ERedMode RedMode = Flick; FVector RedP = FVector::ZeroVector; float RedGoal = 0, RedR = 0, RedZ = 1, FlickT = 0; bool bFlickOn = true; int32 FlickN = 0, RedLit = 0, OutLit = 0;
+	void Haunt(const FVector& P, float R) { RedP = P; RedGoal = R; RedMode = Flick; RedZ = 1; FlickT = 0; bFlickOn = true; FlickN = 0; } void Redden(float Dt); UPROPERTY() TObjectPtr<class UMaterialParameterCollection> RedMpc;
 	 int32 CorridorTiles() const { int32 N = 0; for (const auto& T : Tiles) N += T.Value.bCorridor; return N; }
 	/** C 周围正在打滑的车流后轮，供轮胎烟、胎印与声音读取 */
 	/** 测试用：在指定位置添一件街具（只有碰撞与断开逻辑，断开后才显示） */

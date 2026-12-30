@@ -172,11 +172,6 @@ void USAChassis::ApplyMass()
 	FPhysicsCommand::ExecuteWrite(BodyInstance.GetPhysicsActor(), [&](const FPhysicsActorHandle& H) { FPhysicsInterface::SetMass_AssumesLocked(H, S.mass); FPhysicsInterface::SetMassSpaceInertiaTensor_AssumesLocked(H, I); FPhysicsInterface::SetComLocalPose_AssumesLocked(H, FTransform(C)); FPhysicsInterface::SetSleepEnergyThreshold_AssumesLocked(H, 0); FPhysicsInterface::SetSolverPositionIterationCount_AssumesLocked(H, 10); });
 }
 
-void USAChassis::Halt()
-{
-	SetPhysicsLinearVelocity(FVector::ZeroVector); SetPhysicsAngularVelocityInRadians(FVector::ZeroVector); LastV = PreV = FVector::ZeroVector; for (auto& W : Sim.w) W.omega = 0; if (Sim.gear > 1) Sim.gear = 1; Sim.engine = Sim.s.idle * PI / 30; Sim.clutch = 0;
-}
-
 void USAChassis::Teleport(const FTransform& T, float Sp)
 {
 	SetWorldTransform(T, false, nullptr, ETeleportType::ResetPhysics); const FVector V = T.GetRotation().GetForwardVector() * Sp; SetPhysicsLinearVelocity(V); SetPhysicsAngularVelocityInRadians(FVector::ZeroVector); Sim.reset(); Drv.reset(); Hist.Reset(); LastV = PreV = V;

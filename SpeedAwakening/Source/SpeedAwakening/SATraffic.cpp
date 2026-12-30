@@ -115,6 +115,7 @@ void ASACity::Move(float Dt)
 	{
 		for (TActorIterator<ASATraffic> R(GetWorld()); R; ++R) if (R->bActive && (R->bHit || !Rigs.Contains(*R))) Obst.Add({ R->GetActorLocation(), R->GetActorForwardVector(), Dims(R->Chassis->CarId), R->bHit && Rigs.Contains(*R), R->GetVelocity().SizeSquared() < 900 });
 		if (const auto* Sp = GetWorld()->GetSubsystem<USASpots>()) Sp->Bodies(MeP, 40000, [&](const FTransform& Q, const FVector2D& Wd) { Obst.Add({ Q.GetLocation(), Q.GetUnitAxis(EAxis::X), Wd, false, true }); });
+		if (bGhostStill) Obst.Add({ GhostP, FVector::XAxisVector, FVector2D(26, 26), false, true });   // 撞过的女鬼定在路上：车流像绕停着的车一样绕开
 		for (const FObst& O : Obst) if (!O.bHit) Around.Add({ O.P, FVector::ZeroVector, O.F, O.D, -1, -1 });
 	}
 	// 路线某处左右还有多少余量：横向打墙和护栏，向下探路缘、人行道和坎
@@ -529,7 +530,7 @@ void ASATraffic::OnHit(UPrimitiveComponent*, AActor* O, UPrimitiveComponent* C, 
 {
 	const USAChassis* Q = Cast<USAChassis>(C); static const bool bEv = FParse::Param(FCommandLine::Get(), TEXT("SANpcEv")); if (bEv) if (const APawn* Pw = Cast<APawn>(O); Pw && Q && C != Chassis) { static double Lt = -9; const double Nw = GetWorld()->GetTimeSeconds(); if (Nw - Lt > .05) { Lt = Nw; const FVector D = Pw->GetActorLocation() - GetActorLocation(), Fa = GetActorForwardVector(), Fb = Pw->GetActorForwardVector(); UE_LOG(LogTemp, Display, TEXT("SA_EV t=%.2f k=%d i=%d hit=%d vn=%.0f vp=%.0f dot=%.2f nx=%.0f ny=%.0f px=%.0f py=%.0f x=%.0f y=%.0f z=%.0f"), Nw, Kind, Index, bHit, (Chassis->PreV | Fa) * .036, (Q->PreV | Fb) * .036, Fa | Fb, D | Fa, D | GetActorRightVector(), -(D | Fb), -(D | Pw->GetActorRightVector()), Pw->GetActorLocation().X, Pw->GetActorLocation().Y, Pw->GetActorLocation().Z); } }
 	if (!bHit && (Q || FMath::Abs(H.ImpactNormal.Z) < .6f)) { bHit = true; HitAt = GetWorld()->GetTimeSeconds(); }
-	ASAGhost* Gh = Cast<ASAGhost>(H.GetActor()); if (Gh && (Gh->bSpent || ASAGhost::Slow(Chassis->PreV))) return; const FVector V0 = Chassis->PreV;   // 女鬼：与玩家同一规则
+	ASAGhost* Gh = Cast<ASAGhost>(H.GetActor()); if (Gh && (Gh->bSpent || ASAGhost::Slow(Chassis->PreV))) { Gh->Touch += Gh->bSpent; return; } const FVector V0 = Chassis->PreV;   // 女鬼：与玩家同一规则
 	Chassis->Hit(N, H, Q ? Q->PreV : FVector::ZeroVector, !Q, Q ? Q->Sim.s.mass : 1e9f); if (Gh) Gh->Struck(*Chassis, false, V0, N, H);
 }
 void ASATraffic::Wake(const FString& Id, UStaticMesh* M, const FTransform& T, float Speed, const TArray<float>& Data, bool bParked)
