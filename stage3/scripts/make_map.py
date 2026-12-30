@@ -228,8 +228,9 @@ for i,l in enumerate(LANES):
             if j<m/2: CUT[SO[i]:SO[i]+j+1]=True
             else: CUT[SO[i]+j+1:SO[i+1]]=True
             say("  端头台阶",RD[l["r"]]["n"],l["s"],j,m)
+STUCK=0
 for l in LINK:
-    if l["cost"]>l["L"]+5500: OB.hit(l["P"]); say("  躲不开的障碍",RD[SR[l["a"]]]["n"],"->",RD[SR[l["b"]]]["n"],l["k"],OB.last[:2])
+    if l["cost"]>l["L"]+5500: STUCK+=1; OB.hit(l["P"]); say("  躲不开的障碍",RD[SR[l["a"]]]["n"],"->",RD[SR[l["b"]]]["n"],l["k"],OB.last[:2])
 LINK=[l for l in LINK if not CUT[l["a"]] and not CUT[l["b"]]]                # 撞硬障碍的连线：去掉后连通不受影响就去掉
 def main_n(L): _,q=connected_components(graph(L),directed=True,connection="strong"); return np.bincount(q).max()
 n0=main_n(LINK); hard=[l for l in LINK if l["cost"]>l["L"]+5500]; ks=[l for l in LINK if l["cost"]<=l["L"]+5500]
@@ -240,6 +241,8 @@ else:
         if main_n(q)>=n0-12: LINK=q; say("去掉撞障碍的连线",RD[SR[l["a"]]]["n"],"->",RD[SR[l["b"]]]["n"])
 nu=sum(l["k"]==1 for l in LINK)
 G=graph(LINK); nc_,lab=connected_components(G,directed=True,connection="strong"); big=np.bincount(lab).argmax(); say("路口连线",len(LINK)-nu,"掉头",nu,"最大强连通 %d / %d 点（%.1f%%）"%((lab==big).sum(),NS,(lab==big).mean()*100))
+if STUCK: print("不成立：有 %d 处路口转向被障碍挡死"%STUCK); sys.exit(1)
+if (lab==big).mean()<.97: print("不成立：路网被切断，主连通块不到 97%，多半是封路件放到了通车的路上"); sys.exit(1)
 for i,l in enumerate(LANES):
     k=lab[SO[i]:SO[i+1]]!=big
     if k.any(): w=np.nonzero(k)[0]; say("  不在主连通块",i,l["r"],RD[l["r"]]["n"],l["s"],"%d/%d 点 [%d..%d]"%(k.sum(),len(k),w[0],w[-1]))

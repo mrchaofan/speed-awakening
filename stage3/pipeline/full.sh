@@ -11,7 +11,7 @@ run surf $P stage3/scripts/road_surf.py $D raw
 run walls $P stage3/scripts/road_walls.py $D raw
 [ -n "$FROM" ] || { rm -rf walled; cp -Rc "$D" walled; }
 run seal $P stage3/scripts/seal_city.py $D $D
-run close $P stage3/scripts/close_city.py $D $D -t "$W/close_tests"
+run close $P stage3/scripts/close_city.py $D $D -r raw -t "$W/close_tests"
 run cars $P stage3/scripts/settle_cars.py $D
 run props $P stage3/scripts/settle_props.py $D
 run plinth $P stage3/scripts/plinth.py $D

@@ -12,7 +12,7 @@ from scipy.spatial import cKDTree
 import reach_audit as ra
 from roadwork_kit import kit,SPEC,atlas
 from meshlib import G as Mesh
-A=[x for x in sys.argv[1:] if not x.startswith("-")]; IN,OUT=Path(A[0]),Path(A[1]); TST=Path(sys.argv[sys.argv.index("-t")+1]) if "-t" in sys.argv else Path("out"); DRY="-n" in sys.argv; A=A[:2]
+A=[x for x in sys.argv[1:] if not x.startswith("-")]; IN,OUT=Path(A[0]),Path(A[1]); TST=Path(sys.argv[sys.argv.index("-t")+1]) if "-t" in sys.argv else Path("out"); RAW=Path(sys.argv[sys.argv.index("-r")+1]); DRY="-n" in sys.argv; A=A[:2]
 SOLID=dict(W_deck=("Concrete",),W_jdeck=("Concrete",),W_bridge=("Concrete","Plaster","Metal"),L_beam=("Concrete",))
 # 各件碰撞盒：中心、尺寸（米，局部系）。水泥墩用竖直面盒，车轮不会顺坡面爬上去
 BOX=dict(J_njb=[(0,0,.45,2.0,.50,.90)],J_horse0=[(0,0,.13,1.35,.50,.26),(0,0,.53,1.28,.32,.66)],J_cone=[(0,0,.03,.38,.38,.06),(0,0,.36,.18,.18,.68)],J_rail=[(0,0,.61,2.0,.05,.95),(-.72,0,.03,.05,.64,.06),(.72,0,.03,.05,.64,.06)],J_hoard0=[(0,0,1.05,2.4,.10,2.1),(0,-.72,.1,2.36,.28,.20)],J_sign0=[(0,0,1.0,1.5,.05,.75),(0,-.28,.12,1.1,.60,.24)],J_sign2=[(0,0,1.0,.9,.05,.90),(0,-.28,.12,.66,.60,.24)],J_sign3=[(0,0,1.3,.9,.05,1.8),(0,-.28,.12,.66,.60,.24)],J_turn=[(0,0,.85,1.2,.05,.6),(0,-.28,.12,.9,.60,.24)],J_beacon=[(0,0,.12,.14,.12,.24),(0,0,.37,.18,.10,.30)],J_arrow=[(0,0,1.75,1.5,.10,.88),(0,-.32,.30,1.46,1.0,.60)],J_tower=[(0,0,.72,2.1,1.2,1.0),(-.7,0,3.4,.14,.14,4.4)],J_hut=[(0,0,1.34,6.12,2.55,2.66)],J_pipes=[(0,0,.52,3.0,2.3,1.0),(0,0,1.45,1.9,2.3,.9)],J_pallet=[(0,0,.40,1.2,1.0,.80)])
@@ -113,7 +113,7 @@ def put(gd,k,p,face,z0,jit=0.,sx=1.,lift=0.,must=False):
     NEW[k].append((p[0]*100,p[1]*100,(min(zc,(za+zb)/2)-.008+lift)*100,-math.degrees(a),math.degrees(math.atan2(zb-za,2*e)),sx*100/100,1,1,1,1,1)); return True
 # ---------- 2 断头路 ----------
 w0=world(np.zeros(len(SE),"u1"),I,broken=False); gd=Gnd(w0); asp=[]
-import re,json
+import re
 ROAD=[(nm,S["Asphalt"][0]/100,S["Asphalt"][2]) for nm,c,na,S in RM if re.match(r"W_road|W_junction",nm)]; AT=np.vstack([V[F] for _,V,F in ROAD]).astype(float); AC=AT.mean(1)
 def paved(p,z): 
     t=AT[(abs(AC[:,:2]-p).max(1)<14)&(abs(AC[:,2]-z)<3)]; return any(Polygon(x[:,:2]).buffer(.02).contains(Point(p)) for x in t)
@@ -142,21 +142,21 @@ def road_z(p,z):
     t=AT[(abs(AC[:,:2]-p[:2]).max(1)<20)&(abs(AC[:,2]-z)<3)]
     if not len(t): return z
     a=t[:,0]; u=t[:,1]-a; v=t[:,2]-a; q=p[:2]-a[:,:2]; D=u[:,0]*v[:,1]-u[:,1]*v[:,0]; D=np.where(abs(D)<1e-9,1e-9,D); x=(q[:,0]*v[:,1]-q[:,1]*v[:,0])/D; y=(u[:,0]*q[:,1]-u[:,1]*q[:,0])/D; k=(x>=-.01)&(y>=-.01)&(x+y<=1.01); h=a[k,2]+x[k]*u[k,2]+y[k]*v[k,2]; return float(h[abs(h-z).argmin()]) if len(h) else z
-# 断头段骨架（左右边线成对）。原始路面网格的顶点前半是左边线、后半是右边线；seal_city.py 会重排顶点，那时改读下面这个文件。平面位置两者相同，标高按当前路面重求
-SK=Path(__file__).with_name("road_ends.json"); ENDS=[]
+# 断头段骨架（左右边线成对）。只从刚生成的原始路面（-r 目录）算：那里顶点前半是左边线、后半是右边线，后面各步会重排顶点。平面位置两者相同，标高按当前路面重求
+ENDS=[]
 def skeleton():
-    o=[]
-    for nm,V,F in ROAD:
+    o=[]; RW=[(nm,S["Asphalt"][0]/100,S["Asphalt"][2]) for nm,c,na,S in ra.meshes(RAW/"city_mesh.bin") if re.match(r"W_road|W_junction",nm)]; T=np.vstack([V[F] for _,V,F in RW]).astype(float); C=T.mean(1)
+    on=lambda p,z:any(Polygon(x[:,:2]).buffer(.02).contains(Point(p)) for x in T[(abs(C[:,:2]-p).max(1)<14)&(abs(C[:,2]-z)<3)])
+    for nm,V,F in RW:
         if not re.fullmatch(r"W_road\d+",nm): continue
         n=len(V)//2
         for a in(0,-1):
             i=0 if a==0 else n-1; st=1 if a==0 else -1; m=(V[i]+V[i+n])/2; j=i
             while 0<=j+st<n and np.hypot(*((V[j]+V[j+n])/2-m)[:2])<4: j+=st
             d=(m-(V[j]+V[j+n])/2)[:2]; d=d/np.hypot(*d)
-            if not paved(m[:2]+d*2,m[2]): k=np.arange(i,i+st*min(n,80),st); o.append(dict(road=nm,left=V[k].round(4).tolist(),right=V[k+n].round(4).tolist()))
+            if not on(m[:2]+d*2,m[2]): k=np.arange(i,i+st*min(n,80),st); o.append(dict(road=nm,left=V[k].round(4).tolist(),right=V[k+n].round(4).tolist()))
     return o
-if any("W_seal" in r[0] for r in RM): SKD=json.load(open(SK))
-else: SKD=skeleton(); json.dump(SKD,open(SK,"w"),separators=(",",":"))
+SKD=skeleton()
 for e in SKD:
     L,R=np.array(e["left"],float),np.array(e["right"],float); n=len(L); V=np.vstack([L,R])
     M=(L+R)/2; dz=np.array([road_z(c*.98+M[min(k+1,n-1)]*.02,c[2])-c[2] for k,c in enumerate(M)]); V[:,2]+=np.r_[dz,dz]; m=(V[0]+V[n])/2; j=next((k for k in range(n) if np.hypot(*(M[k]-M[0])[:2])>=4),n-1); d=(M[0]-M[j])[:2]; d/=np.hypot(*d); ENDS.append((e["road"],0,1,n,V,m,d,float(np.hypot(*(L[0]-R[0])[:2]))))
