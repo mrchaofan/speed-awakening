@@ -33,7 +33,7 @@ class Yard(Lot):
         for nm,c,S in ms.meshes((D/"city_mesh.bin").read_bytes()):
             if nm.startswith(("F_scoot","F_bike","F_bin")): s.mesh[nm]=np.vstack([v[f] for _,v,f in S if len(f)]).astype(float)
             if nm in s.I and len(s.I[nm]): V=np.vstack([v[f].reshape(-1,3) for _,v,f in S if len(f)]).astype(float); BB[nm]=V
-            if nm.startswith("W_seal"): W+=[v[f].reshape(-1,3,3) for _,v,f in S if len(f)]
+            if nm.startswith("W_plinth"): W+=[v[f].reshape(-1,3,3) for _,v,f in S if len(f)]
         W=np.vstack(W or [np.zeros((0,3,3))]).astype(float)*[.01,-.01,.01]; n=np.cross(W[:,1]-W[:,0],W[:,2]-W[:,0]); W=np.ascontiguousarray(W[abs(n[:,2])<.5*np.linalg.norm(n,axis=1)],C.T.dtype).reshape((-1,)+C.T.shape[1:]); s.WK=np.zeros(len(W),C.K.dtype); s.W3=W; s.wh=s.B.sp_new(len(W),W.ctypes.data,s.WK.ctypes.data)      # 封口墙、立柱：后加的，物件没有给它们让过位
         for nm in s.I:
             if nm.startswith(KIND+("H_sit",)): s.sh[nm]=Shape(nm,BB[nm])

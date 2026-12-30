@@ -1,9 +1,17 @@
 """台基：plinth.py 数据目录 [-n 只算不写]。在 settle_props.py 之后运行；它在放宽范围里仍放不平的桌子、站亭，脚下砌一块混凝土台基，整组落在台面上。可重复执行。
-只加不删：面写进 W_seal_*（Concrete，带碰撞，与 seal_lips.py 同一做法），台面水平、比最高地面高 2 cm，四边接到最低地面以下 35 cm；桌子台基离地超过 28 cm 的一边加一级踏步。
+只加不删：面写进 W_plinth_*（Concrete，带碰撞，封闭方块），台面水平、比最高地面高 2 cm，四边接到最低地面以下 35 cm；桌子台基离地超过 28 cm 的一边加一级踏步。
 选址：机动车道、行人线、赛道、停车点、停放车、街具、护栏、墙都让开；台基越矮越好，其次少挪。单位米。"""
 import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).parent))
-import numpy as np, citybin as cb, settle_props as sp, seal_city as sc, seal_shape as sh
+import numpy as np, citybin as cb, settle_props as sp, seal_shape as sh
 from settle_cars import ang
+class Tiles:
+    """按 260 m 分块收集台基，写成 W_plinth_*"""
+    def __init__(s): s.d={}
+    def add(s,mt,V,F): V=np.asarray(V,float); nm="W_plinth_%d_%d"%tuple(np.floor((V[:,:2].mean(0)+2100)/260).astype(int)); s.d.setdefault(nm,cb.Mesh(nm,1,0)).add(mt,V*100,F)
+class Tiles:
+    """按 260 m 分块收集台基，写成 W_plinth_*"""
+    def __init__(s): s.d={}
+    def add(s,mt,V,F): V=np.asarray(V,float); nm="W_plinth_%d_%d"%tuple(np.floor((V[:,:2].mean(0)+2100)/260).astype(int)); s.d.setdefault(nm,cb.Mesh(nm,1,0)).add(mt,V*100,F)
 SIZE=dict(F_table=(1.02,1.02),F_bus=(2.72,.55)); HMAX=dict(F_table=.95,F_bus=1.3)
 def rect(k,Y):
     """台基中心（局部）与半边长。站亭的立柱和长椅都在后半边，前面 0.7 m 就是行人线，台基只托到长椅前 0.4 m"""
@@ -42,11 +50,11 @@ def site(Y,me,g):
         if len(q): return (q[0],l[0]),""
     return None,why
 def block(S,o,a,e,z0,z1):
-    """无底方块：中心、朝向、半边长、底、顶"""
-    V=o+sp.rot(np.array([a]),np.array([(-1,-1),(1,-1),(1,1),(-1,1)])*e)[0]; V=np.vstack([np.c_[V,np.full(4,z)] for z in(z0,z1)])*[1,-1,1]; F=[[4,5,6],[4,6,7]]+[t for i in range(4) for j in[(i+1)%4] for t in([i,j,j+4],[i,j+4,i+4])]; F=np.array(F); n=cb.face(V,F); C=V.mean(0); r=((V[F].mean(1)-C)*n).sum(1)<0; F[r]=F[r][:,::-1]
+    """方块：中心、朝向、半边长、底、顶"""
+    V=o+sp.rot(np.array([a]),np.array([(-1,-1),(1,-1),(1,1),(-1,1)])*e)[0]; V=np.vstack([np.c_[V,np.full(4,z)] for z in(z0,z1)])*[1,-1,1]; F=[[4,5,6],[4,6,7],[0,2,1],[0,3,2]]+[t for i in range(4) for j in[(i+1)%4] for t in([i,j,j+4],[i,j+4,i+4])]; F=np.array(F); n=cb.face(V,F); C=V.mean(0); r=((V[F].mean(1)-C)*n).sum(1)<0; F[r]=F[r][:,::-1]
     v=V[F].reshape(-1,3); S.add("Concrete",v,np.arange(len(v)).reshape(-1,3))                 # 面各用各的顶点，棱角不发糊
 def main():
-    D=Path(sys.argv[1]); Y=sp.Yard(D); M=cb.read_mesh(str(D/"city_mesh.bin")); S=sc.Seal(); S.d={k:m for k,m in M.items() if k.startswith("W_seal_")}; n0={k:sum(len(s[5]) for s in m.S) for k,m in M.items()}; n=0
+    D=Path(sys.argv[1]); Y=sp.Yard(D); M=cb.read_mesh(str(D/"city_mesh.bin")); S=Tiles(); S.d={k:m for k,m in M.items() if k.startswith("W_plinth_")}; n0={k:sum(len(s[5]) for s in m.S) for k,m in M.items()}; n=0
     for me,g in enumerate(Y.G):
         k,i=g[0]
         if not k.startswith(("F_table","F_bus")) or Y.good(g): continue

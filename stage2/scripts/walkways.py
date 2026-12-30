@@ -29,13 +29,6 @@ def fix_mesh(b):
             P,Q=top[nm]; c=P[Q].mean(1); m=V[F].mean(1); d,i=cKDTree(c[:,:2]).query(m[:,:2]); bad=((m-c[i])[:,:2]*n[:,:2]).sum(1)<0
         G=F.copy(); G[bad]=G[bad][:,::-1]; F[:]=G; nf+=int(bad.sum())
         n=face(V.astype(float),F); s=np.zeros((len(V),3)); [np.add.at(s,F[:,k],n) for k in range(3)]; N[(N*s).sum(1)<0]*=-1
-    # 挡墙：墙顶与护坡应朝上、墙面朝路。整片朝里时画面被剔除，而且单面三角碰撞会让车从路侧直接穿过
-    WL={}
-    for nm,mt,V,N,F in S:
-        if nm.startswith("W_wall") and len(F): WL.setdefault(nm,[]).append((V,N,F))
-    for q in WL.values():
-        if sum(face(V.astype(float),F)[:,2].sum() for V,N,F in q)<0:
-            for V,N,F in q: F[:]=F[:,::-1].copy(); N*=-1; nf+=len(F)
     # 碰撞以看得见的模型为准：人行道、护栏参与碰撞；隐藏的 C_rail 是“空气墙”，停用
     o=8
     for _ in range(struct.unpack_from("<i",b,4)[0]):

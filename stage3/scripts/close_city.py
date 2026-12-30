@@ -13,7 +13,7 @@ import reach_audit as ra
 from roadwork_kit import kit,SPEC,atlas
 from meshlib import G as Mesh
 A=[x for x in sys.argv[1:] if not x.startswith("-")]; IN,OUT=Path(A[0]),Path(A[1]); TST=Path(sys.argv[sys.argv.index("-t")+1]) if "-t" in sys.argv else Path("out"); DRY="-n" in sys.argv; A=A[:2]
-SOLID=dict(W_deck=("Concrete",),W_jdeck=("Concrete",),W_mural=("Mural",),W_bridge=("Concrete","Plaster","Metal"),L_beam=("Concrete",))
+SOLID=dict(W_deck=("Concrete",),W_jdeck=("Concrete",),W_bridge=("Concrete","Plaster","Metal"),L_beam=("Concrete",))
 # 各件碰撞盒：中心、尺寸（米，局部系）。水泥墩用竖直面盒，车轮不会顺坡面爬上去
 BOX=dict(J_njb=[(0,0,.45,2.0,.50,.90)],J_horse0=[(0,0,.13,1.35,.50,.26),(0,0,.53,1.28,.32,.66)],J_cone=[(0,0,.03,.38,.38,.06),(0,0,.36,.18,.18,.68)],J_rail=[(0,0,.61,2.0,.05,.95),(-.72,0,.03,.05,.64,.06),(.72,0,.03,.05,.64,.06)],J_hoard0=[(0,0,1.05,2.4,.10,2.1),(0,-.72,.1,2.36,.28,.20)],J_sign0=[(0,0,1.0,1.5,.05,.75),(0,-.28,.12,1.1,.60,.24)],J_sign2=[(0,0,1.0,.9,.05,.90),(0,-.28,.12,.66,.60,.24)],J_sign3=[(0,0,1.3,.9,.05,1.8),(0,-.28,.12,.66,.60,.24)],J_turn=[(0,0,.85,1.2,.05,.6),(0,-.28,.12,.9,.60,.24)],J_beacon=[(0,0,.12,.14,.12,.24),(0,0,.37,.18,.10,.30)],J_arrow=[(0,0,1.75,1.5,.10,.88),(0,-.32,.30,1.46,1.0,.60)],J_tower=[(0,0,.72,2.1,1.2,1.0),(-.7,0,3.4,.14,.14,4.4)],J_hut=[(0,0,1.34,6.12,2.55,2.66)],J_pipes=[(0,0,.52,3.0,2.3,1.0),(0,0,1.45,1.9,2.3,.9)],J_pallet=[(0,0,.40,1.2,1.0,.80)])
 for a,b in(("J_horse1","J_horse0"),("J_hoard1","J_hoard0"),("J_hoard2","J_hoard0"),("J_sign1","J_sign0")): BOX[a]=BOX[b]

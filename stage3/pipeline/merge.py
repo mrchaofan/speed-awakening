@@ -7,7 +7,7 @@ import sys,os,json,time; from pathlib import Path
 H=Path(__file__).resolve().parent; sys.path.insert(0,str(H.parent/"scripts"))
 import numpy as np, citybin as cb
 FULL=3
-SPLIT={"W_bridge":("Concrete","Plaster","Metal"),"W_mural":("Mural",)}       # 与 close_city.SOLID 一致：这些材质带碰撞，其余拆到 W_trim_*
+SPLIT={"W_bridge":("Concrete","Plaster","Metal")}       # 与 close_city.SOLID 一致：这些材质带碰撞，其余拆到 W_trim_*
 SETTLE=("F_","H_","V_","M_","P_")                                            # 新增这些实例后要重新落座、清路
 def tris(q,pos=False):
     """每个三角形一个键。pos=True 只看顶点位置且不分正反（用来在成品里找，补在背后的反向面也一起找到）；否则含法线、UV、颜色与绕序"""

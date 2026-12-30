@@ -31,14 +31,14 @@ def build(rid,P,Z,W,T,Nl,ds,ground,wl):
             loft(g,"Plaster",[ring(cc,bz,2.9,1.75),ring(cc,z-6,2.3,1.35),ring(cc,z+4,2.1,1.2),ring(cc,z+H-S["n"]*S["dz"]-4,1.7,1.1),ring(cc,z+H,1.7,1.1),ring(cc,z+H+1.2,1.2,.7)],CON)
             g.box("Glow",(*cc,z+H+1.5),(.7,.7,.6),(1,.22,.16,1),yaw=yaw)
         for zc,dh,w in((z-4.8,2.8,3.4),(z+H-S["n"]*S["dz"]-3.4,2.8,2.4)): g.box("Plaster",(*c,zc),(w,2*h-1.8,dh),CON,yaw=yaw)   # 下横梁托住主梁，上横梁在锚固区下沿
-        top=max(wl+1.6,float(ground[k])+.6); g.box("Concrete",(*c,(bz+top)/2),(10.,2*h+6.,top-bz),CON,yaw=yaw,skip=("b",))       # 承台
+        top=max(wl+1.6,float(ground[k])+.6); g.box("Concrete",(*c,(bz-.5+top)/2),(10.,2*h+6.,top-bz+.5),CON,yaw=yaw)       # 承台
         for e in(1,-1):
             for i in range(S["n"]):
                 q=k+e*(S["first"]+i*S["step"])/ds; assert 0<q<N-1
                 lo,hi=min(lo,q),max(hi,q); pc,tq,oq,zq=at(P,q),at(T,q),at(Nl,q),zz(q); oq/=np.hypot(*oq); yq=math.atan2(tq[1],tq[0]); hq=float(np.interp(q,np.arange(N),W))/2+OFF; za=z+H-1.6-(S["n"]-1-i)*S["dz"]
                 for s in(1,-1):
                     a=np.array([*(c+o*s*h+t*e*1.5),za]); b=np.array([*(pc+oq*s*hq),zq-.25]); l=float(np.linalg.norm(b-a)); u=(b-a)/l; r=float(np.clip(.13+.05*(l-40)/80,.13,.18))     # φ26～36 cm（真实大跨斜拉索 PE 护套的上限）
-                    g.tube("Metal",a,b,r,n=8,col=RED,cap=False); L.append((rid,k,e,s,i,a,b,r))
+                    g.tube("Metal",a+u*.05,b-u*.05,r,n=8,col=RED); L.append((rid,k,e,s,i,a,b,r))
                     g.tube("Paint",b,b-u*2.4,r*1.7,n=8,col=STEEL); g.tube("Paint",a,a+u*1.6,r*1.7,n=8,col=STEEL)             # 梁端、塔端套筒
                     g.box("Plaster",(*(pc+oq*s*(hq-1.2)),zq-.75),(1.3,3.1,.8),CON,yaw=yq)                                  # 梁侧锚块（挑出护栏外）
     i0,i1=int(lo)-2,int(hi)+3; Q=np.arange(i0,i1+1,2); Q=Q if Q[-1]==i1 else np.r_[Q,i1]                                       # 有索段的箱梁：底板窄、腹板内收

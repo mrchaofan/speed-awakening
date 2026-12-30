@@ -316,7 +316,7 @@ def follow(D,M,V,z0):
         return o
     ch=0; mx=0
     for k,m in M.items():
-        if k[:2] not in("W_","S_","C_") or k in("W_water","S_h","S_v") or sr.ROAD(k) or k.startswith("W_mural"): continue
+        if k[:2] not in("W_","S_","C_") or k in("W_water","S_h","S_v") or sr.ROAD(k): continue
         for q in m.S:
             e=d(q[1]/100.); e=np.minimum(e,0) if k=="W_terrain" else e
             if abs(e).max(initial=0)>.002: q[1]=q[1].copy(); q[1][:,2]+=(100*e).astype("f4"); ch+=1; mx=max(mx,abs(e).max())

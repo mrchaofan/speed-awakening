@@ -12,8 +12,8 @@
 import sys,os,json,time,subprocess,hashlib,shutil,re; from pathlib import Path
 R=Path(__file__).resolve().parents[2]; os.chdir(R); LIVE=R/"SpeedAwakening/Content/Data"; BASE=R/"stage3/基准城市"; PREV=R/"stage3/基准城市_上一版正式数据"; PY=[str(R/".venv/bin/python"),"-W","ignore"]; PL=R/"stage3/pipeline"; W=Path("/tmp/sa/city_work"); T0=time.time()
 CITY=["city_mesh.bin","city_inst.bin","city_static.txt","city_path.bin","city_move.bin","guards.bin","props.bin","map.bin","roadnet.bin","zones.bin","spots.txt",*[f"route{i}.bin" for i in(1,3,7,9,10)]]; ROUTES=CITY[-5:]; IN=CITY[2:]   # IN：生成与修补会读到的上一版小文件，固定下来，同样的脚本才会得到同样的城市
-REPAIR=["guard_segments","seal_city","seal_road","seal_shape","seal_lips","seal_audit","close_city","roadwork_kit","reach_audit","settle_cars","settle_props","plinth","road_block","smooth_all","fast_heights","road_surf","road_walls","road_clip","road_proof","fast_over","road_marks","cut_roads","slivers","split_col","drape_moves","citybin","make_spots"]
-MID=["seal_city","seal_road","seal_shape","seal_lips","seal_audit","close_city","roadwork_kit","settle_cars","settle_props","plinth","road_block","smooth_all"]   # 只在全量里跑的修补：改了它们才必须全量；路面、护墙、裁边、标线等每次更新都会整套重算
+REPAIR=["guard_segments","seal_city","seal_road","seal_shape","seal_audit","close_city","roadwork_kit","reach_audit","settle_cars","settle_props","plinth","road_block","smooth_all","fast_heights","road_surf","road_walls","road_clip","road_proof","fast_over","road_marks","cut_roads","slivers","split_col","drape_moves","citybin","make_spots"]
+MID=["seal_city","seal_road","seal_shape","seal_audit","close_city","roadwork_kit","settle_cars","settle_props","plinth","road_block","smooth_all"]   # 只在全量里跑的修补：改了它们才必须全量；路面、护墙、裁边、标线等每次更新都会整套重算
 say=lambda *a:print("[%4.0fs]"%(time.time()-T0),*a,flush=True); sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 def die(m,c=1): say("停止：",m); sys.exit(c)
 def clone(a,b): shutil.rmtree(b,ignore_errors=True); Path(b).parent.mkdir(parents=True,exist_ok=True); subprocess.run(["cp","-Rc",str(a),str(b)],check=True)
@@ -48,7 +48,7 @@ def bake(tex=False):
     t=log.read_text(errors="ignore"); k=re.search(r"跳过未变 (\d+) / (\d+)",t); ok="SA_CITY 关卡 ok=True 未生效属性=[]" in t and k; say("烘焙","重做 %d / %s 个网格"%(int(k[2])-int(k[1]),k[2]) if k else "没有结果","用时 %.0fs"%(time.time()-s)); return ok or die(f"烘焙失败，日志 {log}；可用 city.py rollback 换回")
 def check(D,log):
     """每次都查全图，互不依赖的一起跑：路面扫描、几何验证、标线接缝、小地图、重置区、可达性缺口"""
-    j=[("路面扫描",["bash",PL/"road_scan.sh",D]),("几何验证",PY+["stage3/scripts/road_proof.py",D]),("小地图",PY+["stage3/scripts/make_map.py","--data",D]),("重置区",PY+["stage3/scripts/zones.py",D]),("标线接缝",PY+["stage3/scripts/marks_check.py",D]),("缺口",PY+["stage3/scripts/reach_audit.py",D,"-o",log])]; bad=together(j,W,log); g=re.findall(r"^(\S+) 处 (\d+)",(Path(log)/"缺口.log").read_text(),re.M)
+    j=[("封闭",PY+["stage3/scripts/closed_check.py",D]),("路面扫描",["bash",PL/"road_scan.sh",D]),("几何验证",PY+["stage3/scripts/road_proof.py",D]),("小地图",PY+["stage3/scripts/make_map.py","--data",D]),("重置区",PY+["stage3/scripts/zones.py",D]),("标线接缝",PY+["stage3/scripts/marks_check.py",D]),("缺口",PY+["stage3/scripts/reach_audit.py",D,"-o",log])]; bad=together(j,W,log); g=re.findall(r"^(\S+) 处 (\d+)",(Path(log)/"缺口.log").read_text(),re.M)
     if bad or len(g)<7 or any(int(n) for _,n in g): die("检查没过 %s %s，日志 %s"%(bad,[x for x in g if x[1]!="0"],log))
     say("全图缺口 0，几何验证全部成立")
 def update(dry):
@@ -62,7 +62,7 @@ def update(dry):
     r=step("合并",PY+[PL/"merge.py",BASE/"walled",BASE/"mid",W/"walled",X],W,L/"合并.log",(0,3)); print((L/"合并.log").read_text().strip())
     if r==3: die("这次改动要跑 city.py full",3)
     if r: die("合并失败")
-    go("补洞",PL/"patch.py",X); go("落座",PL/"local.py",X); clone(X,W/"mid")
+    go("落座",PL/"local.py",X); clone(X,W/"mid")
     go("裁边","stage3/scripts/road_clip.py",D); go("标线","stage3/scripts/road_marks.py",D); go("切块","stage3/scripts/cut_roads.py","cut",D); go("碰撞面","stage3/scripts/split_col.py",D); go("车流贴地","stage3/scripts/drape_moves.py",D); go("停车点","stage3/scripts/make_spots.py","write",D); check(D,str(L))      # 护墙一动，车位可能放不下车，每次重找并复核
     if dry: say("只算不换入，结果在",X); return
     adopt(W,"update",any(sha(f)!=sha(R/"stage2/tex"/f.name) for f in (W/"stage2/tex").glob("T_mark*.png")))

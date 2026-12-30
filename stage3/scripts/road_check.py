@@ -5,7 +5,7 @@ from scipy.spatial import cKDTree; from scipy.sparse.csgraph import connected_co
 Dn,Do=[x.rstrip("/")+"/" for x in sys.argv[1:3]]; up=lambda T:(lambda n:T[n[:,2]>.5*np.linalg.norm(n,axis=1)+1e-9])(-np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]))
 def load(D):
     M=cb.read_mesh(D+"city_mesh.bin"); g=lambda f:np.concatenate([np.zeros((0,3,3))]+[m.tri() for k,m in M.items() if f(k,m)]).astype(float)/100
-    return M,g(lambda k,m:k.startswith(("W_road","W_junction"))),g(lambda k,m:k.startswith("C_drive")),up(g(lambda k,m:k[:2]=="W_" and not k.startswith(("W_road","W_junction","W_water","W_mural"))))
+    return M,g(lambda k,m:k.startswith(("W_road","W_junction"))),g(lambda k,m:k.startswith("C_drive")),up(g(lambda k,m:k[:2]=="W_" and not k.startswith(("W_road","W_junction","W_water"))))
 N=load(Dn); O=load(Do); rng=np.random.default_rng(5)
 def sample(T,n): a=np.linalg.norm(np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]),axis=1); i=rng.choice(len(T),n,p=a/a.sum()); return (T[i]*rng.dirichlet([1,1,1],n)[:,:,None]).sum(1)
 def top(T,P,lo,hi):

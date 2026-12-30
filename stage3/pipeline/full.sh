@@ -23,6 +23,7 @@ run split $P stage3/scripts/split_col.py $D
 run drape $P stage3/scripts/drape_moves.py $D
 run roadchk bash "$PLD/road_scan.sh" $D
 run proof $P stage3/scripts/road_proof.py $D
+run closed $P stage3/scripts/closed_check.py $D
 run spots $P stage3/scripts/make_spots.py write $D
 mkdir -p reach; s=$SECONDS; $P stage3/scripts/make_map.py --data $D > map.log 2>&1 & a=$!   # 最后三步互不依赖，同时跑
 $P stage3/scripts/zones.py $D > zones.log 2>&1 & b=$!; $P stage3/scripts/reach_audit.py $D -o reach > reach.log 2>&1 & c=$!

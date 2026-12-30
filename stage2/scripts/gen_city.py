@@ -121,8 +121,8 @@ def apron(g,a,b,o,z0_,yaw):
     ta,za=march(a,o,z0_); tb,zb=march(b,o,z0_)
     if abs(ta-tb)>5: ta=tb=min(ta,tb); za=zb=z0_
     za,zb=np.clip([za+.1,zb+.1],z0_-1.5,z0_+1.5); pa,pb=a+o*ta,b+o*tb
-    g.quad("Paver",(*a,z0_+.02),(*pa,za),(*pb,zb),(*b,z0_+.02)); APQ.append((Polygon([a,pa,pb,b]).buffer(0),min(z0_,za,zb))); g.quad("Concrete",(*pa,za-3),(*pb,zb-3),(*pb,zb),(*pa,za)); APR.append((*((a+b)/2),min(ta,tb),*((b-a)/np.hypot(*(b-a))),*o,z0_))
-    for e,pe,ze in((a,pa,za),(b,pb,zb)): g.quad("Concrete",(*e,z0_-3),(*pe,ze-3),(*pe,ze),(*e,z0_)); g.quad("Concrete",(*e,z0_),(*pe,ze),(*pe,ze-3),(*e,z0_-3))
+    g.quad("Paver",(*a,z0_+.02),(*pa,za),(*pb,zb),(*b,z0_+.02)); g.quad("Concrete",(*b,z0_-3),(*pb,zb-3),(*pa,za-3),(*a,z0_-3)); g.quad("Concrete",(*b,z0_-3),(*a,z0_-3),(*a,z0_+.02),(*b,z0_+.02)); APQ.append((Polygon([a,pa,pb,b]).buffer(0),min(z0_,za,zb))); g.quad("Concrete",(*pa,za-3),(*pb,zb-3),(*pb,zb),(*pa,za)); APR.append((*((a+b)/2),min(ta,tb),*((b-a)/np.hypot(*(b-a))),*o,z0_))
+    g.quad("Concrete",(*a,z0_-3),(*pa,za-3),(*pa,za),(*a,z0_+.02)); g.quad("Concrete",(*b,z0_+.02),(*pb,zb),(*pb,zb-3),(*b,z0_-3))
     t=min(ta,tb); m=(a+b)/2; u=(b-a)/np.hypot(*(b-a)); r=rng.random(); h=lambda s_:z0_+.02+((za+zb)/2-z0_)*s_/max((ta+tb)/2,.1)
     if t>5.9 and r<.38 and rng.random()<.8: put("F_bulbs",*(m+o*.1),h(.1),yaw)
     if t>3.2 and r<.38: put(f"F_table{int(rng.integers(3)==0)}",*(m+o*2.2),h(2.2),rng.uniform(0,6)); (put(f"F_table{int(rng.integers(3)==0)}",*(m+o*4.6+u*.5),h(4.6),rng.uniform(0,6)) if t>6.5 else None)
@@ -142,23 +142,53 @@ def downs(a,b,o,base,top0,fh):
     for j in np.nonzero(dn)[0]:                                          # 紧贴着路的开间不做，免得阳台伸进车道
         if near_road(*(m[j]+o*1.3))[0]<1.: dn[j]=0
     return dn
-def down_walls(g,mat,a,b,o,base,top0,fh,dn):
-    """负楼层的墙底：层数相同的开间合成一片，下段是埋进山坡的墙脚，上段与街面以上同一种墙芯（退进 0.3 m）"""
-    k=len(dn); e=a+np.outer(np.linspace(0,1,k+1),b-a)
-    for r in np.split(np.arange(k),np.nonzero(np.diff(dn))[0]+1):
-        p,q=e[r[0]],e[r[-1]+1]; z=top0-dn[r[0]]*fh; g.quad("Concrete",(*p,base),(*q,base),(*q,z),(*p,z))
-        if dn[r[0]]: g.quad(mat,(*(p-o*.3),z),(*(q-o*.3),z),(*(q-o*.3),top0),(*(p-o*.3),top0),(.25,.25,.25,1))
+def inset(q,d):
+    """逆时针轮廓向内退 d，转角对接：相邻两面墙在同一条棱上相交，外壳才封闭"""
+    e=np.roll(q,-1,0)-q; n=np.c_[-e[:,1],e[:,0]]/np.hypot(*e.T)[:,None]; m=np.roll(n,1,0); r=q+(n+m)/np.maximum(1+(n*m).sum(1),.25)[:,None]*d
+    if not Polygon(r).is_valid:                                      # 腰部比两层墙还窄：那几个角少退一些，免得两边的墙互相穿过、翻面
+        k=len(q); c=np.array([min(LineString([q[j],q[(j+1)%k]]).distance(Point(q[i])) for j in range(k) if j not in(i,(i-1)%k)) for i in range(k)]); f=np.minimum(1,.35*c/d); r=q+(r-q)*f[:,None]; stat["窄腰楼收薄墙角"]+=1 if d>.25 else 0
+        if not Polygon(r).is_valid: print("  内缩仍自交",q.mean(0).round(1),d)
+    return r
+def lid(g,mat,q,qi,z,col):
+    """屋面：沿用外轮廓的三角划分，只把顶点移到内缩后的位置；尖角处内缩轮廓会自交，直接三角化会多出一块"""
+    t=G(); t.poly(mat,q,z); [g.add(mat,np.c_[qi[[int(np.argmin(np.hypot(*(q-v[:2]).T))) for v in V]],np.full(3,z)],[[0,1,2]],None,col) for V,*_ in t.d[mat]]
+def face(g,mat,P,to,col=(1,1,1,1)):
+    """四边形，正面朝 to"""
+    P=[np.asarray(p,float) for p in P]; n=np.cross(P[1]-P[0],P[2]-P[0])+np.cross(P[2]-P[0],P[3]-P[0]); g.quad(mat,*(P if n@np.asarray(to,float)>0 else P[::-1]),col=col)
+def panel(g,at,rt,u0,u1,v0,v1,mat,col=(1,1,1,1),R=()):
+    """一面墙一张皮：at(u,v) 给出平面上的点，rt=±1 为从外面看时 u 向右为正/负。R 里的 (u0,u1,v0,v1,材质,颜色) 是墙面上换材质的格子（窗），不是贴在墙外的另一张面；材质 None 为洞口"""
+    R=[r for r in R if r[0]<u1-1e-6 and r[1]>u0+1e-6 and r[2]<v1-1e-6 and r[3]>v0+1e-6]; cut=lambda a,b,L:np.unique(np.round([a,b,*[x for x in L if a<x<b]],6)); U,V=cut(u0,u1,[x for r in R for x in r[:2]]),cut(v0,v1,[x for r in R for x in r[2:4]])
+    for a,b in zip(U,U[1:]):
+        for c,d in zip(V,V[1:]):
+            r=next((r for r in R if r[0]<(a+b)/2<r[1] and r[2]<(c+d)/2<r[3]),None)
+            if r and r[4] is None: continue
+            l,e=(a,b) if rt>0 else (b,a); x=(lambda u:((u-r[0]) if rt>0 else (r[1]-u))/(r[1]-r[0])) if r else (lambda u:float(u==e)); y=(lambda v:(r[3]-v)/(r[3]-r[2])) if r else (lambda v:float(v==c))
+            g.quad(r[4] if r else mat,at(l,c),at(e,c),at(e,d),at(l,d),r[5] if r else col,uv=((x(l),y(c)),(x(e),y(c)),(x(e),y(d)),(x(l),y(d))))
+def foot(g,mat,a,b,ai,bi,o,base,top0,fh,dn,z0,z1):
+    """一面墙的墙脚与负楼层：层数相同的开间合成一片，下段是埋进山坡的墙脚，上段与街面以上同一种墙芯（退进 0.3 m）。退台的台面、台阶侧面、转角都接上。z0、z1：左右邻墙的墙脚标高"""
+    k=len(dn); e=a+np.outer(np.linspace(0,1,k+1),b-a); ei=e-o*.3; ei[0],ei[-1]=ai,bi; u=(*((b-a)/np.hypot(*(b-a))),0); R=np.split(np.arange(k),np.nonzero(np.diff(dn))[0]+1); Z=[z0]+[top0-dn[r[0]]*fh for r in R]+[z1]
+    for x,r in enumerate(R):
+        i,j=r[0],r[-1]+1; p,q,pi,qi=e[i],e[j],ei[i],ei[j]; z=Z[x+1]; g.quad("Concrete",(*p,base),(*q,base),(*q,z),(*p,z)); g.quad("Concrete",(*p,z),(*q,z),(*qi,z),(*pi,z))
+        if dn[r[0]]: g.quad(mat,(*pi,z),(*qi,z),(*qi,top0),(*pi,top0),(.25,.25,.25,1))
+        for zn,v,vi,s_ in((Z[x],p,pi,1),(Z[x+2],q,qi,-1)):               # 邻段更高：露出它的端面
+            if zn>z+1e-6: face(g,"Concrete",((*v,z),(*vi,z),(*vi,zn),(*v,zn)),np.array(u)*s_)
+CUR=None                                                                 # 正在盖的塔楼：裙房、塔身、冠顶同属一栋
+def own(q):
+    """每栋楼一个网格，按平面位置命名：改一栋不影响别栋"""
+    if CUR: return CUR
+    c=np.asarray(q)[:,:2].mean(0); k=f"S_{int(round(c[0]))+2000}_{int(round(c[1]))+1000}"; assert k not in shell,k; return k
 def building(q,floors,base,top0,style,tint,name="bld",roofz=None,shops=True):
     """q: 逆时针轮廓(米)；base 埋入底标高；top0 首层地坪；按开间逐层布置构件"""
-    q=np.asarray(q); fh=3.0; key=f"S_{int((q[:,0].mean()+1700)//260)}_{int((q[:,1].mean()+800)//260)}"; g=shell[key]; t4=(*tint,1); t=style[-1] if style!="glass" else "P"; mat="Tile" if t=="T" else "Plaster"
+    q=np.asarray(q); fh=3.0; g=shell[own(q)]; t4=(*tint,1); t=style[-1] if style!="glass" else "P"; mat="Tile" if t=="T" else "Plaster"
     n=len(q); top=top0+floors*fh; c0=q.mean(0); lod=near_road(*c0)[0]
-    DN={}
+    qi,qp=inset(q,.3),inset(q,.2); DN=[]; g.poly("Concrete",q,base,up=False)
+    for i in range(n): a,b=q[i],q[(i+1)%n]; e_=(b-a)/np.hypot(*(b-a)); DN.append(downs(a,b,np.array([e_[1],-e_[0]]),base,top0,fh))
     for i in range(n):
-        a,b=q[i],q[(i+1)%n]; L=np.hypot(*(b-a)); 
+        a,b=q[i],q[(i+1)%n]; L=np.hypot(*(b-a))
+        u=(b-a)/L; o=np.array([u[1],-u[0]]); yaw=math.atan2(-u[1],-u[0]); a_,b_=qi[i],qi[(i+1)%n]; ap,bp=qp[i],qp[(i+1)%n]
+        dn=DN[i]; foot(g,mat,a,b,a_,b_,o,base,top0,fh,dn,top0-DN[i-1][-1]*fh,top0-DN[(i+1)%n][0]*fh); r2=np.random.default_rng([108,int(abs(a.sum())*100),int(abs(b.sum())*100)]); g.quad(mat,(*a_,top0),(*b_,top0),(*b_,top),(*a_,top),(.25,.25,.25,1))
+        g.quad(mat,(*a,top),(*b,top),(*b,top+1.1),(*a,top+1.1),t4); g.quad("Concrete",(*bp,top+.02),(*ap,top+.02),(*ap,top+1.1),(*bp,top+1.1)); g.quad("Concrete",(*a,top+1.1),(*b,top+1.1),(*bp,top+1.1),(*ap,top+1.1)); g.quad("Concrete",(*a_,top),(*b_,top),(*b,top),(*a,top))
         if L<.3: continue
-        u=(b-a)/L; o=np.array([u[1],-u[0]]); yaw=math.atan2(-u[1],-u[0]); a_,b_=a-o*.3,b-o*.3
-        dn=downs(a,b,o,base,top0,fh); down_walls(g,mat,a,b,o,base,top0,fh,dn); DN[i]=dn; r2=np.random.default_rng([108,int(abs(a.sum())*100),int(abs(b.sum())*100)]); g.quad(mat,(*a_,top0),(*b_,top0),(*b_,top),(*a_,top),(.25,.25,.25,1))
-        g.quad(mat,(*a,top),(*b,top),(*b,top+1.1),(*a,top+1.1),t4); g.quad("Concrete",(*(b-o*.2),top),(*(a-o*.2),top),(*(a-o*.2),top+1.1),(*(b-o*.2),top+1.1)); g.quad("Concrete",(*a,top+1.1),(*b,top+1.1),(*(b-o*.2),top+1.1),(*(a-o*.2),top+1.1))
         k=max(1,round(L/W_)); sx_=L/k/W_
         mids=a+np.outer((np.arange(k)+.5)/k,b-a); col_=rng.choice(6,k,p=[.26,.2,.18,.1,.2,.06]) if L>5 else np.full(k,5); bk=rng.integers(3,size=k)
         for j in range(k):
@@ -183,14 +213,14 @@ def building(q,floors,base,top0,style,tint,name="bld",roofz=None,shops=True):
                 if dr>230 and nme.startswith("B_cage"): nme="B_win_"
                 if f==1 and f0 and nme[:5] in("B_ac_","B_cag","B_bal"): nme="B_win_" if j%3 else "B_bath_"      # 店招正上方不挂空调外机、防盗网
                 put(nme+t,*m,z,yaw,s=(sx_,1,1),c=tuple(np.clip(np.array(tint)*rg_.uniform(.93,1.05),0,1)))
-    g.poly("Plaster",q,top+.02,col=tuple(np.array([(.30,.30,.29),(.24,.235,.22),(.34,.24,.19),(.22,.27,.25)][rng.integers(4)]))+(.9,));
+    lid(g,"Plaster",q,qp,top+.02,col=tuple(np.array([(.30,.30,.29),(.24,.235,.22),(.34,.24,.19),(.22,.27,.25)][rng.integers(4)]))+(.9,));
     if floors>19:                                                    # 高楼轮廓灯
         lc=[(1,.62,.28,1),(.25,.75,1,1),(1,.3,.55,1),(.55,.9,1,1),(1,.8,.5,1)][rng.integers(5)]; vert=rng.random()<.5
         for i in range(n):
             a,b=q[i],q[(i+1)%n]; L=np.hypot(*(b-a))
             if L<4: continue
             o=np.array([(b-a)[1],-(b-a)[0]])/L; ya=math.atan2(*(b-a)[::-1]); g.box("Glow",(*((a+b)/2+o*.15),top+1.2),(L,.35,.6),lc,ya)
-            if vert: zl=top0-fh*min(int(DN[i][0]) if i in DN else 0,int(DN[(i-1)%n][-1]) if (i-1)%n in DN else 0); g.box("Glow",(*(a+o*.12),(zl+top)/2),(.45,.45,top-zl),lc,ya)
+            if vert: zl=top0-fh*min(int(DN[i][0]),int(DN[i-1][-1])); g.box("Glow",(*(a+o*.12),(zl+top)/2),(.45,.45,top-zl),lc,ya)
     L1=np.hypot(*(q[1]-q[0])); yw=math.atan2(*(q[1]-q[0])[::-1]); pg=Polygon(q).buffer(-3)
     if pg.area>14:
         x0,y0,x1,y1=pg.bounds
@@ -202,48 +232,59 @@ def building(q,floors,base,top0,style,tint,name="bld",roofz=None,shops=True):
     taken.append(Polygon(q)); stat[name]+=1
 W_=3.3
 def ring_(c,u,v,wa,wb,ex,tw,z,m=36):
-    th=np.arange(m+1)*2*np.pi/m; x=np.sign(np.cos(th))*abs(np.cos(th))**ex*wa/2; y=np.sign(np.sin(th))*abs(np.sin(th))**ex*wb/2; ct,st_=math.cos(tw),math.sin(tw); x,y=x*ct-y*st_,x*st_+y*ct; return np.c_[c+np.outer(x,u)+np.outer(y,v),np.full(m+1,z)]
+    th=np.arange(m+1)*2*np.pi/m; cx,sy=np.cos(th).round(12),np.sin(th).round(12); x=np.sign(cx)*abs(cx)**ex*wa/2; y=np.sign(sy)*abs(sy)**ex*wb/2; ct,st_=math.cos(tw),math.sin(tw); x,y=x*ct-y*st_,x*st_+y*ct; return np.c_[c+np.outer(x,u)+np.outer(y,v),np.full(m+1,z)]
 def curtain(g,rs_,col=(.6,.6,.6,1)):
     """幕墙放样：UV 按 3.3 m 开间 × 3.6 m 层高"""
     for A_,B_ in zip(rs_,rs_[1:]):
         L_=np.r_[0,np.cumsum(np.hypot(*np.diff(A_[:,:2],axis=0).T))]; k=round(L_[-1]/3.3); ua=L_/L_[-1]*k; uv=np.vstack([np.c_[ua,A_[:,2]/3.6],np.c_[ua,B_[:,2]/3.6]]); g.strip("Glass",A_,B_,col,uvs=uv,smooth=True)
-def band_h(g,mat,P,h,col,closed=True,flip=False):
-    """水平点列 P 上的竖直平带（下沿 P、上沿 P+h）：灯环/顶环用，每段 2 三角"""
-    P=np.asarray(P,float); g.strip(mat,P,P+[0,0,h],col,closed=closed,flip=flip)
-def band_v(g,mat,P,nrm,w,col,flip=True):
-    """竖直点列 P 上的竖向平带：宽 w 沿水平切向，nrm 为朝外水平法向；flip=True 时正面朝外"""
-    P=np.asarray(P,float); nr=np.asarray(nrm,float); nr=nr/np.maximum(np.hypot(*nr.T),1e-9)[:,None]; tg=np.c_[-nr[:,1],nr[:,0]]*.5*w; A=P.copy(); B=P.copy(); A[:,:2]-=tg; B[:,:2]+=tg; g.strip(mat,A,B,col,flip=flip)
+def bar(g,mat,S,col,closed=False,smooth=False):
+    """截面扫成的实体条。S：n×4×3，每个截面四点依次相邻；closed 首尾相接成环，否则两端封口"""
+    S=np.asarray(S,float); c=S.mean(1); w=np.arange(len(S) if closed else len(S)-1); v=(w+1)%len(S)
+    for k in range(4):
+        A,B=S[:,k],S[:,(k+1)%4]; n=np.cross(A[v]-A[w],B[w]-A[w]); g.strip(mat,A,B,col,closed=closed,flip=bool((n*((A+B)[w]/2-c[w])).sum()<0),smooth=smooth)
+    if not closed: face(g,mat,S[0],c[0]-c[1],col); face(g,mat,S[-1],c[-1]-c[-2],col)
+def band_h(g,mat,P,h,col,dep=.12):
+    """水平环带（下沿 P、高 h），向环心方向厚 dep"""
+    P=np.asarray(P,float); d=P[:,:2].mean(0)-P[:,:2]; I=P.copy(); I[:,:2]+=d/np.hypot(*d.T)[:,None]*dep; z=np.array([0,0,h]); bar(g,mat,np.stack([P,P+z,I+z,I],1),col,closed=True)
+def band_v(g,mat,P,nrm,w,col,dep=.45):
+    """竖直点列 P 上的竖向灯条：宽 w 沿水平切向，nrm 为朝外水平法向，向内厚 dep（嵌进幕墙）；两端缩进 2 cm，不与顶面、底面共面"""
+    P=np.array(P,float); P[0,2]+=.02; P[-1,2]-=.02; nr=np.asarray(nrm,float); nr=nr/np.maximum(np.hypot(*nr.T),1e-9)[:,None]; tg=np.c_[-nr[:,1],nr[:,0],nr[:,0]*0]*.5*w; I=P.copy(); I[:,:2]-=nr*dep; bar(g,mat,np.stack([P-tg,P+tg,I+tg,I-tg],1),col)
+def belt(g,mat,A,e,out,h,col,dep=.7):
+    """幕墙外的水平腰线：玻璃环 A、朝外单位向量 e，挑出 out、半高 h，内侧嵌进幕墙"""
+    O,I=A.copy(),A.copy(); O[:,:2]+=e*out; I[:,:2]+=e*(out-dep); z=np.array([0,0,h]); bar(g,mat,np.stack([O-z,O+z,I+z,I-z],1),col,closed=True,smooth=True)
 def crown(g,c,u,v,wa,wb,z,ex,tw,kind,lc):
     if kind==0:                                                           # 尖塔
         g.tube("Metal",(*c,z),(*c,z+34),.8,.22,n=8,col=(.7,.72,.75,.35)); g.box("Glow",(*c,z+34.2),(.7,.7,.7),(1,.05,.03,1)); [g.tube("Metal",(*(c+u*a*wa*.3+v*b*wb*.3),z),(*c,z+15),.32,n=6,col=(.7,.72,.75,.35)) for a in(-1,1) for b in(-1,1)]
     elif kind==1:                                                         # 格栅冠：24 根斜杆 + 顶环平带
-        A=ring_(c,u,v,wa*1.0,wb*1.0,ex,tw,z,48); B=ring_(c,u,v,wa*1.1,wb*1.1,ex,tw+.12,z+11,48); [g.tube("Metal",a,b,.28,n=6,col=(.75,.78,.8,.35),cap=False) for a,b in zip(A[::2][:-1],B[::2][:-1])]; band_h(g,"Glow",B[:-1],.35,lc,closed=True)
+        A=ring_(c,u,v,wa*1.0,wb*1.0,ex,tw,z,48); B=ring_(c,u,v,wa*1.1,wb*1.1,ex,tw+.12,z+11,48); [g.tube("Metal",a,b,.28,n=6,col=(.75,.78,.8,.35)) for a,b in zip(A[::2][:-1],B[::2][:-1])]; band_h(g,"Glow",B[:-1],.35,lc)
     elif kind==2:                                                         # 斜切顶灯环：3 圈平带
-        for k in range(3): A=ring_(c,u,v,wa*(1.02-.0*k),wb*1.02,ex,tw,z+1+k*2.2,36); band_h(g,"Glow",A[:-1],.30,lc,closed=True)
+        for k in range(3): A=ring_(c,u,v,wa*(1.02-.0*k),wb*1.02,ex,tw,z+1+k*2.2,36); band_h(g,"Glow",A[:-1],.30,lc)
     else: g.tube("Concrete",(*c,z),(*c,z+3),min(wa,wb)*.36,n=20); g.tube("Metal",(*c,z+3),(*c,z+3.5),min(wa,wb)*.46,n=24,col=(.3,.42,.36,.5)); g.box("Glow",(*c,z+4),(.6,.6,.6),(1,.05,.03,1))
 def tower(q,floors,base,top0,name):
     """高层：裙房 + 塔身；塔身三类：扭转曲面、退台幕墙、竖肋石材"""
-    q=np.asarray(q); R=Polygon(q).minimum_rotated_rectangle; e=np.array(R.exterior.coords)[:4]; a,b=np.hypot(*(e[1]-e[0])),np.hypot(*(e[2]-e[1])); u=(e[1]-e[0])/a; 
+    global CUR
+    q=np.asarray(q); CUR=own(q); R=Polygon(q).minimum_rotated_rectangle; e=np.array(R.exterior.coords)[:4]; a,b=np.hypot(*(e[1]-e[0])),np.hypot(*(e[2]-e[1])); u=(e[1]-e[0])/a; 
     if b>a: u=(e[2]-e[1])/b; a,b=b,a
     v=np.array([-u[1],u[0]]); c=np.array(R.centroid.coords[0]); c0_=c; pf=int(rng.integers(3,6)); H=floors*3.3; form=rng.integers(3) if is_north(c[None])[0] else 2; lc=[(1,.62,.28,1),(.25,.75,1,1),(1,.3,.55,1),(.55,.9,1,1),(1,.8,.5,1)][rng.integers(5)]
-    building(q,pf,base,top0,rng.choice(["oT","oP"]),TINT[rng.integers(len(TINT))],name); z0=top0+pf*3+.1; zt=top0+H; key=f"S_{int((c[0]+1700)//260)}_{int((c[1]+800)//260)}"; g=shell[key]; a,b=min(a*.86,46),min(b*.86,34)
+    building(q,pf,base,top0,rng.choice(["oT","oP"]),TINT[rng.integers(len(TINT))],name); z0=top0+pf*3+.1; zt=top0+H; g=shell[CUR]; a,b=min(a*.86,46),min(b*.86,34)
+    if form<2: z0-=.1                                                    # 塔身座进裙房屋面，不留缝
     if form==0:
         tw=rng.uniform(.35,1.1)*rng.choice([-1,1]); ex=rng.uniform(.38,.8); bl=rng.uniform(-.12,.12); n=30; ss=np.linspace(0,1,n+1); f=lambda s_:(1-.24*s_**1.8+bl*math.sin(math.pi*s_)); rs_=[ring_(c,u,v,a*f(s_),b*f(s_),ex,tw*s_,z0+(zt-z0)*s_) for s_ in ss]; curtain(g,rs_)
         for k in range(0,36,9):
-            P_=np.array([p_[k]+[*(p_[k][:2]-c)/np.hypot(*(p_[k][:2]-c))*.2,0] for p_ in rs_]); band_v(g,"Glow",P_,P_[:,:2]-c,.35,lc,flip=True)
-        for A_ in rs_[3::4]: d_=np.c_[(A_[:,:2]-c)/np.hypot(*(A_[:,:2]-c).T)[:,None]*.25,np.zeros(len(A_))]; g.strip("Metal",A_+d_-[0,0,.5],A_+d_+[0,0,.5],(.72,.75,.78,.35),smooth=True)
-        fa,ex_,tw_=f(1),ex,tw; g.poly("Concrete",rs_[-1][:-1,:2],zt)
+            P_=np.array([p_[k]+[*(p_[k][:2]-c)/np.hypot(*(p_[k][:2]-c))*.2,0] for p_ in rs_]); band_v(g,"Glow",P_,P_[:,:2]-c,.35,lc)
+        for A_ in rs_[3::4]: belt(g,"Metal",A_[:-1],(A_[:-1,:2]-c)/np.hypot(*(A_[:-1,:2]-c).T)[:,None],.25,.5,(.72,.75,.78,.35))
+        g.poly("Concrete",rs_[0][:-1,:2],z0,up=False); fa,ex_,tw_=f(1),ex,tw; g.poly("Concrete",rs_[-1][:-1,:2],zt)
     elif form==1:
         zs=[z0,z0+(zt-z0)*rng.uniform(.45,.6),z0+(zt-z0)*rng.uniform(.75,.86),zt]; ks=[1,rng.uniform(.80,.88),rng.uniform(.6,.72)]
         for i in range(3):
-            off=u*a*(1-ks[i])*.25*rng.choice([-1,0,1]); rs_=[ring_(c+off,u,v,a*ks[i],b*ks[i],.12,0,z_,24) for z_ in np.linspace(zs[i],zs[i+1],4)]; curtain(g,rs_); g.poly("Concrete",rs_[-1][:-1,:2],zs[i+1]); A=ring_(c+off,u,v,a*ks[i]+.3,b*ks[i]+.3,.12,0,zs[i+1]+.6,24); [g.tube("Glow",p_,r_,.18,n=4,col=lc,cap=False) for p_,r_ in zip(A,A[1:])]
+            off=u*a*(1-ks[i])*.25*rng.choice([-1,0,1]); rs_=[ring_(c+off,u,v,a*ks[i],b*ks[i],.12,0,z_,24) for z_ in np.linspace(zs[i],zs[i+1],4)]; curtain(g,rs_); g.poly("Concrete",rs_[-1][:-1,:2],zs[i+1]); g.poly("Concrete",rs_[0][:-1,:2],zs[i],up=False); A=ring_(c+off,u,v,a*ks[i]+.3,b*ks[i]+.3,.12,0,zs[i+1]+.6,24); [g.tube("Glow",p_,r_,.18,n=4,col=lc) for p_,r_ in zip(A,A[1:])]
             for w_,l_,n1,n2 in((u,a*ks[i],v,b*ks[i]),(v,b*ks[i],u,a*ks[i])):
                 for t in np.arange(-l_/2+2.2,l_/2-1,3.3*2):
-                    for sg in(-1,1): g.box("Metal",(*(c+off+w_*t+n1*sg*(n2/2+.12)),(zs[i]+zs[i+1])/2),(.28,.5,zs[i+1]-zs[i]),(.66,.70,.74,.35),math.atan2(w_[1],w_[0]))
+                    for sg in(-1,1): g.box("Metal",(*(c+off+w_*t+n1*sg*(n2/2+.12)),(zs[i]+zs[i+1])/2),(.28,.5,zs[i+1]-zs[i]-.04),(.66,.70,.74,.35),math.atan2(w_[1],w_[0]))
         fa,ex_,tw_=ks[2],.12,0; c=c+off
     else:
-        m_=rng.uniform(.10,.16); pts_=[(-a/2+a*m_,-b/2),(a/2-a*m_,-b/2),(a/2,-b/2+a*m_),(a/2,b/2-a*m_),(a/2-a*m_,b/2),(-a/2+a*m_,b/2),(-a/2,b/2-a*m_),(-a/2,-b/2+a*m_)]; qq=np.array([c+u*x+v*y for x,y in pts_]); mid=int((floors-pf)*.72); tn=TINT[rng.integers(len(TINT))]; building(qq,mid,z0-.6,z0,"oP",tn,name+"塔身",shops=False); q3=c+(qq-c)*.8; z2_=z0+mid*3; building(q3,max(floors-pf-mid,3),z2_-.5,z2_,"glass",(.55,.68,.78),name+"塔身",shops=False); zt=z2_+max(floors-pf-mid,3)*3; fa,ex_,tw_=.7,.2,0
-    crown(g,c,u,v,a*fa,b*fa,zt,ex_,tw_,int(rng.integers(4)) if is_north(c0_[None])[0] else 3,lc)
+        m_=a*rng.uniform(.10,.16); m_=m_ if m_<b*.45 else min(b*.3,max(b-5.4,1.2)/2); pts_=[(-a/2+m_,-b/2),(a/2-m_,-b/2),(a/2,-b/2+m_),(a/2,b/2-m_),(a/2-m_,b/2),(-a/2+m_,b/2),(-a/2,b/2-m_),(-a/2,-b/2+m_)]; qq=np.array([c+u*x+v*y for x,y in pts_]); mid=int((floors-pf)*.72); tn=TINT[rng.integers(len(TINT))]; building(qq,mid,z0-.6,z0,"oP",tn,name+"塔身",shops=False); q3=c+(qq-c)*.8; z2_=z0+mid*3; building(q3,max(floors-pf-mid,3),z2_-.5,z2_,"glass",(.55,.68,.78),name+"塔身",shops=False); zt=z2_+max(floors-pf-mid,3)*3; fa,ex_,tw_=.7,.2,0
+    crown(g,c,u,v,a*fa,b*fa,zt,ex_,tw_,int(rng.integers(4)) if is_north(c0_[None])[0] else 3,lc); CUR=None
 def seeded(fn,key):                                                     # 每栋楼/每条路用自己的随机种子：局部改动不影响其它网格，烘焙可跳过
     def w(*a,**k):
         global rng
@@ -280,39 +321,43 @@ STATION=Polygon([R0(-HL,-HW),R0(HL,-HW),R0(HL,HW),R0(-HL,HW)])
 dc,ic=tr.query(R0(0,HW)); z0=float(Z[ic]); print("车站立面到路边 %.1fm 路面标高 %.1f"%(dc-W[ic]/2,z0)); 
 g=G(); FH=3.55; NF=8; PT=z0+NF*FH; OR=(.70,.30,.14,1); WB=(.80,.80,.77,1); g0=min(hat(R0(a,b))[0] for a in(-HL,0,HL) for b in(-HW,HW))-3
 P3=lambda a,b,z:(*R0(a,b),z)
-nb=30; bw=2*HL/nb
+nb=30; bw=2*HL/nb; hz0,hz1,hb=60.4,67.6,5.4; zc_=hz1+.02; SF,LF=HW-.15,HW-.3; WINS=[]                 # SF 窗墙面、LF 临街底层店面后的墙面；hz0~hz1、±hb 为列车洞口
 for sd in(1,-1):
-    b=HW*sd; Q=lambda m,a0,a1,z_0,z_1,d,c:(g.quad(m,P3(a1,b+d*sd,z_0),P3(a0,b+d*sd,z_0),P3(a0,b+d*sd,z_1),P3(a1,b+d*sd,z_1),c) if sd>0 else g.quad(m,P3(a0,b+d*sd,z_0),P3(a1,b+d*sd,z_0),P3(a1,b+d*sd,z_1),P3(a0,b+d*sd,z_1),c))
+    b=HW*sd
     for f in range(NF):
         zf=z0+f*FH
         if f==0 and sd>0: continue
-        g.box("Plaster",(*R0(0,b+.25*sd),zf+.05),(2*HL+.6,1.1,.55),WB,yw); g.box("Plaster",(*R0(0,b+.02*sd),zf+.62),(2*HL,.35,.62),WB,yw)
+        g.box("Plaster",(*R0(0,b+.25*sd),zf+.05),(2*HL+.6,1.1,.55),WB,yw); g.box("Plaster",(*R0(0,b+.02*sd),zf+.62),(2*HL-.1,.35,.62),WB,yw)
         for k in range(nb):
-            a=-HL+(k+.5)*bw; Q("Window",a-bw/2+.4,a,zf+.93,zf+FH-.22,-.15,(1,1,1,1)); Q("Window",a,a+bw/2-.4,zf+.93,zf+FH-.22,-.15,(1,1,1,1)); [g.box("Paint",(*R0(a+e,b-.1*sd),zf+2.1),(.07,.1,2.5),ALU,yw) for e in(-.9,0,.9)]; g.box("Paint",(*R0(a,b-.1*sd),zf+2.45),(bw-.8,.1,.07),ALU,yw)
+            a=-HL+(k+.5)*bw; [WINS.append((sd,x0,x1,zf+.93,zf+FH-.22,"Window",(1,1,1,1))) for x0,x1 in((a-bw/2+.4,a),(a,a+bw/2-.4))]; [g.box("Paint",(*R0(a+e,b-.1*sd),zf+2.1),(.07,.1,2.5),ALU,yw) for e in(-.9,0,.9)]; g.box("Paint",(*R0(a,b-.1*sd),zf+2.45),(bw-.8,.1,.07),ALU,yw)
             if rng.random()<.3: put("P_ac",*R0(a+rng.uniform(-.8,.8),b+.02*sd),zf+.62,yw+(0 if sd>0 else math.pi))
     for k in range(nb+1): a=-HL+k*bw; g.box("Tile",(*R0(a,b+.12*sd),(z0+FH+PT)/2),(.85,.6,PT-z0-FH),OR,yw)
     if sd>0:
         for k in range(nb): a=-HL+(k+.5)*bw; put("B_shop",*R0(a,b),z0-.05,yw,s=(bw/3.3,1,FH/4)); (put("S_h",*R0(a,b+.15),z0+2.75,yw,s=(bw/3.3,1,.9)) if k%4!=3 else None)
-    else: Q("Concrete",-HL,HL,g0,z0+FH,0,(1,1,1,1))
-Q=None; hz0,hz1,hb=60.4,67.6,5.4                                      # 山墙：两侧留出列车洞口
+# 楼体外壳：四面墙、底、顶合成一个封闭实体；窗是墙面上的格子。中段是列车穿过的站厅，站厅四壁、地面、顶板与外壳在两端洞口相接
+z1_=z0+FH; HI,SI=HL-.3,HW-.45; GT=("Tile",(.86,.87,.85,1)); hole=lambda R:[(-hb-.2,hb+.2,hz0-.2,zc_,None,None)]+R
+for sd in(1,-1):
+    WN=[r[1:] for r in WINS if r[0]==sd]; panel(g,lambda u,v:P3(u,sd*SF,v),-sd,-HL,HL,z1_,PT,"Plaster",WB,WN); lb=LF if sd>0 else HW; panel(g,lambda u,v:P3(u,sd*lb,v),-sd,-HL,HL,g0,z1_,"Concrete",(1,1,1,1),WN if sd<0 else ())
+    panel(g,lambda u,v:P3(u,sd*SI,v),sd,-HI,HI,hz0-.8,zc_,"Plaster",WB,WN); face(g,"Concrete",[P3(x,sd*y,z1_) for x,y in((-HL,SF),(HL,SF),(HL,lb),(-HL,lb))],(0,0,-sd))
 for e in(-1,1):
-    a=HL*e; fc=lambda b0,b1,z_0,z_1,m="Tile",d=0,c=(.86,.87,.85,1):(g.quad(m,P3(a+d*e,b0,z_0),P3(a+d*e,b1,z_0),P3(a+d*e,b1,z_1),P3(a+d*e,b0,z_1),c) if e>0 else g.quad(m,P3(a+d*e,b1,z_0),P3(a+d*e,b0,z_0),P3(a+d*e,b0,z_1),P3(a+d*e,b1,z_1),c))
-    fc(-HW,HW,g0,hz0); fc(-HW,-hb,hz0,hz1); fc(hb,HW,hz0,hz1); fc(-HW,HW,hz1,PT)
+    a=HL*e; GW=[]
     for z_ in(hz0-.35,hz1+.35): g.box("Plaster",(*R0(a,0),z_),(1.4,2*hb+2.4,.7),WB,yw)
     for b_ in(-hb-.4,hb+.4): g.box("Plaster",(*R0(a,b_),(hz0+hz1)/2),(1.4,.8,hz1-hz0),WB,yw)
     for f in range(NF+4):
         zf=hz0-3.4-f*3.2
         if zf<z0-6: break
-        for b_ in(-8.2,-3.,3.,8.2): fc(b_-.6,b_+.6,zf,zf+1.5,"Window",.03,(1,1,1,1)); g.box("Paint",(*R0(a+.05*e,b_),zf+.75),(.1,.06,1.5),ALU,yw); g.box("Concrete",(*R0(a+.1*e,b_),zf-.06),(.3,1.4,.1),yaw=yw)
+        for b_ in(-8.2,-3.,3.,8.2): GW.append((b_-.6,b_+.6,zf,zf+1.5,"Window",(1,1,1,1))); g.box("Paint",(*R0(a+.05*e,b_),zf+.75),(.1,.06,1.5),ALU,yw); g.box("Concrete",(*R0(a+.1*e,b_),zf-.06),(.3,1.4,.1),yaw=yw)
+    at_=lambda u,v:P3(a,u,v); panel(g,at_,e,-HW,LF,g0,z1_,*GT,GW); panel(g,at_,e,-SF,SF,z1_,PT,*GT,hole(GW)); panel(g,lambda u,v:P3(HI*e,u,v),-e,-SI,SI,hz0-.8,zc_,*GT,hole([]))
+    g.box("Tile",(*R0(a-.05*e,(HW+LF)/2),(g0+z1_)/2),(.1,HW-LF,z1_-g0),GT[1],yw)                                             # 临街底层转角：店面后退处的山墙端柱
+    [face(g,"Tile",[P3(HI*e,sd*(hb+.2),hz0-.2),P3(a,sd*(hb+.2),hz0-.2),P3(a,sd*(hb+.2),zc_),P3(HI*e,sd*(hb+.2),zc_)],(*(-uy*sd),0),GT[1]) for sd in(-1,1)]; [face(g,"Concrete",[P3(HI*e,-hb-.2,z_),P3(a,-hb-.2,z_),P3(a,hb+.2,z_),P3(HI*e,hb+.2,z_)],(0,0,d_)) for z_,d_ in((hz0-.2,1),(zc_,-1))]
     b_=9.7
     for k_,(u0,u1) in enumerate(((180,333),(354,499),(519,675),(691,842))):   # 山墙竖排站名：一字一格正排
         m_=(u0+u1)/2/1024; zt_=PT-2.4-k_*2.35; fcq=[P3(a+.12*e,b_-1.05,zt_-2.1),P3(a+.12*e,b_+1.05,zt_-2.1),P3(a+.12*e,b_+1.05,zt_),P3(a+.12*e,b_-1.05,zt_)]; ul,ur=m_-80/1024,m_+80/1024
         g.quad("StationSign",*(fcq if e>0 else [fcq[1],fcq[0],fcq[3],fcq[2]]),(1,1,1,1),uv=((ul,.70),(ur,.70),(ur,.06),(ul,.06)))
 # 车站内部：站台、立柱、顶灯
 for sd in(-1,1):
-    g.box("Concrete",(*R0(0,sd*8.2),61.6),(2*HL-1,5.6,1.7),yaw=yw); [g.box("Plaster",(*R0(a,sd*6.4),65.),(.9,.9,5.2),(.72,.22,.16,1),yw) for a in np.arange(-54,55,9.)]; [g.box("Glow",(*R0(a,sd*7.6),67.2),(1.8,.25,.06),(.95,.97,1,1),yw) for a in np.arange(-56,57,4.)]; g.box("Paint",(*R0(0,sd*5.6),63.),(2*HL-4,.05,1.1),(.55,.6,.6,.2),yw)
-g.quad("Concrete",P3(-HL,HW,hz1),P3(HL,HW,hz1),P3(HL,-HW,hz1),P3(-HL,-HW,hz1)); g.quad("Concrete",P3(-HL,-HW,hz0-.8),P3(HL,-HW,hz0-.8),P3(HL,HW,hz0-.8),P3(-HL,HW,hz0-.8))
-g.quad("Concrete",P3(-HL,-HW,PT),P3(HL,-HW,PT),P3(HL,HW,PT),P3(-HL,HW,PT))
+    g.box("Concrete",(*R0(0,sd*8.2),61.6),(2*HL-1.42,5.6,1.7),yaw=yw); [g.box("Plaster",(*R0(a,sd*6.4),65.05),(.9,.9,5.3),(.72,.22,.16,1),yw) for a in np.arange(-54,55,9.)]; [g.box("Glow",(*R0(a,sd*7.6),67.2),(1.8,.25,.06),(.95,.97,1,1),yw) for a in np.arange(-56,57,4.)]; g.box("Paint",(*R0(0,sd*5.6),63.),(2*HL-4,.05,1.1),(.55,.6,.6,.2),yw)
+for x_,y0_,y1_,z_,d_ in((HI,-SI,SI,zc_,-1),(HI,-SI,SI,hz0-.8,1),(HL,-SF,SF,PT,1),(HL,-HW,LF,g0,-1)): face(g,"Concrete",[P3(-x_,y0_,z_),P3(x_,y0_,z_),P3(x_,y1_,z_),P3(-x_,y1_,z_)],(0,0,d_))
 for b_ in(-HW,HW): g.box("Plaster",(*R0(0,b_),PT+.5),(2*HL+.6,.35,1.1),WB,yw)
 for a_ in(-HL,HL): g.box("Plaster",(*R0(a_,0),PT+.5),(.35,2*HW,1.1),WB,yw)
 g.quad("StationSign",P3(9,HW+1.0,z0+FH+.9),P3(-9,HW+1.0,z0+FH+.9),P3(-9,HW+1.0,z0+FH+5.4),P3(9,HW+1.0,z0+FH+5.4)) 
@@ -326,7 +371,7 @@ for k,(a0,a1,fl) in enumerate(((-55,-21,13),(-17,17,13),(21,55,12))):    # 三�
     for e in(-1,1): g=M["L_station"][0]; [g.box("Plaster",(*R0(m+e*5+x,y),PT+fl*3+2.6),(.4,.4,3.4),(.78,.9,.83,1),yw) for x in(-2,2) for y in(-3,3)]; g.box("Plaster",(*R0(m+e*5,0),PT+fl*3+4.4),(5.,7.,.35),(.78,.9,.83,1),yw)
 for a in np.arange(-56,57,3.4): put("R_green",*R0(a,HW-1.2),PT+.05,yw); put("V_vine",*R0(a,HW+.25),PT+.9,yw) if rng.random()<.6 else None
 taken.append(STATION)
-gp=G(); gp.quad("Paver",P3(-62,HW+.4,z0-.03),P3(62,HW+.4,z0-.03),P3(62,HW+13.6,z0-.03),P3(-62,HW+13.6,z0-.03)) if False else gp.quad("Paver",P3(-75,HW+13.8,z0-.03),P3(-75,HW-.2,z0-.03),P3(75,HW-.2,z0-.03),P3(75,HW+13.8,z0-.03))
+gp=G(); q_=[P3(a,HW+b,z0-.03) for a,b in((-75,13.8),(-75,-.2),(75,-.2),(75,13.8))]; b_=[(x,y,z-1.7) for x,y,z in q_]; gp.quad("Paver",*q_); gp.quad("Concrete",*b_[::-1]); [gp.quad("Concrete",q_[i],b_[i],b_[(i+1)%4],q_[(i+1)%4]) for i in range(4)]      # 广场：1.7 m 厚的封闭平台，底埋进地里；伸进路面的角由 road_clip.py 压到路面以下
 for a in np.arange(-54,58,18.): put("V_tree2",*R0(a,HW+9.5),z0-.1,rng.uniform(0,6),s=(rng.uniform(.75,.9),)*3); gp.box("Concrete",(*R0(a,HW+9.5),z0+.15),(1.7,1.7,.4),yaw=yw)
 for a in(-40,-8,26):                                                   # 公交站棚
     c=R0(a,HW+12.4); [gp.box("Metal",(*R0(a+x,HW+12.9),z0+1.3),(.09,.09,2.6),(.25,.28,.3,.4),yw) for x in(-3.6,0,3.6)]; gp.box("Metal",(*R0(a,HW+12.3),z0+2.65),(8,1.9,.1),(.2,.35,.32,.4),yw); gp.box("Glow",(*R0(a+2.4,HW+12.9),z0+1.35),(2.2,.12,1.5),(.8,.95,1,1),yw); gp.box("Paint",(*R0(a-1.4,HW+12.6),z0+.45),(3.6,.4,.08),(.45,.28,.16,.6),yw)
@@ -342,13 +387,13 @@ def sail(c,t,wa,wb,H,bow,name):
     for s_ in zs:
         k=(1-.55*s_**2.2); off=bow*math.sin(math.pi*min(s_*.85+.05,1)); x=np.sign(np.cos(th))*abs(np.cos(th))**.55*wa/2*k; y=np.sign(np.sin(th))*abs(np.sin(th))**.55*wb/2*k+off; rs_.append(np.c_[c+np.outer(x,u)+np.outer(y,v),np.full(m_,zb-6+(H+6)*s_)])
     curtain(g,[np.vstack([A_,A_[:1]]) for A_ in rs_])
-    g.poly("Metal",rs_[-1][:,:2],zb+H,(.6,.65,.7,.3))
+    g.poly("Metal",rs_[-1][:,:2],zb+H,(.6,.65,.7,.3)); g.poly("Concrete",rs_[0][:,:2],rs_[0][0,2],up=False)
     for k_ in(0,m_//2):
         P_=[]; nr_=[]
         for A_ in rs_: d_=(A_[k_][:2]-A_[:,:2].mean(0)); d_=d_/np.hypot(*d_)*.25; P_.append([*(A_[k_][:2]+d_),A_[k_][2]]); nr_.append(d_)
-        band_v(g,"Glow",np.array(P_),np.array(nr_),.45,(.45,.85,1,1),flip=True)
+        band_v(g,"Glow",np.array(P_),np.array(nr_),.45,(.45,.85,1,1))
     for A_ in rs_[3::3]:
-        e=A_[:,:2]-A_[:,:2].mean(0); e/=np.hypot(*e.T)[:,None]; o_=np.c_[A_[:,:2]+e*.22,A_[:,2]]; g.strip("Metal",o_-[0,0,.45],o_+[0,0,.45],(.7,.74,.78,.35),closed=True,smooth=True)
+        e=A_[:,:2]-A_[:,:2].mean(0); e/=np.hypot(*e.T)[:,None]; belt(g,"Metal",A_,e,.22,.45,(.7,.74,.78,.35))
     M[name]=(g,1,0); return zb,rs_
 def landmark():
     sp=[d for d in RD if "螺旋塔" in d["n"]]; c0=np.vstack([d["P"] for d in sp]).mean(0); best=None
@@ -367,9 +412,10 @@ def landmark():
     for i,(c,h) in enumerate(zip(cs,H_)): zb,_r=sail(c,t,28,22,h-(hat(c)[0]-min(hat(k)[0] for k in cs)),6*sg,f"L_sail{i}"); taken.append(Polygon(rect(*c,34,36,t)))
     g=G(); a,b=cs[0]-(cs[3]-cs[0])*.12,cs[3]+(cs[3]-cs[0])*.12; n=60; ax=a+np.outer(np.linspace(0,1,n),b-a)+v*sg*7; th=np.arange(18)*2*np.pi/18; rr=np.sqrt(np.clip(1-(np.linspace(-1,1,n))**8,.02,1)); ring=[np.c_[ax+np.outer(rr*math.cos(q)*13,v),zt+rr*math.sin(q)*7.5+6*(1-np.linspace(-1,1,n)**2)] for q in th]
     for k in range(18): g.strip("Glass",ring[k],ring[(k+1)%18],(.5,.5,.5,1),smooth=True,flip=True)
+    for e_,d_ in((0,-1),(-1,1)): g.add("Glass",[ring[k][e_] for k in range(18)],[(0,k,k+1)[::d_] for k in range(1,17)],None,(.5,.5,.5,1))      # 两端封口
     for k in(0,9):
-        for p_,q_ in zip(ring[k],ring[k][1:]): g.tube("Glow",p_,q_,.5,n=5,col=(1,.72,.38,1),cap=False)
-    for i in range(0,n,6): [g.tube("Metal",ring[k][i]*1.,ring[(k+1)%18][i]*1.,.30,n=6,col=(.8,.84,.88,.3),cap=False) for k in range(18)]
+        for p_,q_ in zip(ring[k],ring[k][1:]): g.tube("Glow",p_,q_,.5,n=5,col=(1,.72,.38,1),cap=2)
+    for i in range(0,n,6): [g.tube("Metal",ring[k][i]*1.,ring[(k+1)%18][i]*1.,.30,n=6,col=(.8,.84,.88,.3),cap=2) for k in range(18)]
     M["L_skybridge"]=(g,1,0); print("地标中心",np.mean(cs,0).round(0),"朝向 %.0f° 距螺旋塔 %.0f m 连廊标高 %.0f"%(math.degrees(t),best[0],zt))
 def rect(x,y,a,b,t): c,s=math.cos(t),math.sin(t); return [(x+c*a/2*i-s*b/2*j,y+s*a/2*i+c*b/2*j) for i,j in((-1,-1),(1,-1),(1,1),(-1,1))]
 landmark()
@@ -406,14 +452,16 @@ tv=M["W_terrain"][0].d["Ground"][0][0]; tkd=cKDTree(tv[:,:2]); nlow=0
 for q_,z_ in APQ:
     c_=q_.centroid; ids=np.array(tkd.query_ball_point((c_.x,c_.y),math.sqrt(q_.area)+9),int)
     if len(ids): ids=ids[distance(points(tv[ids,:2]),q_)<4.2]; nlow+=int((tv[ids,2]>z_-.4).sum()); tv[ids,2]=np.minimum(tv[ids,2],z_-.4)
-print("压低地形点",nlow)
+print("压低地形点",nlow); APT=STRtree([q for q,_ in APQ])
 # ---------- 轻轨：双梁 + T 形墩 + 检修道 ----------
 g=G()
 fb_=curves.spline(np.c_[rp,rz]); qb_=curves.adaptive(fb_,0,len(rp)-1,.008,sub=4,longest=6); bz_=fb_(qb_)[:,2]; bp_=fb_(qb_)[:,:2]; bt_=fb_(np.minimum(qb_+.02,len(rp)-1))[:,:2]-fb_(np.maximum(qb_-.02,0))[:,:2]; bt_/=np.hypot(*bt_.T)[:,None]; bn_=np.c_[-bt_[:,1],bt_[:,0]]
 for o in(1.95,-1.95):
     pr=[(-.43,-.0),(-.43,-.45),(-.3,-.6),(-.3,-1.),(-.43,-1.15),(-.43,-1.5),(.43,-1.5),(.43,-1.15),(.3,-1.),(.3,-.6),(.43,-.45),(.43,0)]; A=[np.c_[bp_+bn_*(o+a),bz_+b] for a,b in pr]
     for i in range(12): g.strip("Concrete",A[i],A[(i+1)%12],smooth=False,flip=True)
-    for a in(-.47,.47): A=[np.c_[bp_+bn_*(o+a+d),bz_-.8+e] for d,e in((-.03,-.05),(.03,-.05),(.03,.05),(-.03,.05))]; [g.strip("Metal",A[i],A[(i+1)%4],(.35,.33,.3,.5)) for i in range(4)]
+    for e in(0,-1):                                                     # 工字形截面的端面：上翼缘、腹板、下翼缘
+        d_=(*(bt_[e]*(1 if e else -1)),0); v_=[a[e] for a in A]; [face(g,"Concrete",[v_[i] for i in q_],d_) for q_ in((0,1,10,11),(1,2,9,10),(2,3,8,9),(3,4,7,8),(4,5,6,7))]
+    for a in(-.47,.47): bar(g,"Metal",np.stack([np.c_[bp_+bn_*(o+a+d),bz_-.8+e] for d,e in((-.03,-.05),(.03,-.05),(.03,.05),(-.03,.05))],1),(.35,.33,.3,.5))
 M["L_beam"]=(g,0,0); stp=6
 for k in range(2,len(rp)-2,stp):
     y_=math.atan2(*td[k][::-1]); 
@@ -442,10 +490,8 @@ def portals():
         if lo<=-24 or hi>=24 or hi-lo>27 or any(np.hypot(*(c+n*x-np.array(o[:2])))<9 for x in(lo,hi) for o in PORT): continue
         L_=hi-lo; y=math.atan2(n[1],n[0]); mid=c+n*(lo+hi)/2; hb=1.15 if L_<17 else 1.5
         u=np.linspace(-1,1,17); top=np.full(17,zt); bot=zt-hb-.55*np.abs(u)**5; e=[mid+n*x*(L_/2+.8) for x in u]                 # 横梁：等高顶面，两端加腋
-        for sd in(1,-1): A=np.c_[[p+t*sd*.8 for p in e],top]; B_=np.c_[[p+t*sd*.8 for p in e],bot]; g.strip("Concrete",B_,A,flip=sd<0)
-        g.strip("Concrete",np.c_[[p-t*.8 for p in e],top],np.c_[[p+t*.8 for p in e],top],flip=False); g.strip("Concrete",np.c_[[p-t*.8 for p in e],bot],np.c_[[p+t*.8 for p in e],bot],flip=True)
-        for x,p in((0,e[0]),(1,e[-1])): i_=0 if x==0 else 16; q4=[(*(p-t*.8),bot[i_]),(*(p+t*.8),bot[i_]),(*(p+t*.8),top[i_]),(*(p-t*.8),top[i_])]; g.quad("Concrete",*(q4 if x else q4[::-1]))
-        for x in(lo,hi): p=c+n*x; gz=hat(p)[0]-2.5; zb=bot[0]+.3; g.box("Concrete",(*p,(gz+zb)/2),(1.3,1.5,zb-gz),yaw=y,skip=("t","b")); PORT.append((*p,zt)); taken.append(Point(p).buffer(1.2))
+        bar(g,"Concrete",np.stack([np.c_[[p+t*d for p in e],z_] for d,z_ in((-.8,bot),(.8,bot),(.8,top),(-.8,top))],1),(1,1,1,1))
+        for x in(lo,hi): p=c+n*x; gz=hat(p)[0]-2.5; zb=bot[0]+.3; g.box("Concrete",(*p,(gz+zb)/2),(1.3,1.5,zb-gz),yaw=y); PORT.append((*p,zt)); taken.append(Point(p).buffer(1.2))
         last=rs[k]; stat["轻轨门式墩"]+=1
     if g.d: M["L_portal"]=(g,1,0)
 portals(); PTT=cKDTree(np.array(PORT)[:,:2]) if PORT else None
@@ -455,6 +501,45 @@ for w_ in PLAZA_W:
     LOOPS.append(np.vstack([w_,w_[::-1]+[*(uy*.7),0],w_[:1]]))
     for s_ in np.arange(rng.uniform(0,9),262,13.): MOV.append((f"H_walk{PW[rng.integers(len(PW))]}",len(LOOPS)-1,s_,1.15,SHIRT[rng.integers(len(SHIRT))]))
 lamps=[]; SHP=np.array([x[:2] for x in I["B_shop"]]); SHT=cKDTree(SHP); BOARDS=[]; lamps+=[(q[0],q[1],q[2]+8.8) for k in(0,1) for q in I[f"F_table{k}"]][::2]; SPT=cKDTree(np.array([x[:2] for k,v in I.items() if k.startswith('B_') for x in v]))   # 广告牌避让楼体
+def below(X,z):
+    """挡墙护坡下面有什么：X 平面点 n×2，z 该处护坡面标高 → 地形最低标高、铺装标高（无则 nan）、下面是否有路"""
+    lo=tv[tkd.query(X,k=6)[1],2].min(1); pv=np.full(len(X),np.nan); rd=np.zeros(len(X),bool)
+    for i,k in zip(*APT.query(points(X),predicate="intersects")): v=APQ[k][1]; pv[i]=v if v<z[i] and not pv[i]>v else pv[i]
+    for i,L in enumerate(tr3.query_ball_point(X,12)): L=np.array(L,int); rd[i]=len(L)>0 and bool(((np.hypot(*(RP[L]-X[i]).T)<RW[L]/2+1)&(RZ[L]<z[i]-1.5)).any())
+    return lo,pv,rd
+BARE=lambda p:np.hypot(*(np.asarray(p)-(-1193,837.5)))<11                # 用户同意去掉的护坡：悬在店门前平台上空，只此一处，留挡墙不留坡
+ROCK=lambda p:np.hypot(*(np.asarray(p)-(-870.1,526.)))<7                 # 这里的护坡断面用岩土材质
+def retaining(g,E,D,Ze,hw,seg,mur,uvs,name):
+    """挡墙 + 墙后护坡：每一连续段是一个封闭实体（有底、有端面、护坡有外侧面，墙脚埋进地形）。护坡悬在铺装或道路上空时做成 0.3 m 厚的板，下面立柱。
+    seg：各段起止站点 (i,j)，相邻段共用同一截面，因此只在断开处、做法改变处封端"""
+    U=np.unique(np.array(seg)); h=Ze+hw; zt=np.zeros(len(E)); rr=np.full(len(E),7.5); a_,b_=np.array(seg).T
+    for _ in range(12):                                                  # 内弯半径不到 7.5 m：护坡收窄到外沿不倒退，免得叠到自己上面
+        bad=((E[b_]+D[b_]*rr[b_][:,None]-E[a_]-D[a_]*rr[a_][:,None])*(E[b_]-E[a_])).sum(1)<0
+        if not bad.any(): break
+        rr[np.r_[a_[bad],b_[bad]]]*=.88
+    stat["护坡收窄的断面"]+=int((rr[U]<7.5).sum()); zt[U]=[hat(E[i]+D[i]*rr[i])[0]+.1 for i in U]; f=np.array([0,.2,.42,.64,.83,1.]); R=1.15+(rr[U]-1.15)[:,None]*f
+    zs=(h-.05)[U][:,None]*(1-f)+zt[U][:,None]*f; lo,pv,rd=[x.reshape(R.shape) for x in below((E[U][:,None]+D[U][:,None]*R[:,:,None]).reshape(-1,2),zs.ravel())]; S={}
+    for n,i in enumerate(U): S[i]=dict(low=min(lo[n].min(),np.nanmin(np.r_[pv[n]-.4,9e9]),Ze[i])-1.,hang=bool(rd[n,1:].any() or np.nanmax(np.r_[zs[n]-pv[n],0])>=1.15),foot=Ze[i]-1. if rd[n,0] else min(Ze[i]-1.,lo[n,0]-1.),pv=pv[n],rd=rd[n])
+    kind=lambda i,j:0 if BARE((E[i]+E[j]+(D[i]+D[j])*4.)/2) else 2 if S[i]["hang"] or S[j]["hang"] else 1; K={x:kind(*x) for x in seg}; pre={y:x for x,y in seg}; nxt=dict(seg)
+    def prof(i,k):
+        """截面点（离路边距离, 标高），依次绕一圈；k：0 只有墙，1 墙 + 埋到地下的护坡，2 墙 + 护坡板"""
+        l=S[i]["low"] if k==1 else S[i]["foot"]; b,c=(h[i]-.35,zt[i]-.3) if k==2 else (l,l); q=[(.75,l),(.75,Ze[i]-1),(.75,h[i]),(1.15,h[i])]+([(1.15,h[i]-.05),(rr[i],zt[i]),(rr[i],c),(1.15,b)] if k else [])+[(1.15,l)]*(k!=1); return np.array([(*(E[i]+D[i]*r),z) for r,z in q])
+    W_=1 if sum((E[j]-E[i])[0]*D[i][1]-(E[j]-E[i])[1]*D[i][0] for i,j in seg)<0 else -1                  # 整条墙同一绕向：内弯处护坡会自己叠上，逐面判断朝向反而会翻错
+    for (i,j),m,uv in zip(seg,mur,uvs):
+        k=K[i,j]; A,B=prof(i,k),prof(j,k); cm="Ground" if ROCK(E[i]+D[i]*4) else "Concrete"; mt=["Concrete","Mural" if m else "Concrete","Concrete"]+(["Concrete","Ground",cm,"Concrete"] if k else ["Concrete"])+["Concrete"]*(k==2)+["Concrete"]
+        for x in range(len(A)):
+            y=(x+1)%len(A); q=[A[x],B[x],B[y],A[y]]; q=q[1:]+q[:1] if k and x==6 else q; g.quad(mt[x],*q[::-W_],uv=(uv if x==1 else ((0,1),(1,1),(1,0),(0,0)))[::-W_])      # 护坡底面与顶面沿同一条对角线分，扭曲时上下两面才不会互相穿出
+        for e,C,o,d in((i,A,(pre[i],i) if i in pre else None,1),(j,B,(j,nxt[j]) if j in nxt else None,-1)):
+            if o and K[o]==k: continue
+            [g.quad(mt_,*[C[x] for x in q_][::-W_*d]) for q_,mt_ in(((0,2,3,-1),"Concrete"),*([((4,5,6,7),cm)] if k else []))]; stat["挡墙封端"]+=1
+    last=None; H_=[]                                                      # 挑出的护坡板：外沿下每 3.6 m 一根立柱，落在铺装上，避开已摆好的人和街具
+    for i in U:
+        if not any(K.get(x)==2 for x in seg if i in x) or S[i]["rd"].any(): continue
+        z=S[i]["pv"][-2]; p=E[i]+D[i]*(rr[i]-.3)
+        if not zt[i]-z>1.2 or last is not None and np.hypot(*(p-last))<3.6: continue
+        if any(np.hypot(q[0]-p[0],q[1]-p[1])<.65 and abs(q[2]-z)<2 for a,v in I.items() if a[:2] in("H_","F_","T_") for q in v): continue
+        last=p; t=(E[min(i+1,len(E)-1)]-E[i-1]); g.box("Concrete",(*p,(z-.3+zt[i]-.2)/2),(.3,.3,zt[i]-.2-z+.3),yaw=math.atan2(t[1],t[0])); stat["护坡板立柱"]+=1
+    return K,S
 def dress(rid,P,Z,W,ds,closed,name):
     global B0
     N=len(P); big="跨江桥" in name; span=(0,-1)
@@ -486,10 +571,10 @@ def dress(rid,P,Z,W,ds,closed,name):
         M[f"W_deck{rid}"]=(g,0,0)
         if big:                                                          # 斜拉桥：单独建模，见 bridge.py（用户决定 105）
             g,cb_,span=bridge.build(rid,P,Z,W,T,Nl,ds,hat(P),0.); x_=bridge.check(P,Z,W,Nl,cb_); assert x_==(0,0),x_; stat[f"斜拉索{rid}"]=len(cb_)
-            for s in(1,-1): e=(EL_ if s>0 else ER_)+Nl*s*.45; g.strip("Glow",np.c_[e,Z-.25],np.c_[e,Z-.5],(1,.62,.30,1),flip=s<0)
+            for s in(1,-1): e=(EL_ if s>0 else ER_)+Nl*s*.45; i_=e-Nl*s*.13; bar(g,"Glow",np.stack([np.c_[e,Z-.25],np.c_[e,Z-.5],np.c_[i_,Z-.5],np.c_[i_,Z-.25]],1),(1,.62,.30,1))
             M[f"W_bridge{rid}"]=(g,0,0)
-    def fin(g,gm,gs_):
-        for k_,g_,c_ in(("W_wall",g,1),("W_mural",gm,0),("W_side",gs_,0)):
+    def fin(g,gs_):
+        for k_,g_,c_ in(("W_wall",g,1),("W_side",gs_,0)):
             if g_.d: M[f"{k_}{rid}"]=(g_,c_,0)
     # 护栏：混凝土底座 + 双钢管；碰撞仍用 C_rail 的平滑内侧面
     g=G()
@@ -513,7 +598,7 @@ def dress(rid,P,Z,W,ds,closed,name):
             if low.any() or span[0]<=i<=span[1]: continue                   # 有索段由主塔承重，不立墩
             y_=math.atan2(*T[i][::-1]); put("M_cap",*P[i],Z[i]-1.2,y_+math.pi/2,s=(W[i]/6.6,1.2,1)); put("M_col",*P[i],Z[i]-2.7,y_,s=(1.25,1.3,over[i]+3)); stat["桥墩"]+=1
     # ---------- 沿线：挡墙、彩绘、人行道、路灯、电杆、树、爬藤 ----------
-    g=G(); gm=G(); gs_=G()
+    g=G(); gs_=G()
     for s in(1,-1):
         D=Nl*s; E_=ELx if s>0 else ERx; Ze=ZLx if s>0 else ZRx; hh=hat(E_+D*7)-Ze; ok=(hh>1.3)&(abs(hat(E_+D*3)-Ze)<14)&(over<3)
         ow=OP[0 if s>0 else 1]; ow=ow|np.roll(ow,1)|np.roll(ow,-1); ok&=~ow; ok&=~np.array([STATION.distance(Point(p))<24 and rid==0 for p in E_])
@@ -521,17 +606,18 @@ def dress(rid,P,Z,W,ds,closed,name):
             if ok[i]:
                 ids=np.array(tr3.query_ball_point(E_[i]+D[i]*1.2,9)); oth=other(ids,i)&(abs(RZ[ids]-Z[i])<9)
                 if oth.any(): ok[i]=False
-        hw_=np.clip(gaussian_filter1d(np.where(ok,hh,0),3,mode="wrap" if closed else "nearest"),1.6,7.5); a=E_+D*.75; b=E_+D*1.15; i0=None
-        for i in range(N):
-            j=(i+1)%N
-            if not closed and j==0: continue
-            if not(ok[i] and ok[j]): continue
-            mur=rid==0 and np.hypot(*(E_[i]-(-20,20)))<190 and hw_[i]>2.6 and s<0; Gx=gm if mur else g; h0,h1=hw_[i],hw_[j]; z_a,z_b=Ze[i],Ze[j]; q=[(*a[i],z_a-1),(*a[j],z_b-1),(*a[j],z_b+h1),(*a[i],z_a+h0)]; q=q if s<0 else [q[1],q[0],q[3],q[2]]
-            u0,u1=(i*ds/16.)%1,(i*ds/16.)%1+ds/16.; uv=((u0,1),(u1,1),(u1,0),(u0,0)); uv=uv if s<0 else (uv[1],uv[0],uv[3],uv[2]); Gx.quad("Mural" if mur else "Concrete",*q,uv=uv); stat["彩绘挡墙段" if mur else "挡墙段"]+=1
-            q=[(*a[i],z_a+h0),(*a[j],z_b+h1),(*b[j],z_b+h1),(*b[i],z_a+h0)]; g.quad("Concrete",*(q if s<0 else q[::-1])); q=[(*b[i],z_a+h0),(*b[j],z_b+h1),(*b[j],z_b-1),(*b[i],z_a-1)]; g.quad("Concrete",*(q if s<0 else q[::-1]))
-            t0_,t1_=E_[i]+D[i]*7.5,E_[j]+D[j]*7.5; q=[(*b[i],z_a+h0-.05),(*b[j],z_b+h1-.05),(*t1_,hat(t1_)[0]+.1),(*t0_,hat(t0_)[0]+.1)]; g.quad('Ground',*(q if s<0 else q[::-1]))
+        hw_=np.clip(gaussian_filter1d(np.where(ok,hh,0),3,mode="wrap" if closed else "nearest"),1.6,7.5)
+        seg=[(i,(i+1)%N) for i in range(N if closed else N-1) if ok[i] and ok[(i+1)%N]]; MU=[]; UV=[]
+        for i,j in seg:
+            mur=rid==0 and np.hypot(*(E_[i]-(-20,20)))<190 and hw_[i]>2.6 and s<0; u0,u1=(i*ds/16.)%1,(i*ds/16.)%1+ds/16.; UV.append(((-u0 if mur else u0,1),(-u1 if mur else u1,1),(-u1 if mur else u1,0),(-u0 if mur else u0,0))); MU.append(mur); stat["彩绘挡墙段" if mur else "挡墙段"]+=1
+        KS,SS=retaining(g,E_,D,Ze,hw_,seg,MU,UV,name) if seg else ({},{})
+        for (i,j),mur in zip(seg,MU):
+            z_a,h0=Ze[i],hw_[i]
             if rng.random()<(.12 if mur else .34): put("V_vine",*(E_[i]+D[i]*.72),z_a+h0,math.atan2(*(-D[i])[::-1])-math.pi/2,s=(rng.uniform(.6,1.7),1,rng.uniform(.4,1.6)),c=(rng.uniform(.6,1),)*3)
-            if rng.random()<.5: put("V_bush",*(E_[i]+D[i]*rng.uniform(1.8,3.2)),z_a+h0-.5,rng.uniform(0,6),s=(1.2,)*3)
+            if rng.random()<.5:
+                r_=rng.uniform(1.8,3.2); z_=z_a+h0-.5
+                if KS[i,j]==0: q_=np.atleast_2d(E_[i]+D[i]*r_); l_,v_,_=below(q_,[z_]); z_-=z_a+h0-.05-(v_[0] if np.isfinite(v_[0]) else l_[0])           # 这段没有护坡，长在下面的平台上
+                put("V_bush",*(E_[i]+D[i]*r_),z_,rng.uniform(0,6),s=(1.2,)*3)
         gd=hat(E_+D*2.2); flat_=(abs(gd-Ze)<2.2)&~ok&(over<3)&~ow
         rs=np.random.default_rng(9000+rid*2+(s>0)); fr_=[i for i in range(4,N-4) if flat_[i-2:i+3].all()]; bus=[]; bk=[]             # 公交站亭、单车、花箱：先占位，行道树避让
         for i in fr_:
@@ -609,7 +695,7 @@ def dress(rid,P,Z,W,ds,closed,name):
         c=P[i]-Nl[i]*(w2[i]+.62); ids=np.array(tr3.query_ball_point(P[i],13)); 
         if (other(ids,i)&(RZ[ids]>Z[i]-4)&(RZ[ids]<Z[i]+13)).any() or under_rail(P[i],Z[i],8,9) or (rid==0 and STATION.distance(Point(P[i]))<45): continue
         last=i; put(f"F_guide{rs.integers(4)}",*c,ZR_[i]-.1,math.atan2(*Nl[i][::-1])); stat["指路牌"]+=1
-    fin(g,gm,gs_)
+    fin(g,gs_)
 dress=seeded(dress,lambda rid,*a:[777,rid])
 for k,d in enumerate(RD): dress(k,d["P"],d["Z"],d["W"],d["ds"],d["closed"],d["n"])
 def clear_view(names,x0,x1,y0,y1):                                        # 牌面前的视线通道里不种树
@@ -706,6 +792,19 @@ def real_cars():
     for n in {x[0] for x in kill}: I[n]=[t for j,t in enumerate(I[n]) if (n,j) not in kill]
     print("撤走压行人路线停放车",nw,"撤走穿杆停放车",nc,"撤走穿车小件",len(kill))
     print("真车型：车流",sum(m[0].startswith("T_car_") for m in MOV),"停放",sum(len(v) for k,v in I.items() if k.startswith("T_car_")),"车型",len(ok))
+def slope():
+    """地图边缘：地形从四边接着往外下坡入江，与地形边共点；路面下方留 2.5 m 以上净空（按数据的 y 朝向计算，写回时取反）"""
+    from scipy.ndimage import gaussian_filter
+    import sys; sys.path.append("stage3/scripts"); import seal_road as sr
+    f_=np.array([1,-1,1.]); V=M["W_terrain"][0].d["Ground"][0][0]*f_; lo,hi=V[:,:2].min(0),V[:,:2].max(0); T=np.vstack([x[0][x[4]] for k,(g_,*_) in M.items() if sr.ROAD(k) for L in g_.d.values() for x in L])*f_; n=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]); T=T[abs(n[:,2])>.5*np.linalg.norm(n,axis=1)]; g=np.random.default_rng(3); o_=G()
+    for ax,val,sg in((0,hi[0],1),(0,lo[0],-1),(1,lo[1],-1),(1,hi[1],1)):
+        i=np.abs(V[:,ax]-val)<.01; o=1-ax; t=V[i,o]; z=V[i,2]; t,ix=np.unique(np.round(t,3),return_index=True); z=z[ix]; tt=np.unique(np.r_[t,np.arange(t[0],t[-1],4.)]); zz=np.interp(tt,t,z); D=np.r_[0,1.5,3.5,6,9,12.5,16.5,21,26,32,39,47,56,66,77,89,102,116,131]
+        A,B=np.meshgrid(tt,D,indexing="ij"); n1=gaussian_filter(g.standard_normal(A.shape),(5,1.6),mode="nearest"); n1/=n1.std(); sm=gaussian_filter(zz,6,mode="nearest"); f=np.clip(B/9,0,1); Z=np.where(zz[:,None]>-5.5,zz[:,None]*(1-f)+sm[:,None]*f-B*.92-B*.0022*B+n1*np.clip(B/8,0,1)*2.4,zz[:,None]); Z=np.maximum(Z,-6.)
+        P=np.zeros(A.shape+(3,)); P[...,o]=A; P[...,ax]=val+sg*B; pts=P[...,:2].reshape(-1,2); road=sr.near(T,pts,8)
+        if len(road): r=np.concatenate([road.mean(1),*[road[:,k] for k in range(3)]]); d,j=cKDTree(r[:,:2]).query(pts,k=24,distance_upper_bound=26); lim=np.where(np.isfinite(d),r[np.minimum(j,len(r)-1),2]-2.6+np.maximum(d-7,0)*.9,1e9).min(1).reshape(A.shape); lim[:,0]=1e9; Z=np.minimum(Z,np.maximum(lim,-6)); Z[:,0]=zz
+        P[...,2]=Z; n,m=A.shape; I_=np.arange(n*m).reshape(n,m); F=np.concatenate([np.stack([I_[:-1,:-1],I_[1:,:-1],I_[1:,1:]],-1).reshape(-1,3),np.stack([I_[:-1,:-1],I_[1:,1:],I_[:-1,1:]],-1).reshape(-1,3)]); Q=P.reshape(-1,3); F=F[Q[F][:,:,2].max(1)>-5.9]
+        fc=lambda F:-np.cross(Q[F[:,1]]-Q[F[:,0]],Q[F[:,2]]-Q[F[:,0]]); F=np.where((fc(F)[:,2]<0)[:,None],F[:,::-1],F); nr=fc(F); N=np.zeros_like(Q); [np.add.at(N,F[:,k],nr) for k in range(3)]; u_,iv=np.unique(F,return_inverse=True); o_.add("Ground",(Q*f_)[u_],iv.reshape(-1,3),N=((N/np.maximum(np.linalg.norm(N,axis=1),1e-9)[:,None])*f_)[u_])
+    M["W_slope"]=(o_,1,0); print("地图边缘江坡三角形",o_.tris())
 def finish_meshes():
     """弯道分段平面改连续法线；地形换误差驱动网格；所有网格无损清理"""
     t0=sum(M[k][0].tris() for k in M); v0=sum(len(x[0]) for k in M for L in M[k][0].d.values() for x in L)
@@ -722,7 +821,7 @@ def finish_meshes():
             if not len(g.d[m][0][4]): del g.d[m]
     print("网格清理 三角形 %d → %d 顶点 %d → %d"%(t0,sum(M[k][0].tris() for k in M),v0,sum(len(x[0]) for k in M for L in M[k][0].d.values() for x in L)))
 if __name__=="__main__":
-    real_cars(); finish_meshes()
+    real_cars(); finish_meshes(); slope()
     # 替换完成后仅省去没有引用的旧车。若保留了某类占位车或停车位，仍将其网格写入城市包。
     used = set(I) | {item[0] for item in MOV}
     for prefix in ("T_car", "T_park"):

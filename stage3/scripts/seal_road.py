@@ -100,7 +100,7 @@ def bend(M,Zs,T,log):
     """把位移场施加给所有静态网格；只触碰修顺区内的三角形"""
     changed=set(); zt=[near(T,np.array([z.o,z.o+z.n*CELL]),1) for z in Zs]
     for k,mesh in M.items():
-        if k[:2] not in("W_","S_","C_") or k in("W_water","S_h","S_v") or k.startswith("W_mural"): continue
+        if k[:2] not in("W_","S_","C_") or k in("W_water","S_h","S_v"): continue
         road=ROAD(k); terr=k=="W_terrain"
         for q in mesh.S:
             if not len(q[1]) or not len(q[5]): continue

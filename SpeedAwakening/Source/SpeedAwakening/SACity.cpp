@@ -264,6 +264,7 @@ UInstancedStaticMeshComponent* ASACity::Spawn(int32 K, const TArray<int32>& Ids)
 	if (N.StartsWith(TEXT("F_post")) || N.StartsWith(TEXT("P_"))) C->SetCullDistances(12000, 18000); if (N == TEXT("V_bush") || N == TEXT("V_vine")) C->SetCullDistances(30000, 40000);
 	if (N.StartsWith(TEXT("H_")) || N == TEXT("F_goods") || N == TEXT("F_manhole") || N == TEXT("F_drain") || N == TEXT("F_bike")) C->SetCullDistances(18000, 22000);
 	TArray<FTransform> T; T.Reserve(Ids.Num()); TArray<float> D; D.Reserve(Ids.Num() * 3); for (int32 I : Ids) { T.Add(P.T[I]); D.Append(&P.D[I * 3], 3); }
+	const FVector At = T.Num() ? T[0].GetLocation() : FVector::ZeroVector; C->InstancingRandomSeed = FMath::Max(1, int32(FCrc::StrCrc32(*FString::Printf(TEXT("%s %d %d %d"), *N, FMath::RoundToInt32(At.X), FMath::RoundToInt32(At.Y), FMath::RoundToInt32(At.Z))) & 0x7fffffff));   // 引擎默认按组件创建序号取随机数，换块、重烘后店招和窗景会变；按构件名与首个实例位置固定下来
 	C->AddInstances(T, false, false, false); for (int32 I = 0; I < Ids.Num(); ++I) C->SetCustomData(I, MakeArrayView(&D[I * 3], 3), false);
 	C->RegisterComponent(); Track(K, Ids, C); return C;
 }

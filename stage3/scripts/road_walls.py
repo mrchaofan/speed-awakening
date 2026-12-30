@@ -63,6 +63,32 @@ class Mesh:
         q=cb.Mesh(name,col,nan)
         for m,L in s.d.items(): o=np.cumsum([0]+[len(l[0]) for l in L]); q.S.append([m,np.vstack([l[0] for l in L]).astype("f4"),np.vstack([l[1] for l in L]).astype("f4"),np.zeros((o[-1],2),"f4"),np.vstack([l[2] for l in L]).round().astype("u1"),np.vstack([l[3]+k for l,k in zip(L,o)]).astype("i4")])
         return q
+    def prism(s,mats,P,ways,col=(255,)*4):
+        """封闭棱柱：P 为依次绕一圈的几条棱线（各 n×3），第 k 面在 P[k]、P[k+1] 之间、朝 ways[k]，两端封口"""
+        n=len(P[0]); m_=len(P); i=np.arange(n-1); F=np.vstack([np.c_[i,i+1,n+i+1],np.c_[i,n+i+1,n+i]]); L=[np.vstack([P[k],P[(k+1)%m_]]) for k in range(m_)]; f=[(-np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]])*np.tile((np.broadcast_to(w,P[0].shape)[:-1]+np.broadcast_to(w,P[0].shape)[1:])/2,(2,1))).sum() for V,w in zip(L,ways)]; g=1 if sum(f)>0 else -1      # 各面同一绕向：内弯处条带会自己叠上，逐面判断会翻错
+        for m,V in zip(mats,L): s.add(m,V,F[:,::g],col)
+        c=np.array([[0,k,k+1] for k in range(1,m_-1)]); [s.add(mats[-1],np.array([q[e] for q in P]),c[:,::d*g],col,False) for e,d in((0,1),(-1,-1))]
+def extrude(V,F,t):
+    """单片墙面 → 有厚度的封闭墙体：朝外的面不动，向里 t 米再做一面，开边连成侧面"""
+    V,i=np.unique(np.round(np.asarray(V,float),3),axis=0,return_inverse=True); F=i.ravel()[np.asarray(F)]; F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,0]!=F[:,2])]; n=-np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); n[:,2]=0; N=np.zeros_like(V); [np.add.at(N,F[:,k],n) for k in range(3)]
+    _,h=np.unique(np.round(V[:,:2],2),axis=0,return_inverse=True); h=h.ravel(); H=np.zeros((h.max()+1,3)); np.add.at(H,h,N); N=nrm(H)[h]                                  # 同一平面位置上下各点往里退同一方向，墙保持竖直
+    E=np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]); _,iv,c=np.unique(np.sort(E,1),axis=0,return_inverse=True,return_counts=True); E=E[c[iv.ravel()]==1]; o=len(V); a,b=E.T; return np.vstack([V,V-N*t]),np.vstack([F,F[:,::-1]+o,np.c_[b,a,a+o],np.c_[b,a+o,b+o]])
+def bevel(E,n,w,w0=W+.005):
+    """人行道内外缘：沿外沿 E 朝外 n 偏移 w0、w。凹折角处偏移线会绕着角倒走、铺面叠到自己上面，改成两边的斜接点，角两侧越过斜接点的行也收到该点"""
+    U,V=E+n*w0,E+n*w[:,None]; t=np.c_[-n[:,1],n[:,0]]; t=t*(1 if (np.diff(E,axis=0)*(t[1:]+t[:-1])).sum()>0 else -1); bad=(np.diff(V,axis=0)*(t[1:]+t[:-1])).sum(1)<0
+    for r in runs(bad):
+        a,b=r[0],r[-1]+1; m=(n[a]+n[b])/max(1+n[a]@n[b],.35); c=(E[a]+E[b])/2; k=min(w[a],w[b])
+        for X,d in((U,w0),(V,k)):
+            M=c+m*d; X[a:b+1]=M
+            for R,sg,y in((range(a-1,-1,-1),1,a),(range(b+1,len(E)),-1,b)):
+                for i in R:
+                    if np.hypot(*(E[i]-c))>12: break
+                    if ((X[i]-M)@t[y])*sg>0: X[i]=M
+    return U,V
+class Wings:
+    """接住 seal_shape.abutments 给出的墙片；正反两面都有的只取一面，随后统一加厚"""
+    def __init__(s): s.d=[]
+    def add(s,m,V,F): F=np.asarray(F); h=len(F)//2; s.d.append((np.asarray(V,float),F[:h] if len(F)%2==0 and np.array_equal(F[:h],F[h:][:,::-1]) else F))
 STAND=[]; METAL=(140,148,153,107)
 def guard(name,R,cap,col=1,nan=1,cc=(255,)*4,mc=METAL):
     """一块护栏：R 为骨架行（米）E.xy D.xy Z；cap 两端是否封口"""
@@ -129,14 +155,11 @@ def main():
                 q=ix[np.arange(max(q[0]-1,0),min(q[-1]+2,len(ix)))]; K_.strip("Concrete",np.c_[o_[q],z[q]-1.15],np.c_[o_[q],np.minimum(bot[q],z[q]-1.2)],d3[q]) if len(q)>1 else None
             for q in runs(glow[ix]):
                 q=ix[q]
-                if len(q)>2: y=o_[q]+n[q]*.02; lite[t_].strip("Glow",np.c_[y,z[q]-.38],np.c_[y,z[q]-.70],d3[q],tuple(lk[j_[q[len(q)//2]]]))
+                if len(q)>2: y,x=o_[q]+n[q]*.02,o_[q]-n[q]*.02; u=[0,0,1.]; lite[t_].prism(["Glow"]*4,[np.c_[y,z[q]-.38],np.c_[y,z[q]-.70],np.c_[x,z[q]-.70],np.c_[x,z[q]-.38]],[d3[q],np.negative(u),-d3[q],u],tuple(lk[j_[q[len(q)//2]]]))      # 灯条 4 cm 厚，后半嵌进护墙
             for q in runs(has[ix]):
                 q=ix[q]
                 if len(q)<3: continue
-                S_=side[t_]; u=np.c_[o_[q]+n[q]*.005,z[q]+.12]; v=np.c_[E[q,:2]+n[q]*wd[q][:,None],z[q]+.12]; hh=hat(v[:,:2]+n[q]*.5,z[q]); bb=np.where(z[q]-hh>7,z[q]-.5,np.minimum(hh-.8,z[q]-.5)); f=np.c_[v[:,:2],bb]; S_.strip("Paver",u,v,np.tile([0,0,1.],(len(q),1))); S_.strip("Concrete",v,f,np.c_[n[q],0*z[q]]); S_.strip("Concrete",np.c_[u[:,:2],z[q]-.5],np.c_[v[:,:2],z[q]-.5],np.tile([0,0,-1.],(len(q),1)))
-                for e,j in((0,1),(-1,-2)):                                # 两端封口（过方格线的接头不封）
-                    if (e==0 and q[0]>0 and has[q[0]-1]) or (e and q[-1]<len(E)-1 and has[q[-1]+1]): continue
-                    x=np.array([u[e],v[e],f[e],np.r_[u[e,:2],bb[e]]]); tn=u[e]-u[j]; F=np.array([[0,1,2],[0,2,3]]); nn=-np.cross(x[1]-x[0],x[2]-x[0]); S_.add("Concrete",x,F if nn@tn>0 else F[:,::-1],smooth=False)
+                S_=side[t_]; u,v=[np.c_[x,z[q]+.12] for x in bevel(E[q,:2],n[q],wd[q])]; hh=hat(v[:,:2]+n[q]*.5,z[q]); bb=np.where(z[q]-hh>7,z[q]-.5,np.minimum(hh-.8,z[q]-.5)); f=np.c_[v[:,:2],bb]; w=np.c_[n[q],0*z[q]]; S_.prism(["Paver","Concrete","Concrete","Concrete"],[u,v,f,np.c_[u[:,:2],bb]],[[0,0,1.],w,[0,0,-1.],-w])
                 STAND.extend(((u+v)/2)[2:-2]); walk+=s[q[-1]]-s[q[0]]
     AE=np.vstack(AE); AN=np.vstack(AN); at=cKDTree(AE*Z1); a2=cKDTree(AE[:,:2]); say("护墙块",len(new),"段",len(cls),"撞不动",int(sum(cls)),"立柱",len(post),"收薄的行",thin,"人行道 %.1f km"%(walk/1000))
     # ---- 桥底：路面三角下移 1.2 m；埋在土里的不要
@@ -171,9 +194,9 @@ def main():
         """给旧路沿、旧桥底、旧人行道打的补丁"""
         m=c.mean(1); d,j=a2.query(m[:,:2],distance_upper_bound=60); ok=np.isfinite(d); j=np.where(ok,j,0); dd,jj=at.query(m*Z1); e=AE[jj]; lat=((m-e)[:,:2]*AN[jj]).sum(1); dz=m[:,2]-e[:,2]; hz=np.hypot(*(m-e)[:,:2].T); nz=np.cross(c[:,1]-c[:,0],c[:,2]-c[:,0]); vert=abs(nz[:,2])<.3*np.linalg.norm(nz,axis=1); near=hz<1.4
         k=near&(lat>-.3)&(lat<.6)&(dz<1.4)&(dz>-9)&(mt!="Ground"); k|=(hz<4)&(lat>.2)&(lat<3.4)&(abs(dz-.12)<.35)&(mt=="Paver"); k|=(hz<4)&(lat>2.9)&(lat<3.4)&vert&(dz<.3)&(dz>-3)&(mt=="Concrete"); return k|inroad(c,-1.7,2.2)
-    ns=sum(drop(k,patch) for k in [k for k in M if k.startswith("W_seal")]); nw=sum(drop(k,lambda c,m:inroad(c,-.2,3.)) for k in [k for k in M if k.startswith(("W_wall","W_mural"))])
+    ns=sum(drop(k,patch) for k in [k for k in M if k.startswith("W_seal")])
     for k in [k for k,m in M.items() if not m.S]: M.pop(k)
-    say("拿掉旧三角",dict(gone),"旧补丁",ns,"伸进路里的挡墙",nw)
+    say("拿掉旧三角",dict(gone),"旧补丁",ns)
     # ---- 地形让位：冒出路面的地形往下压
     s=M["W_terrain"].S[0]; low=0
     for _ in range(12):
@@ -181,6 +204,21 @@ def main():
         if not k.any(): break
         cut=np.zeros(len(s[1])); [np.maximum.at(cut,F[f[k],v],(x[k]+.25)*100) for v in range(3)]; s[1]=s[1].copy(); s[1][:,2]-=cut.astype("f4"); low=max(low,cut.max())
     say("地形压低轮数",_,"最大一次 %.0f cm"%low)
+    if "W_slope" in M:                                               # 地图边缘的江坡跟着地形边走
+        v=s[1].astype(float); q=M["W_slope"].S[0]; q[1]=q[1].copy(); lo,hi=v[:,:2].min(0),v[:,:2].max(0); mx=0.
+        for ax in(0,1):
+            for w in(lo[ax],hi[ax]): i=np.abs(v[:,ax]-w)<1; o=np.argsort(v[i,1-ax]); j=np.flatnonzero((np.abs(q[1][:,ax]-w)<1)&(q[1][:,1-ax]>=lo[1-ax]-1)&(q[1][:,1-ax]<=hi[1-ax]+1)); z=np.interp(q[1][j,1-ax],v[i,1-ax][o],v[i,2][o]); mx=max(mx,abs(z-q[1][j,2]).max()); q[1][j,2]=z
+        say("江坡随地形边缘调整 %.1f cm"%mx)
+    # ---- 桥侧墙与桥台：先按最终地形定外形，再把单片加厚成封闭墙体
+    import seal_shape as sh; wg=Wings(); say("桥台",sh.abutments(M,wg,sr.road_tris(M))); nv=0
+    for k in [k for k in M if k.startswith("W_deck")]:
+        for q in M[k].S:
+            t=q[1][q[5]].astype(float)/100; m=-np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]); f=abs(m[:,2])<.1*np.linalg.norm(m,axis=1)
+            if f.any(): u,iv=np.unique(q[5][~f],return_inverse=True); q[1],q[2],q[3],q[4]=[x[u] for x in q[1:5]]; q[5]=iv.reshape(-1,3).astype("i4"); wg.d.append((t[f].reshape(-1,3),np.arange(f.sum()*3).reshape(-1,3)))
+    wing=defaultdict(Mesh)
+    for V,F in wg.d: V,F=extrude(V,F,.3); wing[tile(V.mean(0))].add("Concrete",V[F].reshape(-1,3),np.arange(F.size).reshape(-1,3),smooth=False); nv+=len(F)
+    for t_,g in wing.items(): m=g.mesh("W_wing_%d_%d"%t_,1,1); M[m.name]=m
+    say("桥侧墙体三角",nv,"网格",len(wing))
     I["F_post"]=np.array([[x*100,y*100,z*100,a,0,1,1,1,1,1,1] for x,y,z,a in post],"f4")
     # ---- 贴地的东西随新地面升降；原来在路外、现在被圆角盖住的挪到新护墙外
     nw_=ground(M); Eo=np.vstack(segs); to=cKDTree(Eo[:,:2]*1.); mv={}; lost=[]; stand=np.array(STAND); st=cKDTree(stand); busy=set(); e0=cKDTree(Eo*Z1)
