@@ -32,9 +32,15 @@ private:
 	struct Tyre { float ph = 0, f = 700, j = 0, a = 0, amp = 0, rub = 0; Svf r1, r2, n; };
 	struct Npc { int id = -1; float ph = 0, g = 0, gT = 0, pan = 0, rpm = 900, load = 0, sp = 0, slip = 0, big = 0, dop = 1, amp = 1, env = 0, lpA = .3f, tp = 0; Svf body, res, tyre, sq; LP1 lp; };
 	struct Hit { bool on = false; float t = 0, a = 0, pan = 0, thud = 0, nz = 0, nd = .03f; int n = 0; float s1[7] = {}, s2[7] = {}, c1[7] = {}, c2[7] = {}, g[7] = {}; LP1 lp; Svf b; };
+	/** 撞车：低频闷响 + 钣金逐处屈曲的咔嗒声（能量按幂律分布、成串出现）+ 塑料碎裂 + 高能量时的玻璃碎裂与碎片落地。每次撞击的板件频率、咔嗒的时刻与大小都随机，不会两次一样 */
+	struct Crash
+	{
+		static constexpr int Nm = 16, Ns = 4; bool on = false; float t = 0, end = 1, a = 0, pan = 0, e = 0, crush = .1f, glass = 0, dens = 0, rail = 0, burst = 0, env = 0, push = 0; float s1[Nm] = {}, s2[Nm] = {}, c1[Nm] = {}, c2[Nm] = {}, g[Nm] = {}; float h1[Ns] = {}, h2[Ns] = {}, k1[Ns] = {}, k2[Ns] = {}; int hn = 0; Svf low, mid, hi; LP1 body, top;
+	};
+	void crash(const HitIn& h); float crash(Crash& c);
 	void block(float* out, int n);
 	std::unique_ptr<EngineSynth> eng, next; float sr = 48000, swap = 1; Rng R; MixIn I; std::array<float, 64> eL{}, eR{}, eF{};
-	Tyre T[4]; Npc N[MaxNpc]; Hit H[MaxHit]; Svf rollB[2], windB[2], whis, scr, scr2, cabB[2], riv[2], cit[2], rainB[2], roofB, sirB, trB[2], trW; LP1 windL[2], frontL, inL[2], revLp[4], ambL[2], rollL[2], citM[2]; Line fdn[4], ap[2], er;
+	Tyre T[4]; Npc N[MaxNpc]; Hit H[MaxHit]; Crash K[MaxHit]; Svf rollB[2], windB[2], whis, scr, scr2, cabB[2], riv[2], cit[2], rainB[2], roofB, sirB, trB[2], trW; LP1 windL[2], frontL, inL[2], revLp[4], ambL[2], rollL[2], citM[2]; Line fdn[4], ap[2], er;
 	float gM = 0, gE = 0, gS = 0, gCar = 0, gAmb = 0, sEnc = 0, sIn = 0, sPan = 0, sDist = 6, sBeh = 1, sWall = 12, sSpeed = 0, sScr = 0, sTr = 0, sTrP = 0, sRiv = 0, sCit = 0, sRain = 0, sRoof = 0, sSir = 0, sSirP = 0, sirT = 0, sirPh = 0, dropA = 0, gust = 0, gustV = 0, swell[2] = { .5f, .5f }, trPh = 0, trF = 0, lim = 1, crk = 0, hold = 1, limA = 0; int holdN = 0;
 	std::array<float, Lat * 2> dl{}; int dw = 0;
 };

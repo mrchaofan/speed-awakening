@@ -19,6 +19,28 @@
 #include "Chaos/ParticleHandle.h"
 #include "Physics/Experimental/PhysScene_Chaos.h"
 
+/** 路线上的公交车，与普通车同一套刚体与动力学。车长、轴距、轮径取自模型 T_car4，质量 11 t 沿用街具表；转动惯量按均匀长方体；其余为 10 米级后置柴油公交的常见量级，是估计值，没有对应的实测车 */
+static const char* const BusSpec = R"(bus mass 11000
+bus cg 3.7 2.2 1.2
+bus inertia 14000 115000 112000
+bus dims 10.84 2.54 3.22
+bus mu 0.75 0.75
+bus freq 1.4 1.5
+bus aero 4.5 0 0
+bus gears 5.3 3.0 1.8 1.25 1
+bus final 5.9
+bus reverse 5
+bus red 2600
+bus idle 650
+bus torque 650 600 1200 900 1700 900 2600 600 5000 600
+bus drive 1 0
+bus engineI 2
+bus steer 45 20 5 0.8 0
+bus brake 11000 9500 20000 20000 420
+bus wheelF 2.95 1.13 0.48 0.28 0.08
+bus wheelR -2.95 1.13 0.48 0.28 0.08
+)";
+
 namespace { sa::V3 M3(const FVector& V, double K = .01) { return { V.X * K, V.Y * K, V.Z * K }; } FVector U3(const sa::V3& V, double K = 100) { return FVector(V.x, V.y, V.z) * K; } }
 
 /** 碰撞接触修正。凸包只有外形，没有结构：真车正撞、侧撞的力由纵梁和门槛承担，高度接近重心；外形最先碰到的却是保险杠下沿或斜的车门，
@@ -41,11 +63,11 @@ struct FSAWallNormals : Chaos::TSimCallbackObject<Chaos::FSimCallbackNoInput, Ch
 			const bool bA = Car(A), bB = Car(B); if (!bA && !bB) continue;
 			if (bA && bB)   // 两车
 			{
-				const FQuat Qa = A->GetQ(), Qb = B->GetQ(); const FVector Ua = Qa.GetAxisZ(), Ub = Qb.GetAxisZ(), Ca = A->GetP() + Qa.RotateVector(A->CenterOfMass()), Cb = B->GetP() + Qb.RotateVector(B->CenterOfMass()), U = (Ua + Ub).GetSafeNormal(); if (Ua.Z < .7 || Ub.Z < .7 || (Ua | Ub) < .8 || FMath::Abs((Ca - Cb) | U) > 55) continue; bool bAny = false;
+				const FQuat Qa = A->GetQ(), Qb = B->GetQ(); const FVector Ua = Qa.GetAxisZ(), Ub = Qb.GetAxisZ(), Ca = A->GetP() + Qa.RotateVector(A->CenterOfMass()), Cb = B->GetP() + Qb.RotateVector(B->CenterOfMass()), U = (Ua + Ub).GetSafeNormal(); if (Ua.Z < .7 || Ub.Z < .7 || (Ua | Ub) < .8) continue; const bool bBig = FMath::Max(A->M(), B->M()) > 5000; if (FMath::Abs((Ca - Cb) | U) > (bBig ? 110 : 55)) continue; const FVector Cz = !bBig ? (Ca + Cb) * .5 : A->M() < B->M() ? Ca : Cb; bool bAny = false;   // 小车撞大车：力收到小车重心高度，不把小车往上掀或往下按
 				for (int32 I = 0; I < P.GetNumContacts(); ++I)
 				{
 					const FVector N = P.GetWorldNormal(I), W = P.GetWorldContactLocation(I); if (bDbg) Say(1, Qa, A->GetP(), W, N, P.GetSeparation(I)); FVector F = N - U * (N | U); if (F.SizeSquared() < .2) { FVector D = Ca - Cb; D -= U * (D | U); if ((D | F) > 0 || F.SizeSquared() < .01) F = D; if (F.SizeSquared() < 1) continue; }
-					Lift(P, I, U * ((((Ca + Cb) * .5 - W) | U) * (1 - Arm))); P.ModifyWorldNormal(F.GetSafeNormal(), I); bAny = true;
+					Lift(P, I, U * (((Cz - W) | U) * (1 - Arm))); P.ModifyWorldNormal(F.GetSafeNormal(), I); bAny = true;
 				}
 				if (bAny) { P.ModifyDynamicFriction(Slide * 2); P.ModifyStaticFriction(Slide * 2); } continue;
 			}
@@ -76,12 +98,13 @@ const TArray<FSAHull>& USAChassis::Library(const FString& Id)
 			const int32 NC = I(); for (int32 C = 0; C < NC; ++C) { const FString K = S(16); auto& A = L.Add(K); A.SetNum(I()); for (FSAHull& H : A) { H.Part = S(32); H.V.SetNum(I()); for (FVector& V : H.V) { float F[3]; FMemory::Memcpy(F, P, 12); P += 12; V = FVector(F[0], F[1], F[2]); } } }
 		}
 		if (!L.Num()) UE_LOG(LogTemp, Error, TEXT("SA_CAR hulls.bin 读取失败"));
+		if (const FSAPropSpec* S = FSAPropSpec::All().Find(TEXT("T_car4")); S && S->P.Num()) { static const TCHAR* const N[] = { TEXT("BusRear"), TEXT("BusRearMid"), TEXT("BusMid"), TEXT("BusFrontMid"), TEXT("BusFront") }; auto& A = L.Add(TEXT("bus")); for (int32 I = 0; I < S->P[0].H.Num(); ++I) A.Add({ N[FMath::Min(I, 4)], S->P[0].H[I] }); }
 	}
 	const auto* R = L.Find(Id); return R ? *R : None;
 }
 const sa::Spec& USAChassis::SpecOf(const FString& Id)
 {
-	static std::map<std::string, sa::Spec> M; if (M.empty()) { FString S; FFileHelper::LoadFileToString(S, *(FPaths::ProjectContentDir() / TEXT("Data/physics.txt"))); M = sa::Spec::load(TCHAR_TO_UTF8(*S)); if (M.empty()) { UE_LOG(LogTemp, Error, TEXT("SA_CAR physics.txt 读取失败")); M["e46gtr"]; } }
+	static std::map<std::string, sa::Spec> M; if (M.empty()) { FString S; FFileHelper::LoadFileToString(S, *(FPaths::ProjectContentDir() / TEXT("Data/physics.txt"))); M = sa::Spec::load(TCHAR_TO_UTF8(*S)); if (!M.empty()) M.merge(sa::Spec::load(BusSpec)); if (M.empty()) { UE_LOG(LogTemp, Error, TEXT("SA_CAR physics.txt 读取失败")); M["e46gtr"]; } }
 	const auto I = M.find(TCHAR_TO_UTF8(*Id)); return I != M.end() ? I->second : M.begin()->second;
 }
 
@@ -119,7 +142,7 @@ static const FSAHullCache& HullCache(UWorld* W, const FString& Id)
 	if (C->M.Num() != C->E.Num() || C->M.Contains(nullptr)) USAChassis::CookHulls(W, C->E, C->M);
 	return *C;
 }
-void USAChassis::Preload(UWorld* W) { for (const TCHAR* Id : { TEXT("e46gtr"), TEXT("ae86"), TEXT("e30m3"), TEXT("santana"), TEXT("golf2"), TEXT("r34"), TEXT("supra"), TEXT("fd3s"), TEXT("nsx"), TEXT("evo9"), TEXT("p993"), TEXT("r35"), TEXT("f40"), TEXT("p406"), TEXT("v60") }) if (Library(Id).Num()) HullCache(W, Id); }
+void USAChassis::Preload(UWorld* W) { for (const TCHAR* Id : { TEXT("e46gtr"), TEXT("ae86"), TEXT("e30m3"), TEXT("santana"), TEXT("golf2"), TEXT("r34"), TEXT("supra"), TEXT("fd3s"), TEXT("nsx"), TEXT("evo9"), TEXT("p993"), TEXT("r35"), TEXT("f40"), TEXT("p406"), TEXT("v60"), TEXT("bus") }) if (Library(Id).Num()) HullCache(W, Id); }
 
 /** 由零件凸包（叠加凹陷）重建刚体；保留当前速度。 */
 void USAChassis::Rebuild()
@@ -149,6 +172,11 @@ void USAChassis::ApplyMass()
 	FPhysicsCommand::ExecuteWrite(BodyInstance.GetPhysicsActor(), [&](const FPhysicsActorHandle& H) { FPhysicsInterface::SetMass_AssumesLocked(H, S.mass); FPhysicsInterface::SetMassSpaceInertiaTensor_AssumesLocked(H, I); FPhysicsInterface::SetComLocalPose_AssumesLocked(H, FTransform(C)); FPhysicsInterface::SetSleepEnergyThreshold_AssumesLocked(H, 0); FPhysicsInterface::SetSolverPositionIterationCount_AssumesLocked(H, 10); });
 }
 
+void USAChassis::Halt()
+{
+	SetPhysicsLinearVelocity(FVector::ZeroVector); SetPhysicsAngularVelocityInRadians(FVector::ZeroVector); LastV = PreV = FVector::ZeroVector; for (auto& W : Sim.w) W.omega = 0; if (Sim.gear > 1) Sim.gear = 1; Sim.engine = Sim.s.idle * PI / 30; Sim.clutch = 0;
+}
+
 void USAChassis::Teleport(const FTransform& T, float Sp)
 {
 	SetWorldTransform(T, false, nullptr, ETeleportType::ResetPhysics); const FVector V = T.GetRotation().GetForwardVector() * Sp; SetPhysicsLinearVelocity(V); SetPhysicsAngularVelocityInRadians(FVector::ZeroVector); Sim.reset(); Drv.reset(); Hist.Reset(); LastV = PreV = V;
@@ -159,8 +187,8 @@ void USAChassis::Step(float Dt)
 {
 	if (!BodyInstance.IsValidBodyInstance() || Sim.s.gears.empty()) return; FBodyInstanceAsyncPhysicsTickHandle H = GetBodyInstanceAsyncPhysicsTickHandle(); if (!H.IsValid()) return;
 	const FQuat Q = H->R(); const FVector X = H->X(), V = H->V(), W = H->W(); sa::Body B; B.p = M3(X + Q.RotateVector(H->CenterOfMass())); B.f = M3(Q.GetAxisX(), 1); B.r = M3(Q.GetAxisY(), 1); B.u = M3(Q.GetAxisZ(), 1); B.v = M3(V); B.w = M3(W, 1); LastV = V; if (Hist.Num() >= 10) Hist.RemoveAt(0, EAllowShrinking::No); Hist.Add(V); PreV = Hist[0];
-	sa::Telemetry T = sa::telemetry(Sim); T.mu *= RoadGrip;   // 湿路上可用的转向范围按实际抓地缩小，手感与干路一致
-	sa::Input In; if (Cmd.bDirect) { In.steer = Cmd.Steer; In.throttle = Cmd.KeyThrottle; In.brake = Cmd.KeyBrake; } else { In.steer = Drv.update(Dt, Cmd.KeySteer, Cmd.KeyThrottle, Cmd.KeyBrake, Cmd.PadSteer, Cmd.PadThrottle, Cmd.PadBrake, T); In.throttle = Drv.throttle; In.brake = Drv.brake; }
+	sa::Telemetry T = sa::telemetry(Sim); T.mu *= RoadGrip; T.hand = Cmd.bHand;   // 湿路上可用的转向范围按实际抓地缩小，手感与干路一致
+	sa::Input In; if (Cmd.bDirect) { In.steer = Cmd.Steer; In.throttle = Cmd.KeyThrottle; In.brake = Cmd.KeyBrake; } else { In.steer = Drv.update(Dt, Cmd.KeySteer, Cmd.KeyThrottle, Cmd.KeyBrake, Cmd.PadSteer, Cmd.PadThrottle, Cmd.PadBrake, T); In.throttle = Drv.throttle; In.brake = Drv.brake; In.clutch = Drv.clutch; In.keepGear = Drv.keepGear; }
 	const int64 Sn = ++Tape->Step; if (Tape->bOn) Tape->Q.Enqueue({ Sn, Dt, float(Drv.steer), X, Q });   // 计时与录制用
 	In.handbrake = Cmd.bHand || Sn <= Tape->Hold; In.shift = Cmd.Shift; Cmd.Shift = 0;
 	FCollisionQueryParams Pm(NAME_None, false, GetOwner()); UWorld* Wd = GetWorld();
@@ -172,9 +200,9 @@ void USAChassis::Step(float Dt)
 /** 冲量 → 吸收能量 → CRASH3 刚度换算溃缩 → 凹陷与零件受损。 */
 void USAChassis::Hit(const FVector& Impulse, const FHitResult& H, const FVector& OtherV, bool bStat, float OtherMass)
 {
-	const ASAProp* Pr = Cast<ASAProp>(H.GetActor()); const bool bStatic = bStat && !(Pr && (Pr->bDyn || Pr->bMover)); const float OtherM = Pr && (Pr->bDyn || Pr->bMover) ? Pr->Mass : OtherMass;   // 能动的街具按真实质量算，不当墙
+	const ASAProp* Pr = Cast<ASAProp>(H.GetActor()); const bool bStatic = bStat && !(Pr && Pr->bDyn); const float OtherM = Pr && Pr->bDyn ? Pr->Mass : OtherMass;   // 能动的街具按真实质量算，不当墙
 	const double Now = GetWorld()->GetTimeSeconds(); const float J = Impulse.Size() * .01f; if (J < 40 || Now < CrushUntil) return; FVector N = Impulse.GetSafeNormal(); if (N.IsNearlyZero()) N = H.ImpactNormal; if (FMath::Abs(N.Z) > .75f) return;
-	const FTransform T = GetComponentTransform(); if ((H.ImpactPoint - T.TransformPosition(FVector(0, 0, 50))).Dot(N) > 0) N = -N; const float Vn = FMath::Max(-(PreV - (Pr && Pr->bMover ? Pr->Vel : OtherV)).Dot(N) * .01f, 0.f); const float M = Sim.s.mass, Me = bStatic ? M : M * OtherM / (M + OtherM); float E = FMath::Min(.5f * J * Vn, .5f * Me * Vn * Vn); if (!bStatic) E *= OtherM / (M + OtherM) * 1.f; if (E < 220) return;
+	const FTransform T = GetComponentTransform(); if ((H.ImpactPoint - T.TransformPosition(FVector(0, 0, 50))).Dot(N) > 0) N = -N; const float Vn = FMath::Max(-(PreV - OtherV).Dot(N) * .01f, 0.f); const float M = Sim.s.mass, Me = bStatic ? M : M * OtherM / (M + OtherM); float E = FMath::Min(.5f * J * Vn, .5f * Me * Vn * Vn); if (!bStatic) E *= OtherM / (M + OtherM) * 1.f; if (E < 220) return;
 	const FVector Pl = T.InverseTransformPosition(H.ImpactPoint), Nl = T.InverseTransformVectorNoScale(N); Absorbed += E; if (Now > Shield && Hp > 0) { HurtAt = Now; Hp = FMath::Max(Hp - E, 0.f); if (Hp <= 0) { DeadAt = Now; UE_LOG(LogTemp, Display, TEXT("SA_HP %s 血量清零"), *CarId); } }
 	// 离接触点最近的零件
 	FString Part; float Best = 1e9f; for (const FSAHull& Q : Live) { if (Q.Part.StartsWith(TEXT("Wheel"))) continue; FBox Bx(Q.V); const float D = Bx.ComputeSquaredDistanceToPoint(Pl) + Bx.GetExtent().Size() * .5f; if (D < Best) { Best = D; Part = Q.Part; } } LastParts = { Part };

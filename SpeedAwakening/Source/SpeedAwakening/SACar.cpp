@@ -1,4 +1,5 @@
 #include "SACar.h"
+#include "SAGhost.h"
 #include "HAL/FileManager.h"
 #include "Misc/PackageName.h"
 #include "SAGarage.h"
@@ -119,7 +120,8 @@ void ASACar::PoseBody(float Dt)
 void ASACar::OnHit(UPrimitiveComponent*, AActor*, UPrimitiveComponent* C, FVector N, const FHitResult& H)
 {
 	const double T = GetWorld()->GetTimeSeconds(); const USAChassis* Q = Cast<USAChassis>(C); if (Q || FMath::Abs(H.ImpactNormal.Z) < .5f) { if (T - LastHit > .5) { ++(Q ? CarHits : WallHits); const UStaticMeshComponent* HS = Cast<UStaticMeshComponent>(H.GetComponent()); UE_LOG(LogTemp, Display, TEXT("SA_HIT %s/%s/%s 点 %s 法线 %s 冲量 %.0f"), *GetNameSafe(H.GetActor()), *GetNameSafe(H.GetComponent()), HS ? *GetNameSafe(HS->GetStaticMesh()) : TEXT("-"), *H.ImpactPoint.ToCompactString(), *H.ImpactNormal.ToCompactString(), N.Size()); } LastHit = T; } if (bGarage) return;
-	Chassis->Hit(N, H, Q ? Q->PreV : FVector::ZeroVector, !Q, Q ? Q->Sim.s.mass : 1e9f);
+	ASAGhost* Gh = Cast<ASAGhost>(H.GetActor()); if (Gh && (Gh->bSpent || ASAGhost::Slow(Chassis->PreV))) return; const FVector V0 = Chassis->PreV;
+	Chassis->Hit(N, H, Q ? Q->PreV : FVector::ZeroVector, !Q, Q ? Q->Sim.s.mass : 1e9f); if (Gh) Gh->Struck(*Chassis, !bNpc, V0, N, H);
 }
 
 /** 零件受损：先松动再脱落。阈值为连接件在碰撞中能吸收的能量（焦耳，估算）。 */

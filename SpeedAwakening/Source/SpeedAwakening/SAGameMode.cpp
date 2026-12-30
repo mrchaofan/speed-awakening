@@ -459,6 +459,16 @@ bool ASAGameMode::DriveTest(float Dt)
 		const float Be = -float(M.beta) * 57.3f; if (Tr > 3) { if (Be > 10 && Be < 50 && V > 14) { Ok += Dt; In += Dt; On += Dd.keyT * Dt; Best = FMath::Max(Best, Ok); Mx = FMath::Max(Mx, Be); Mn = FMath::Min(Mn, Be); } else Ok = 0; } if (Tr > 7 && Be > 18) Snap(TEXT("drift"));
 		if (Tr > 22) { UE_LOG(LogTemp, Display, TEXT("SA_DRIFTSCORE %s 时长 %.1f s 得分 %.0f 平均车速 %.0f"), *Ch->CarId, ScT, Sc.Live + Sc.Total, ScA / FMath::Max(ScT, .1f)); const float Du = In > 0 ? On / In : 0; if (Du >= .9f) Held = FMath::Max(Held, Best); else if (Best > BestAll) { BestAll = Best; Info[4] = Du; Info[0] = R; Info[1] = Mn; Info[2] = Mx; Info[3] = Keys; } if (BestAll < 10 && ++Cb < Rs.Num() * 4) Again = 1; else { UE_LOG(LogTemp, Display, TEXT("SA_TEST drift %s 半径 %.0f 连续 %.1f s 侧偏 %.0f~%.0f° 转向点按 %.0f 次 油门占空 %.2f 试了 %d 组（油门几乎不松的组最长 %.1f s，不计）"), *Ch->CarId, Info[0], BestAll, Info[1], Info[2], Info[3], Info[4], FMath::Min(Cb + 1, Rs.Num() * 4), Held); Next(); } }
 	}
+	else if (N == TEXT("hand"))   // 手刹入漂：直线→按方向→拉手刹→松开后一直按住方向与油门；手刹时长、车速各走一遍。后四项松手刹 0.1 s 后松油 0.25 s 再踩，看后轮多久重新空转
+	{
+		static int32 Hc = 0, Ga = 0, Gb = 0; static float Ht = 0, Pk = 0, Rt = 0, Af = 0, Re = -1, Pd = 1, S1 = 0, S3 = 0; static bool bNew = true; if (b0) { Hc = 0; bNew = true; } const float Hold = (Hc & 1) ? .8f : .4f, V1 = (Hc & 2) ? 80 : 60, Of = .65f + Hold, On = Of + .25f; const bool bLift = Hc >= 4;
+		if (bNew) { bNew = false; Ht = Pk = Rt = Af = 0; Re = -1; Pd = 1; Ga = Gb = 0; Car->ResetTo(Go); Car->bParked = Ch->Cmd.bHand = false; Ch->Teleport(Go, V1 / .036f); Car->KeySteer = Car->KeyThrottle = 0; Car->bKeyHand = false; return true; }
+		Ch->Sim.tcs = false; const auto& M = Car->Sim(); Ht += Dt; Car->KeySteer = Ht > .3f ? -1 : 0; Car->bKeyHand = Ht > .55f && Ht < .55f + Hold; Car->KeyThrottle = Ht > .55f && !(bLift && Ht > Of && Ht < On); const float A = float(M.rearDir) * 57.3f; Pk = FMath::Max(Pk, A); if (Ht > .55f) Rt = FMath::Max(Rt, float(Ch->Drv.steer) * 57.3f); if (Ht < 1.05f + Hold) Af = A;
+		if (Ht < Of) Ga = M.gear; else if (Ht < On + .5f) Gb = FMath::Max(Gb, M.gear); if (Ht > .55f + (bLift ? On - .55f : 0) + .3f) Pd = FMath::Min(Pd, float(Ch->Drv.throttle));
+		const float Sl = float(M.w[2].slipX + M.w[3].slipX) / 2; if (Ht < On + .1f) S1 = Sl; if (Ht < On + .3f) S3 = Sl;
+		if (bLift && Ht > On && Re < 0 && (M.w[2].slipX + M.w[3].slipX) / 2 > FMath::Max(1., FMath::Max(M.vx, 3.) * FMath::Tan(FMath::Min(FMath::Abs(M.rearDir), 1.)) * .5)) Re = Ht - On;
+		if (Ht > 3.5f + Hold) { UE_LOG(LogTemp, Display, TEXT("SA_TEST hand %s 手刹%.1fs %.0f km/h%s 按住左时前轮往右最多 %.1f° 松手刹半秒后滑移角 %.0f° 最大滑移角 %.0f° 挡位 %d→%d 按住加速时踏板最浅 %.2f%s"), *Ch->CarId, Hold, V1, bLift ? TEXT(" 松油再踩") : TEXT(""), Rt, Af, Pk, Ga, Gb, Pd, bLift ? *FString::Printf(TEXT(" 再踩后 %.2f s 打滑 0.1/0.3 s 时空转 %.1f/%.1f m/s TCS%d"), Re, S1, S3, M.tcs) : TEXT("")); bNew = true; if (++Hc >= 8) Next(); }
+	}
 	else if (N == TEXT("scrape"))
 	{
 		if (b0) { Wall = Box(C0 + FVector(4000, 600, 50), FRotator::ZeroRotator, FVector(12000, 40, 100)); Car->ResetTo(Go); Car->bParked = Ch->Cmd.bHand = false; Ch->Teleport(FTransform(FRotator(0, 15, 0), C0 + FVector(0, 0, 3)), 2222); V0 = 80; Car->KeyThrottle = 0; } Mx = FMath::Max(Mx, FMath::Abs(float(Car->GetActorRotation().Roll))); if (FApp::CanEverRender() && T > 1.35f && Wall) Wall->SetActorLocation(FVector(0, 0, -90000)); if (T > 1.5f) Snap(TEXT("scrape")); if (T > 2.2f) { UE_LOG(LogTemp, Display, TEXT("SA_TEST scrape %s 80→%.1f km/h 损失 %.0f%% 最大侧倾 %.1f° 离墙 %.2f m 接触 %d 凹陷 %d"), *Ch->CarId, V, (1 - V / 80) * 100, Mx, (580 - Car->GetActorLocation().Y) / 100, Car->WallHits, Ch->Dents.Num()); Next(); }
@@ -470,6 +480,23 @@ bool ASAGameMode::DriveTest(float Dt)
 	else if (N == TEXT("rear"))
 	{
 		if (b0) { Car->ResetTo(Go); Car->bParked = Ch->Cmd.bHand = false; Ch->Teleport(Go, 1389); UStaticMesh* M = LoadObject<UStaticMesh>(nullptr, *FString::Printf(TEXT("/Game/Cars/Meshes/T_car_%s.T_car_%s"), *Ch->CarId, *Ch->CarId)); Rig->Wake(Ch->CarId, M, FTransform(C0 + FVector(1400, 0, 0)), 0, { 1, 1, 1, 0 }, false); Rig->Follow(C0 + FVector(5000, 0, 0), 0); } if (Car->CarHits && Mark == 0) { Mark = T; } if (Mark > 0 && !bIn && T > Mark + .06f) { bIn = true; const float A = Car->GetVelocity().X / 100, B = Rig->GetVelocity().X / 100; UE_LOG(LogTemp, Display, TEXT("SA_TEST rear %s 撞后 自车 %.1f 前车 %.1f m/s 动量误差 %.1f%% 动能比 %.2f"), *Ch->CarId, A, B, ((A + B) / 13.89f - 1) * 100, (A * A + B * B) / (13.89f * 13.89f)); } if (Mark > 0 && T > Mark + .5f) Snap(TEXT("rear")); if (T > 3.5f) { if (!bIn) UE_LOG(LogTemp, Display, TEXT("SA_TEST rear 未接触")); Next(); }
+	}
+	else if (N == TEXT("bus"))   // 公交与普通车同样的撞法：追尾停着的、撞侧面、对撞；普通车用桑塔纳对照
+	{
+		static int32 Bc = 0; static float Bt = 0, Up = 0, Tl = 0, Hz = 0; static bool bNew = true; if (b0) { Bc = 0; bNew = true; } const bool bBus = Bc & 1; const int32 Way = Bc / 2; const float L = bBus ? 542 : 227, W = bBus ? 132 : 85;
+		if (bNew)
+		{
+			bNew = false; Bt = Up = Tl = Hz = 0; if (Rig->bActive) Rig->Sleep(); Car->ResetTo(Go); Car->bParked = Ch->Cmd.bHand = false; Ch->Teleport(Go, 1389); const FString M = bBus ? TEXT("/Game/City/Meshes/T_car4_d.T_car4_d") : TEXT("/Game/Cars/Meshes/T_car_santana.T_car_santana");
+			Rig->Wake(bBus ? TEXT("bus") : TEXT("santana"), LoadObject<UStaticMesh>(nullptr, *M), FTransform(FRotator(0, Way == 1 ? 90 : Way == 2 ? 180 : 0, 0), C0 + FVector(1200 + (Way == 1 ? W : L), 0, 0)), Way == 2 ? 833 : 0, bBus ? TArray<float>{ 1, 1, 1 } : TArray<float>{ 1, 1, 1, 0 }, false); Rig->Follow(Way == 2 ? C0 - FVector(90000, 0, 0) : Rig->GetActorLocation() + Rig->GetActorForwardVector() * 1000, Way == 2 ? 833 : 0); return true;
+		}
+		Bt += Dt; const FRotator Ra = Car->GetActorRotation(), Rb = Rig->GetActorRotation(); Up = FMath::Max(Up, float(Car->GetActorLocation().Z - C0.Z)); Tl = FMath::Max(Tl, FMath::Max(FMath::Abs(float(Ra.Pitch)), FMath::Abs(float(Ra.Roll)))); Hz = FMath::Max(Hz, FMath::Max(FMath::Abs(float(Rb.Pitch)), FMath::Abs(float(Rb.Roll))));
+		if (FApp::CanEverRender())   // 站在被撞的一侧看整辆车：先带自车拍，再藏起自车拍凹陷
+		{
+			static ACameraActor* Cm = nullptr; static int32 Sn = 0; if (!Cm) { Cm = GetWorld()->SpawnActor<ACameraActor>(); Cm->GetCameraComponent()->bConstrainAspectRatio = false; Cm->GetCameraComponent()->SetFieldOfView(50); } if (Bt < .1f) { Sn = 0; Car->SetActorHiddenInGame(false); }
+			const FVector Lo = Rig->GetActorLocation() + FVector(-L * (Way == 1 ? .1f : .5f), 0, 130), Ey = Lo + (bBus ? FVector(-1000, -750, 260) : FVector(-560, -420, 170)); Cm->SetActorLocationAndRotation(Ey, (Lo - Ey).Rotation()); if (auto* PC = GetWorld()->GetFirstPlayerController()) PC->SetViewTarget(Cm); if (Bt > 3) Car->SetActorHiddenInGame(true);
+			if (Sn < 2 && Bt > (Sn ? 3.6f : 2.6f)) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("Shots/test_%s_%s%d_%d.png"), *Ch->CarId, bBus ? TEXT("bus") : TEXT("npc"), Way, Sn), false, false); ++Sn; }
+		}
+		if (Bt > 4) { UE_LOG(LogTemp, Display, TEXT("SA_TEST bus %s %s 接触 %d 被撞标记 %d 自车抬升 %.0f cm 倾角 %.0f° 吸能 %.0f kJ 凹陷 %d | 对方倾角 %.0f° 吸能 %.0f kJ 凹陷 %d 4 秒后车速 %.1f 移动 %.1f m"), bBus ? TEXT("公交") : TEXT("普通车"), Way == 0 ? TEXT("追尾") : Way == 1 ? TEXT("撞侧面") : TEXT("对撞"), Car->CarHits, Rig->bHit, Up, Tl, Ch->Absorbed / 1000, Ch->Dents.Num(), Hz, Rig->Chassis->Absorbed / 1000, Rig->Chassis->Dents.Num(), Rig->GetVelocity().Size() / 100, FVector::Dist2D(Rig->GetActorLocation(), C0) / 100); bNew = true; Car->CarHits = 0; if (++Bc >= 6) Next(); }
 	}
 	else if (N == TEXT("pass"))
 	{

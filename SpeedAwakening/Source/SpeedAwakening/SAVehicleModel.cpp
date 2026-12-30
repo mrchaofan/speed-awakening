@@ -55,7 +55,7 @@ void Vehicle::reset()
 	for (auto& x : w) { x = Wheel(); x.fz = 0; } engine = s.idle * Pi / 30; boost = clutch = shiftT = limitT = upCool = turbo = load = steerTorque = 0; cutRev = false; rearToe[0] = rearToe[1] = 0; for (int i = 0; i < 4; ++i) { brakeTemp[i] = 40; brakeK[i] = 1; } gear = 1; tcCut = 1; prevBeta = dBeta = beta = frontDir = rearDir = slide = 0; tcActive = absActive = escActive = false;
 }
 
-/** 自动挡：换挡点按车速换算的转速决定，漂移时驱动轮空转不会误升挡。 */
+/** 自动挡：换挡点按车速换算的转速决定，漂移时驱动轮空转不会误升挡。漂移中车身横过来，纵向车速变低，但发动机实际转速还够就不降挡，免得刚踩油就断动力。 */
 void Vehicle::gearbox(double dt, const Input& in, double speed)
 {
 	upCool = std::max(0., upCool - dt); if (shiftT > 0) { shiftT -= dt; return; }
@@ -65,9 +65,9 @@ void Vehicle::gearbox(double dt, const Input& in, double speed)
 	if (speed < .6 && in.brake > .1 && in.throttle < .05) { go(-1, .15); return; }
 	if (!autoGear || upCool > 0) return;
 	const int di = s.drive == Drive::FF || s.drive == Drive::AwdFront ? 0 : 1; const double k = std::max(speed, 0.) / s.ax[di].r * s.final * 30 / Pi, road = k * s.gears[gear - 1];   // slide：后轮侧偏越过峰值越多，越倾向留在低挡；换挡转速随它连续移动
-	if (gear < n && ((road > s.red * .965) || (limitT > .5 && road > s.red * lerp(.6, .965, slide)))) { go(gear + 1, s.shift); return; }
-	if (gear < n && in.throttle < .3 && road > s.red * lerp(.72, .965, slide)) { go(gear + 1, s.shift + .03); return; }
-	const double k1 = k * s.gears[0]; if (gear > 1 && (gear > 2 || speed < 6.5 || k1 < s.red * .82 * slide * in.throttle)) { const double low = k * s.gears[gear - 2]; if (low < s.red * (in.throttle > .7 ? .82 : std::max(in.brake > .3 ? .66 : .42, lerp(.42, .70, slide)))) go(gear - 1, s.shift); }
+	if (gear < n && ((road > s.red * .965) || (!in.keepGear && limitT > .5 && road > s.red * lerp(.6, .965, slide)))) { go(gear + 1, s.shift); return; }
+	if (gear < n && !in.keepGear && in.throttle < .3 && road > s.red * lerp(.72, .965, slide)) { go(gear + 1, s.shift + .03); return; }
+	const double k1 = k * s.gears[0]; if (gear > 1 && !(in.keepGear && rpm() > s.red * .42) && (gear > 2 || speed < 6.5 || k1 < s.red * .82 * slide * in.throttle)) { const double low = k * s.gears[gear - 2]; if (low < s.red * (in.throttle > .7 ? .82 : std::max(in.brake > .3 ? .66 : .42, lerp(.42, .70, slide)))) go(gear - 1, s.shift); }
 }
 
 /** 牵引力控制与车身稳定：运动模式只管住失控趋势，允许持续侧滑。 */
@@ -160,7 +160,7 @@ void Vehicle::step(double dt, const Body& b, const Input& in, const RayFn& ray, 
 			// 从动侧：各驱动形式的等效转速与惯量
 			const double wF = (w[0].omega + w[1].omega) / 2, wR = (w[2].omega + w[3].omega) / 2; double wd = 0, Jd = 0; const double J0 = 2 * Iw[0], J1 = 2 * Iw[1];
 			switch (s.drive) { case Drive::FF: case Drive::AwdFront: wd = wF; Jd = J0; break; case Drive::AwdCenter: wd = (wF + wR) / 2; Jd = J0 + J1; break; default: wd = wR; Jd = J1; }
-			double To = 0; const double open = in.handbrake || cut ? 0 : 1; clutch += clamp(open - clutch, -h / .02, h / .10);
+			double To = 0; const double open = in.handbrake || cut ? 0 : 1 - in.clutch; clutch += clamp(open - clutch, -h / .02, h / .10);
 			if (gear != 0 && clutch > .001)
 			{
 				const double wg = wd * R, Tl = Jd / (R * R), full = s.engineTorque(4500) * 2.0 + 60, hold = lerp(s.idle, s.red * (s.turbo ? .52 : .46), thr), bite = std::abs(wg) > hold * .92 * Pi / 30 ? 1. : std::max(sat((rp - hold) / 900 + .25 * (rp > s.idle * 1.3)), sat(std::abs(wg) * 30 / Pi / hold * 1.1 - .1) * (std::abs(gear) == 1 && thr > .02 && rp < hold ? std::min(std::max(Te, 0.) / (full * .9), 1.) : 1.)), cap = full * clutch * bite * (thr > .02 ? 1. : sat((std::abs(wg) * 30 / Pi - s.idle * 1.08) / (s.idle * .25)));   // 没踩油门时怠速不推车；1 挡给油而发动机还没到起步转速时半联动，只传一部分扭矩，让发动机先升起来（长齿比涡轮车否则会憋在起压转速以下）
@@ -192,12 +192,14 @@ void Vehicle::step(double dt, const Body& b, const Input& in, const RayFn& ray, 
 				const double kp = s.slipK, ap = s.slipA[a], Lx = .12, Ly = std::max(.10, (s.relax[a] + .12 * clamp(W.fz / Fs[a], 0, 2)) * (1 - .7 * std::min(W.slip, 1.2)));   // 侧向松弛长度随滑移缩短（刷子模型 1-Kα/3μFz，峰值处剩三成），下限约为接地印迹半长
 				W.kappa = (W.kappa + h * sx / Lx) / (1 + h * av / Lx); W.alpha = (W.alpha - h * vs / Ly) / (1 + h * av / Ly);
 				const double lim = 1.6 + 38.4 * smooth((vc - 2) / 2); double kn = W.kappa / kp, an = W.alpha / ap, rho = std::sqrt(kn * kn + an * an); if (rho > lim) { const double q2 = lim / rho; W.kappa *= q2; W.alpha *= q2; kn *= q2; an *= q2; rho = lim; }
-				const double ld = W.fz / Fs[a], gm = W.mu * grip, m = s.mu[a] * gm * clamp(1.0 - s.loadSens[a] * (ld - 1), .6, 1.12); W.slip = rho;
+				W.temp += (TyreShare * std::max(W.fx * sx - W.fy * vs, 0.) + TyreRoll * W.fz * av - TyreCool * (W.temp - TyreCold)) / TyreHeatCap * h;
+				const double ld = W.fz / Fs[a], gm = W.mu * grip * tyreGrip(W.temp, sat((rho - 1) / 2.5)), m = s.mu[a] * gm * clamp(1.0 - s.loadSens[a] * (ld - 1), .6, 1.12); W.slip = rho;
 				if (rho > 1e-6)
 				{
 					// 小滑移按归一化方向，完全滑动后按接地面真实滑动方向
 					const double sl = sat((rho - 1) / 2.5), kx = kn / rho, ky = an / rho, ln = std::hypot(W.kappa, W.alpha) + 1e-9; double dx = lerp(kx, W.kappa / ln, sl), dy = lerp(ky, W.alpha / ln, sl); const double dn = std::hypot(dx, dy); dx /= dn; dy /= dn;
 					const double f0 = m * W.fz * magic(rho, lerp(1.38, 1.50, dx * dx)); Fx = f0 * dx * s.mux * (1 - .5 * s.loadSens[a] * (ld - 1)) / (m / (s.mu[a] * gm)); Fy = f0 * dy;
+					if (sx * vfx > 0 && Fx * sx > 0) Fx *= lerp(1, 1 / std::max(s.mux, 1.), smooth((rho - 1.5) / 2.5));   // 纵向比横向多出的抓地只属于峰值附近；驱动轮完全滑动后各方向摩擦相同
 				}
 				const double lo = sat(1 - vc / 3); if (lo > 0) { const double c = W.fz * .10 * lo; Fx += clamp(c * sx * 2, -m * W.fz * .3, m * W.fz * .3); Fy -= clamp(c * vs * 2, -m * W.fz * .3, m * W.fz * .3); }   // 静止附近的胎体阻尼
 				W.slipX = sx; W.slipY = vs; W.heat += std::max(Fx * sx - Fy * vs, 0.) * h; const V3 ft = fw * Fx + lt * Fy + W.normal * W.fz; f += ft; t += (hub[i] - b.u * (r * .92 - clamp(W.comp, -.12, .18))).cross(ft);   // 作用点就是接地点：悬挂压缩多少，它离重心就近多少。漏掉这一项，侧倾时外侧力臂会虚增 8–10 cm，车打横就能被抓地力掀翻

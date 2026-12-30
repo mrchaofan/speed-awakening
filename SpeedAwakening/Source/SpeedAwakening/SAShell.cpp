@@ -43,10 +43,10 @@ namespace
 		{ TEXT("city_inst.bin"), TEXT("SAI1"), TEXT("城市摆放"), 64 }, { TEXT("city_path.bin"), TEXT("SAP1"), TEXT("轻轨与路灯"), 64 }, { TEXT("city_move.bin"), TEXT("SAV1"), TEXT("车流"), 64 }, { TEXT("city_static.txt"), TEXT(""), TEXT("城市网格名单"), 64 },
 		{ TEXT("guards.bin"), TEXT("SAGD"), TEXT("护栏"), 16 }, { TEXT("props.bin"), TEXT("SAPR"), TEXT("街具"), 16 }, { TEXT("hulls.bin"), TEXT("SAH1"), TEXT("车辆碰撞"), 64 },
 		{ TEXT("cars.json"), TEXT(""), TEXT("车辆零件"), 64 }, { TEXT("physics.txt"), TEXT(""), TEXT("车辆参数"), 64 }, { TEXT("sound.txt"), TEXT(""), TEXT("引擎声参数"), 64 }, { TEXT("spots.txt"), TEXT(""), TEXT("停车点"), 16 },
-		{ TEXT("roadnet.bin"), TEXT("SAN1"), TEXT("导航路网"), 64 }, { TEXT("map.bin"), TEXT("SAB1"), TEXT("地图底图"), 64 }, { TEXT("race.txt"), TEXT(""), TEXT("赛事"), 16, true }, { TEXT("zones.bin"), TEXT("SAZN"), TEXT("重置区"), 44, true }, { TEXT("acts.txt"), TEXT(""), TEXT("街头玩法"), 64, true }, { TEXT("cockpit.txt"), TEXT(""), TEXT("座舱视角"), 64, true },
+		{ TEXT("roadnet.bin"), TEXT("SAN1"), TEXT("导航路网"), 64 }, { TEXT("map.bin"), TEXT("SAB1"), TEXT("地图底图"), 64 }, { TEXT("race.txt"), TEXT(""), TEXT("赛事"), 16, true }, { TEXT("zones.bin"), TEXT("SAZN"), TEXT("重置区"), 44, true }, { TEXT("acts.txt"), TEXT(""), TEXT("街头玩法"), 64, true }, { TEXT("ghost.txt"), TEXT(""), TEXT("女鬼位置"), 64 }, { TEXT("cockpit.txt"), TEXT(""), TEXT("座舱视角"), 64, true },
 		{ TEXT("route1.bin"), TEXT("SAR1"), TEXT("路线 1"), 64 }, { TEXT("route3.bin"), TEXT("SAR1"), TEXT("路线 3"), 64 }, { TEXT("route7.bin"), TEXT("SAR1"), TEXT("路线 7"), 64 }, { TEXT("route9.bin"), TEXT("SAR1"), TEXT("路线 9"), 64 }, { TEXT("route10.bin"), TEXT("SAR1"), TEXT("路线 10"), 64 } };
 	/** 抽查几个关键资产包，主内容包缺失或没挂上时能认出来 */
-	const TCHAR* Packs[] = { TEXT("/Game/City/Meshes/W_terrain"), TEXT("/Game/City/Materials/MPC_City"), TEXT("/Game/Cars/Meshes/T_car_e46gtr"), TEXT("/Game/FX/M_FxSmoke"), TEXT("/Game/Audio/M_Title") };
+	const TCHAR* Packs[] = { TEXT("/Game/City/Meshes/W_terrain"), TEXT("/Game/City/Materials/MPC_City"), TEXT("/Game/Cars/Meshes/T_car_e46gtr"), TEXT("/Game/FX/M_FxSmoke"), TEXT("/Game/Audio/M_Title"), TEXT("/Game/Ghost/SM_Ghost") };
 	const TCHAR* Redo = TEXT("请把整个“速度觉醒”程序重新拷贝或重新解压一次，再打开。设置和成绩不在程序里，不会丢。");
 
 	int32 MemGB() { return FMath::RoundToInt(FPlatformMemory::GetConstants().TotalPhysical / 1073741824.0); }

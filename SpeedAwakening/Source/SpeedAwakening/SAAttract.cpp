@@ -26,6 +26,7 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "RHI.h"
+#include "ShaderPipelineCache.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 #include "UnrealClient.h"
@@ -51,6 +52,15 @@ namespace saattract
 	{
 		static const float K[][2] = { { 0, .55f }, { 3, .55f }, { 5, .32f }, { 7, .28f }, { 9, .36f }, { 13, .48f }, { 16, .30f }, { 17.5f, .19f }, { 20, .21f }, { 21.5f, .40f }, { 24, .55f } };
 		for (int32 I = 1; I < UE_ARRAY_COUNT(K); ++I) if (H <= K[I][0]) return FMath::Lerp(K[I - 1][1], K[I][1], (H - K[I - 1][0]) / (K[I][0] - K[I - 1][0])); return .55f;
+	}
+	/** 正式版：引擎启动时排进五千多个绘制管线在后台编译，首次运行（或更新系统、游戏后）要编几十秒，不等它就开场会一路卡顿。开发版与编辑器版不等，自查时加 -SAPsoWait */
+	bool PsoWait()
+	{
+#if UE_BUILD_SHIPPING
+		return true;
+#else
+		static const bool b = Flag(TEXT("SAPsoWait")); return b;
+#endif
 	}
 	class FIn : public IInputProcessor
 	{
@@ -92,7 +102,7 @@ public:
 		const float Ly = Yb + 112, Lw = 330; Box(X0, Ly - 1.5f, Lw, 3, FLinearColor(1, 1, 1, .32f * A)); float K = M->Prog;
 		if (!bLoad) { const int32 N = M->List.Num(); for (int32 I = 0; I < N; ++I) Box(X0 + Lw * I / FMath::Max(N - 1, 1) - 3.5f, Ly - 3.5f, 7, 7, FLinearColor(1, 1, 1, .75f * A), 3.5f); K = FMath::Min((M->At + M->Prog) / FMath::Max(N - 1, 1), 1.f); } else Box(X0, Ly - 1.5f, Lw * K, 3, Pink);
 		Box(X0 + Lw * K - 15, Ly - 6, 30, 12, Pink.CopyWithNewOpacity(A), 6); const float Y = Yb + 168;
-		if (bLoad) { Text(TEXT("城市加载中"), X0 + 2, Y, 19, FLinearColor(.75f, .78f, .8f)); return L; }
+		if (bLoad) { const bool bPso = M->PsoSt == 1 && M->PsoMax > 300 && FPlatformTime::Seconds() - M->PsoT > 3; Text(bPso ? FString::Printf(TEXT("正在为这台电脑准备画面  %d%%"), FMath::Clamp(FMath::FloorToInt(M->Prog / .7f * 100), 0, 99)) : FString(TEXT("城市加载中")), X0 + 2, Y, 19, FLinearColor(.75f, .78f, .8f)); if (bPso) Text(TEXT("只在首次运行或更新后需要，之后启动会快很多"), X0 + 2, Y + 32, 15, FLinearColor(.75f, .78f, .8f, .7f)); return L; }
 		const float Br = A * (.62f + .38f * FMath::Cos(M->ShowT * 2.4f)); Text(TEXT("Press any button"), X0 + 2 + Text(TEXT("按任意键开始"), X0 + 2, Y, 23, FLinearColor(1, 1, 1, Br)) + 22, Y + 2, 17, FLinearColor(.75f, .78f, .8f, Br));
 		const float Kx = W - X0 - 96; Box(Kx - 10, Y - 15, 48, 30, FLinearColor(1, 1, 1, .14f * A)); Text(TEXT("Esc"), Kx + 14, Y, 14, FLinearColor(1, 1, 1, .85f * A), .5f); Text(TEXT("菜单"), Kx + 48, Y, 14, FLinearColor(.75f, .78f, .8f, .9f * A)); return L;
 	}
@@ -182,14 +192,23 @@ void USAAttract::Lamps() { ASAGameMode* G = Game(); const ASACity* C = City(); i
 /** 黑幕后面把每个机位的昼、夜各画几帧：分块、贴图、管线都在这里备好，正式播放时就不会现编译 */
 void USAAttract::Warm(float Dt)
 {
+	if (PsoSt == 1)   // 编译期间不画场景，处理器全留给编译；最多等 4 分钟，超时照常开场，剩下的转后台
+	{
+		const int32 Left = FShaderPipelineCache::NumPrecompilesRemaining(); const double Sec = FPlatformTime::Seconds() - PsoT; PsoMax = FMath::Max(PsoMax, Left); Prog = FMath::Max(Prog, .7f * (1 - float(Left) / FMath::Max(PsoMax, 1)));
+#if !UE_BUILD_SHIPPING
+		static FString Pic; static const bool bPic = FParse::Value(FCommandLine::Get(), TEXT("SAPsoShot="), Pic); static bool bTook = false; if (bPic && !bTook && Sec > 6) { bTook = true; FScreenshotRequest::RequestScreenshot(Pic, true, false); }   // 离屏拍加载画面，配 -SAPsoWait
+#endif
+		if (Left > 0 && Sec < 240) return; PsoSt = 2; GetWorld()->GetGameViewport()->bDisableWorldRendering = false; UE_LOG(LogTemp, Display, TEXT("SA_PSO 编译完成 用时 %.1f s 最多 %d 剩余 %d"), Sec, PsoMax, Left);
+	}
 	ASAGameMode* G = Game(); ASACity* C = City(); if (!G || !G->Car || !C || !G->bPlaced || G->WarmAt >= 0 || GetWorld()->GetGameViewport()->bDisableWorldRendering /* 开场头十几帧不画场景 */) { ShowHud(true); return; }
-	if (WarmN == 0 && WarmF == 0) { Park = G->Car->GetActorTransform(); G->Car->bViewLock = true; ShowHud(false); Player()->FlushPressedKeys(); C->bRush = true; }
+	if (WarmN == 0 && WarmF == 0) { Park = G->Car->GetActorTransform(); G->Car->bViewLock = true; ShowHud(false); Player()->FlushPressedKeys(); C->bRush = true; if (PsoSt == 0 && saattract::PsoWait()) { PsoSt = 1; PsoT = FPlatformTime::Seconds(); GetWorld()->GetGameViewport()->bDisableWorldRendering = true; return; } }
 	const int32 N = List.Num(); if (WarmN < N)
 	{
 		if (WarmF == 0) { Aim(WarmN); Put(WarmN, .5f, true); C->SetHour(22); Lamps(); } if (WarmF > 0 && WarmF < 4 && !C->Ready(Cam->GetActorLocation()) && FPlatformTime::Seconds() - T0 < 60) WarmF = 1; if (++WarmF == 6) { C->SetHour(14); Lamps(); } if (WarmF >= 9) { for (int32 I = 0; I <= 40; ++I) { FVector P; FRotator R; View(WarmN, I / 40.f, P, R); if (Blocked(P)) UE_LOG(LogTemp, Warning, TEXT("SA_ATT 机位 %s 在 %.2f 处进入物体"), *List[WarmN].Name, I / 40.f); } ++WarmN; WarmF = 0; }
-		Prog = FMath::Max(Prog, (WarmN + .5f) / (N + 1)); return;
+		const float P0 = PsoSt == 2 ? .7f : 0.f; Prog = FMath::Max(Prog, P0 + (1 - P0) * (WarmN + .5f) / (N + 1)); return;
 	}
 	if (WarmF++ == 0) { Aim(0); At = N - 1; Next(); C->SetHour(Hour); Lamps(); } if (G->Car->Warm >= 0 || WarmF < 20 || !C->Ready(Cam->GetActorLocation())) return;
+	if (PsoSt == 2) { if (FShaderPipelineCache::NumPrecompilesRemaining() > 0 && WarmF < 600) return; PsoSt = 3; }   // 走机位时新读进来的材质也编完再亮
 	UE_LOG(LogTemp, Display, TEXT("SA_ATT 预热完成 用时 %.1f s 机位 %d"), FPlatformTime::Seconds() - T0, N); State = EState::Show; T = -saattract::Hold; Real = 0; Prog = ShowT = 0; Last = 0; C->bRush = false; if (List[At].Train >= 0) C->TrainCue(List[At].Train + saattract::Hold); Aim((At + 1) % N); RunT = FPlatformTime::Seconds(); (void)Dt;
 }
 

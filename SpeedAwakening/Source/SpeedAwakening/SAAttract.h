@@ -25,7 +25,7 @@ public:
 	bool OnDown(const FKey& K, bool bRepeat, bool bCombo); bool OnUp(const FKey& K) { return Held.Remove(K) > 0; } bool OnAnalog(const FKey& K, float V);
 
 	enum class EState : uint8 { Off, Load, Show, Out, Dark, In, Leave, Rise }; EState State = EState::Off;
-	float Veil = 1, Prog = 0, T = 0, ShowT = 0; int32 At = 0; TArray<FSAShot> List; UPROPERTY() TObjectPtr<class UFont> Font; bool MenuOpen() const;
+	float Veil = 1, Prog = 0, T = 0, ShowT = 0; int32 At = 0, PsoSt = 0, PsoMax = 0; double PsoT = 0; TArray<FSAShot> List; UPROPERTY() TObjectPtr<class UFont> Font; bool MenuOpen() const;
 protected:
 	virtual bool DoesSupportWorldType(const EWorldType::Type Ty) const override { return Ty == EWorldType::Game; }
 private:

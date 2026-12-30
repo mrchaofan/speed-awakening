@@ -21,10 +21,14 @@ if not EA.does_asset_exist(P):
     c=AT.create_asset("MPC_City",MD,u.MaterialParameterCollection,u.MaterialParameterCollectionFactoryNew()); L=[]
     for n in("Night","Wet"): s=u.CollectionScalarParameter(); s.set_editor_property("parameter_name",n); s.set_editor_property("default_value",0.); L.append(s)
     c.set_editor_property("scalar_parameters",L); EA.save_loaded_asset(c)
+GP="/Game/Ghost/MPC_Ghost"                                                 # 夜里女鬼周围熄灯：Red = (中心 x, 中心 y, 路灯也熄灭的程度 0~1, 半径)，由 SACity::Redden 写
+if not EA.does_asset_exist(GP):
+    c=AT.create_asset("MPC_Ghost","/Game/Ghost",u.MaterialParameterCollection,u.MaterialParameterCollectionFactoryNew()); v=u.CollectionVectorParameter(); v.set_editor_property("parameter_name","Red"); v.set_editor_property("default_value",u.LinearColor(0,0,0,0)); c.set_editor_property("vector_parameters",[v]); EA.save_loaded_asset(c)
+GPC=u.load_asset(GP); LIT=("GlowCar","TrainGlass")                          # 公交、列车的灯不受影响
 MPC=u.load_asset(P); X=u.MaterialProperty; F1,F3,F4=u.CustomMaterialOutputType.CMOT_FLOAT1,u.CustomMaterialOutputType.CMOT_FLOAT3,u.CustomMaterialOutputType.CMOT_FLOAT4
 class Mt:
     def __init__(s,n,**k):
-        p=MD+"/M_"+n; s.p=p
+        p=MD+"/M_"+n; s.p=p; s.n=n
         if EA.does_asset_exist(p): s.m=u.load_asset(p); ME.delete_all_material_expressions(s.m)
         else: s.m=AT.create_asset("M_"+n,MD,u.Material,u.MaterialFactoryNew())
         s.m.set_editor_property("used_with_instanced_static_meshes",True); s.m.set_editor_property("used_with_nanite",True); [s.m.set_editor_property(a,b) for a,b in k.items()]; s.y=0; s.c={}
@@ -41,11 +45,15 @@ class Mt:
         elif n=="IC": x=s.e(E.MaterialExpressionPerInstanceCustomData3Vector); x.set_editor_property("const_default_value",u.LinearColor(1,1,1,1)); r=(x,"")
         elif n=="CP": r=(s.e(E.MaterialExpressionCameraPositionWS),"")
         elif n=="TM": r=(s.e(E.MaterialExpressionTime),"")
+        elif n=="RED": x=s.e(E.MaterialExpressionCollectionParameter); x.set_editor_property("collection",GPC); x.set_editor_property("parameter_name","Red"); r=(x,"")
         elif n in("Night","Wet"): x=s.e(E.MaterialExpressionCollectionParameter); x.set_editor_property("collection",MPC); x.set_editor_property("parameter_name",n); r=(x,"")
         else: t=u.load_asset(TD+"/"+n); x=s.e(E.MaterialExpressionTextureObject,texture=t); x.set_editor_property("sampler_type",u.MaterialSamplerType.SAMPLERTYPE_NORMAL if n.endswith("_N") else u.MaterialSamplerType.SAMPLERTYPE_MASKS if n=="T_noise" or "markk" in n else u.MaterialSamplerType.SAMPLERTYPE_ALPHA if n.startswith("T_marks") else u.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR if n=="T_markt" else u.MaterialSamplerType.SAMPLERTYPE_COLOR); r=(x,"")
         s.c[n]=r; return r
     def cu(s,code,ty,prop,**I):
         """I: 着色器变量名=输入名"""
+        if prop==X.MP_EMISSIVE_COLOR and s.n not in LIT:                   # 灯：女鬼周围熄灭，边缘 20 m 过渡；远处路面上画的路灯光斑（Asphalt）跟着路灯先红后灭
+            i=code.rindex("return "); e=code[i+7:].strip().rstrip(";"); I=dict(I,WP="WP",RED="RED"); off="float3(e_.r,e_.r*0.03,e_.r*0.015)*(1-RED.z)" if s.n=="Asphalt" else "float3(0,0,0)"
+            code=code[:i]+"float3 e_="+e+"; if(RED.w<=0) return e_; float far_=saturate((distance(WP.xy,RED.xy)-RED.w)/2000.0+1); return lerp(%s,e_,far_);"%off
         x=s.e(u.MaterialExpressionCustom,output_type=ty,code=code); L=[]
         for k in I: i=u.CustomInput(); i.set_editor_property("input_name",k); L.append(i)
         x.set_editor_property("inputs",L)
@@ -76,6 +84,7 @@ if "-remat" in CL or not EA.does_asset_exist(MD+"/M_Asphalt"):
     for n,mt in(("Paint",0.),("Metal",.85)):
         m=Mt(n); m.cu("float g=Texture2DSample(Z,ZSampler,float2(WP.x+WP.y,WP.z)/170.0).r; return C.rgb*(CA>0.99?IC:float3(1,1,1))*lerp(0.68,1.08,g);",F3,X.MP_BASE_COLOR,C="VC",CA="VA",IC="IC",Z="T_noise",WP="WP"); m.cu("float g=Texture2DSample(Z,ZSampler,float2(WP.x+WP.y,WP.z)/90.0).r; return saturate((CA>0.99?0.5:CA)+0.25*(g-0.5));",F1,X.MP_ROUGHNESS,CA="VA",Z="T_noise",WP="WP"); m.k(mt,X.MP_METALLIC); m.done()
     m=Mt("Glow"); m.cu("return C.rgb*0.6;",F3,X.MP_BASE_COLOR,C="VC"); m.cu("return pow(C.rgb,1.2)*(CA>0.9?lerp(0.5,9.0,Night):lerp(0.03,2.4,Night));",F3,X.MP_EMISSIVE_COLOR,C="VC",CA="VA",Night="Night"); m.k(.2,X.MP_ROUGHNESS); m.done()
+    m=Mt("GlowCar"); m.cu("return C.rgb*0.6;",F3,X.MP_BASE_COLOR,C="VC"); m.cu("return pow(C.rgb,1.2)*(CA>0.9?lerp(0.5,9.0,Night):lerp(0.03,2.4,Night));",F3,X.MP_EMISSIVE_COLOR,C="VC",CA="VA",Night="Night"); m.k(.2,X.MP_ROUGHNESS); m.done()   # 与 Glow 相同，给公交、列车用
     CELL="float r=frac(IR*7.31+dot(floor(WP/float3(290,290,300)),float3(0.371,0.713,0.197))); float k=floor(frac(r*13.7)*8); float2 q=(float2(fmod(k,4),floor(k/4))+clamp(UV,0.02,0.98))*float2(0.25,0.5); float3 c=Texture2DSample(D,DSampler,q).rgb;"
     m=Mt("Window"); I=dict(D="T_windows_D",UV="UV",IR="IR",WP="WP"); m.cu(CELL+"return c*0.55;",F3,X.MP_BASE_COLOR,**I)
     m.cu(CELL+"float on=step(frac(r*31.7),0.10+0.48*Night)*step(0.02,Night); float h=frac(r*57.1); float3 w=h<0.62?float3(1,0.62,0.30):h<0.88?float3(0.92,0.95,1.0):float3(0.30,0.55,1.0); return (c*0.9+0.10)*w*on*lerp(0.6,2.4,frac(r*91.3))*Night*1.6;",F3,X.MP_EMISSIVE_COLOR,Night="Night",**I); m.k(.09,X.MP_ROUGHNESS); m.k(.75,X.MP_SPECULAR); m.done()

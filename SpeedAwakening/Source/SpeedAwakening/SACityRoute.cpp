@@ -63,6 +63,17 @@ int32 ASACity::Sweep()
 	}
 	return NM;
 }
+int32 ASACity::Hush()
+{
+	int32 N = 0; if (QuietR <= 0) return 0; const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!PC || !PC->PlayerCameraManager) return 0; const FVector Eye = PC->PlayerCameraManager->GetCameraLocation();
+	for (int32 K = 0; K < Fleets.Num(); ++K) if (Fleets[K].bCar) for (int32 I = 0; I < Fleets[K].M.Num(); ++I)
+	{
+		FMover& M = Fleets[K].M[I]; if (M.bGone || M.bOut) continue; const FVector P = Fleets[K].T[I].GetLocation(); if (FVector::DistSquared(P, QuietP) > QuietR * QuietR) continue;
+		if (const double De = FVector::Dist(P, Eye); De < 30000 && Seen(P, 400)) { FHitResult H; if (De < 20000 || !GetWorld()->LineTraceSingleByChannel(H, Eye, P + FVector(0, 0, 150), ECC_Visibility, FCollisionQueryParams(NAME_None, false, PC->GetPawn()))) continue; }   // 在画面里的：200 m 内不动，200~300 m 被挡住才收，300 m 外夜里只剩几个像素，直接收
+		M.Rig = -1; M.bGone = true; M.V = M.OffV = 0; Fleets[K].T[I] = Fleets[K].Prev[I] = FTransform(FQuat::Identity, FVector(0, 0, -50000), FVector(1e-4)); ++N;
+	}
+	return N;
+}
 /** 开赛前把撞坏、撞倒的街具、护栏和躲开的行人全部复原（只在黑幕下调用），免得横杆、路障挡在赛道上，也让每一局条件相同 */
 int32 ASACity::Mend()
 {

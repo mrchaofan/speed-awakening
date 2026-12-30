@@ -45,7 +45,7 @@ void ASAProp::OnHit(UPrimitiveComponent*, AActor* O, UPrimitiveComponent* C, FVe
 }
 void ASAProp::Start(const FTransform& T, float M, bool bDynamic)
 {
-	bLive = true; bFree = bHit = false; bDyn = bMover = false; Vel = FVector::ZeroVector; By = nullptr; Mass = M; Body->SetSimulatePhysics(false); Body->SetWorldTransform(T, false, nullptr, ETeleportType::ResetPhysics); Body->SetCollisionResponseToAllChannels(ECR_Ignore); Body->SetCollisionResponseToChannel(ECC_Vehicle, ECR_Block); Body->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Block);
+	bLive = true; bFree = bHit = false; bDyn = false; By = nullptr; Mass = M; Body->SetSimulatePhysics(false); Body->SetWorldTransform(T, false, nullptr, ETeleportType::ResetPhysics); Body->SetCollisionResponseToAllChannels(ECR_Ignore); Body->SetCollisionResponseToChannel(ECC_Vehicle, ECR_Block); Body->SetCollisionResponseToChannel(ECC_PhysicsBody, ECR_Block);
 	Body->SetMassOverrideInKg(NAME_None, M, true); Body->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); Body->RecreatePhysicsState(); SetDynamic(bDynamic);
 }
 void ASAProp::Wake(const FSAPiece& P, const FTransform& T, bool bDynamic)

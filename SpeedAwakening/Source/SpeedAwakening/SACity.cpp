@@ -356,7 +356,7 @@ void ASACity::LoadMovers(const FString& File)
 	{
 		const FString N = R.Str(); const int32 Num = R.Get<int32>(); FFleet& F = Fleets.AddDefaulted_GetRef(); F.bCar = N.StartsWith(TEXT("T_")); UInstancedStaticMeshComponent* C = NewObject<UInstancedStaticMeshComponent>(this); C->SetupAttachment(RootComponent); C->SetMobility(EComponentMobility::Movable);
 		auto Ld = [](const FString& X) { return LoadObject<UStaticMesh>(nullptr, *(FString(X.StartsWith(TEXT("T_car_")) ? TEXT("/Game/Cars/Meshes/") : TEXT("/Game/City/Meshes/")) + X + TEXT(".") + X), nullptr, LOAD_NoWarn | LOAD_Quiet); };
-		F.bReal = N.StartsWith(TEXT("T_car_")); const int32 CD = F.bReal ? 4 : 3; UStaticMesh* Day = Ld(N); C->SetStaticMesh(Day); if (const FString Up = TEXT("/Game/Cars/Meshes/") + N + TEXT("_up"); F.bReal && FPackageName::DoesPackageExist(Up)) { F.PopK = PopM.Num(); PopM.Add(Day); PopM.Add(nullptr); PopN.Add(Up + TEXT(".") + N + TEXT("_up")); } C->NumCustomDataFloats = CD; C->SetHasPerInstancePrevTransforms(true); C->SetCollisionProfileName(TEXT("NoCollision")); C->SetEvaluateWorldPositionOffset(!F.bReal); C->SetCullDistances(F.bCar ? 70000 : 22000, F.bCar ? 90000 : 26000);
+		F.bReal = N.StartsWith(TEXT("T_car_")); if (F.bCar && !F.bReal) BusD = Ld(N + TEXT("_d")); const int32 CD = F.bReal ? 4 : 3; UStaticMesh* Day = Ld(N); C->SetStaticMesh(Day); if (const FString Up = TEXT("/Game/Cars/Meshes/") + N + TEXT("_up"); F.bReal && FPackageName::DoesPackageExist(Up)) { F.PopK = PopM.Num(); PopM.Add(Day); PopM.Add(nullptr); PopN.Add(Up + TEXT(".") + N + TEXT("_up")); } C->NumCustomDataFloats = CD; C->SetHasPerInstancePrevTransforms(true); C->SetCollisionProfileName(TEXT("NoCollision")); C->SetEvaluateWorldPositionOffset(!F.bReal); C->SetCullDistances(F.bCar ? 70000 : 22000, F.bCar ? 90000 : 26000);
 		TArray<float> Col; for (int32 I = 0; I < Num; ++I) { FMover M; M.Loop = R.Get<int32>(); M.S = R.Get<float>(); M.V = R.Get<float>(); for (int32 J = 0; J < 3; ++J) Col.Add(R.Get<float>()); if (F.bReal) Col.Add(1.f); F.M.Add(M); }
 			F.Name = N; F.CD = CD; F.Col = Col;
 		F.T.Init(FTransform::Identity, Num); F.Prev = F.T; C->AddInstances(F.T, false, true, false); for (int32 I = 0; I < Num; ++I) C->SetCustomData(I, MakeArrayView(&Col[I * CD], CD), false); C->RegisterComponent(); FleetC.Add(C); Tot += Num;
@@ -395,14 +395,14 @@ void ASACity::Train(float Dt)
 
 void ASACity::Tick(float Dt)
 {
-	Super::Tick(Dt); FSAStream::Get().Tick(GetWorld(), Dt); Pops(); { FSASlow Q(TEXT("走廊")); TickCorridor(); } { FSASlow Q(TEXT("分块")); TickTiles(Dt); } Train(Dt); { FSASlow Q(TEXT("车流")); Move(Dt); Swap(Dt); } { FSASlow Q(TEXT("街具")); Props(Dt); } Beams(); Weather(Dt); LampClock += Dt;
+	Super::Tick(Dt); FSAStream::Get().Tick(GetWorld(), Dt); Pops(); { FSASlow Q(TEXT("走廊")); TickCorridor(); } { FSASlow Q(TEXT("分块")); TickTiles(Dt); } Train(Dt); { FSASlow Q(TEXT("车流")); Move(Dt); Swap(Dt); } { FSASlow Q(TEXT("街具")); Props(Dt); } Beams(); Weather(Dt); Redden(Dt); LampClock += Dt;
 	if (LampClock > .2f)
 	{
 		LampClock = 0; const APlayerController* PC = GetWorld()->GetFirstPlayerController(); if (!PC || !PC->PlayerCameraManager) return;
 		const FVector C = PC->PlayerCameraManager->GetCameraLocation() + PC->PlayerCameraManager->GetCameraRotation().Vector() * 3500.f; TArray<int32> Id; for (int32 I = 0; I < Lamps.Num(); ++I) if (!LampOff.Contains(I) && FVector::DistSquared(Lamps[I], C) < FMath::Square(16000.f) && (bLamps || DeepLamp(I))) Id.Add(I);   // 白天只点亮站房背后的深街
 		Id.Sort([&](int32 A, int32 B) { return FVector::DistSquared(Lamps[A], C) < FVector::DistSquared(Lamps[B], C); });
 		TArray<int32> Pk; for (int32 X : Id) { bool bOk = true; for (int32 Y : Pk) if (FVector::DistSquared(Lamps[X], Lamps[Y]) < FMath::Square(1300.f)) { bOk = false; break; } if (bOk) Pk.Add(X); if (Pk.Num() >= Pool.Num()) break; } Id = MoveTemp(Pk);   // 路口多盏灯挤在一起会过曝
-		for (int32 I = 0; I < Pool.Num(); ++I) { Pool[I]->SetVisibility(Id.IsValidIndex(I)); if (Id.IsValidIndex(I)) Pool[I]->SetWorldLocation(Lamps[Id[I]]); } PoolAt = MoveTemp(Id); if (LampF > 0 && LampF < 1) for (int32 I = 0; I < Pool.Num(); ++I) LightLamp(I);
+		for (int32 I = 0; I < Pool.Num(); ++I) { Pool[I]->SetVisibility(Id.IsValidIndex(I)); if (Id.IsValidIndex(I)) Pool[I]->SetWorldLocation(Lamps[Id[I]]); } PoolAt = MoveTemp(Id); RedLit = OutLit = 0; if (RedR > 0 || (LampF > 0 && LampF < 1)) for (int32 I = 0; I < Pool.Num(); ++I) LightLamp(I);
 	}
 }
 
@@ -410,11 +410,11 @@ void ASACity::Hear(const FVector& C, float R, TArray<FHeard>& Out) const
 {
 	for (int32 K = 0; K < Fleets.Num(); ++K) if (Fleets[K].bCar) for (int32 I = 0; I < Fleets[K].T.Num(); ++I)
 	{
-		const FMover& M = Fleets[K].M[I]; if (M.bGone || M.bOut) continue; const FTransform& X = Fleets[K].T[I]; if (FVector::DistSquared(X.GetLocation(), C) < R * R) Out.Add({ K * 4096 + I, X.GetLocation(), X.GetUnitAxis(EAxis::X) * M.V, 0, Fleets[K].Name.Contains(TEXT("bus")) || Fleets[K].Name.Contains(TEXT("truck")) });
+		const FMover& M = Fleets[K].M[I]; if (M.bGone || M.bOut) continue; const FTransform& X = Fleets[K].T[I]; if (FVector::DistSquared(X.GetLocation(), C) < R * R) Out.Add({ K * 4096 + I, X.GetLocation(), X.GetUnitAxis(EAxis::X) * M.V, 0, !Fleets[K].bReal });
 	}
 	for (int32 I = 0; I < Rigs.Num(); ++I) if (const ASATraffic* A = Rigs[I]; A && A->bActive && !A->bPark && FVector::DistSquared(A->GetActorLocation(), C) < R * R)   // 换成刚体的车沿用原编号，声音不断
 	{
-		float S = 0; for (const sa::Wheel& W : A->Chassis->Sim.w) if (W.contact) S = FMath::Max(S, float(FMath::Sqrt(W.slipX * W.slipX + W.slipY * W.slipY))); Out.Add({ A->Kind >= 0 ? A->Kind * 4096 + A->Index : 900000 + I, A->GetActorLocation(), A->GetVelocity(), FMath::Clamp((S - 1.5f) / 6, 0.f, 1.f), false });
+		float S = 0; for (const sa::Wheel& W : A->Chassis->Sim.w) if (W.contact) S = FMath::Max(S, float(FMath::Sqrt(W.slipX * W.slipX + W.slipY * W.slipY))); Out.Add({ A->Kind >= 0 ? A->Kind * 4096 + A->Index : 900000 + I, A->GetActorLocation(), A->GetVelocity(), FMath::Clamp((S - 1.5f) / 6, 0.f, 1.f), A->Kind >= 0 && !Fleets[A->Kind].bReal });
 	}
 }
 void ASACity::HearNpc(const FVector& C, float R, TArray<FHeard>& Out) const

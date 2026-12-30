@@ -21,7 +21,7 @@ E=dict(
  f40   =dict(h=.44,cl=(-.02,-.12),turbo=1),
  v60   =dict(h=.55,wf=57,cl=(.05,.05),turbo=1,vmax=180),
  p406  =dict(h=.53,wf=62,cl=(.08,.08),turbo=0,fd=4.529))
-CAL=json.load(open('stage3/scripts/physics_cal.json'))   # 反推结果：grip mux power cdk，由 physics_test -cal 得到
+CAL=json.load(open('stage3/scripts/physics_cal.json'))   # 反推结果：grip mux power cdk，由 physics_calibrate.py 得到
 REF={'e46gtr':dict(gear_ratios=[4.23,2.53,1.67,1.23,1.0,.83],final_drive=3.62)}
 # 稳态扭矩曲线（转速, N·m），只给峰值点推不出形状的涡轮车：平台宽度按公布峰值转速区间，其余点估算
 CURVE=dict(r35=[(850,260),(2000,400),(2600,520),(3200,588),(5200,588),(6400,527),(7000,455)],v60=[(850,230),(1400,310),(1800,350),(4800,350),(5400,325),(6200,265)],

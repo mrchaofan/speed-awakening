@@ -73,6 +73,13 @@ void ASACity::LightLamp(int32 I)
 {
 	USpotLightComponent* L = Pool[I]; const bool bDeep = PoolAt.IsValidIndex(I) && Lamps.IsValidIndex(PoolAt[I]) && DeepLamp(PoolAt[I]);
 	L->SetIntensity(bDeep || LampF >= 1 || LampF <= 0 ? FMath::Lerp(230.f, 420.f, LampF) : 420.f * LampF); L->SetLightColor(FMath::Lerp(FLinearColor(1.f, .90f, .76f), FLinearColor(1.f, .66f, .34f), LampF));
+	if (RedR > 0 && LampF > 0 && PoolAt.IsValidIndex(I) && Lamps.IsValidIndex(PoolAt[I]) && FVector::DistSquared2D(Lamps[PoolAt[I]], RedP) < RedR * RedR) { L->SetLightColor(FLinearColor(1.f, .03f, .015f)); L->SetIntensity(420.f * LampF * (1 - RedOut)); ++(RedOut < 1 ? RedLit : OutLit); }
+}
+void ASACity::Redden(float Dt)
+{
+	const float Was = RedR, Wo = RedOut; RedR = FMath::FInterpConstantTo(RedR, RedGoal, Dt, 17000.f); RedOut = FMath::FInterpConstantTo(RedOut, bRedOut && RedGoal > 0 ? 1.f : 0.f, Dt, bRedOut ? 6.f : 1.2f); if (RedR == Was && RedOut == Wo) return;   // 250 m 用 1.5 秒；路灯熄灭用 0.17 秒，复亮 0.8 秒
+	RedLit = OutLit = 0; for (int32 I = 0; I < Pool.Num(); ++I) LightLamp(I);
+	if (!RedMpc) RedMpc = LoadObject<UMaterialParameterCollection>(nullptr, TEXT("/Game/Ghost/MPC_Ghost.MPC_Ghost")); if (RedMpc) if (auto* P = GetWorld()->GetParameterCollectionInstance(RedMpc)) P->SetVectorParameterValue(TEXT("Red"), FLinearColor(RedP.X, RedP.Y, RedOut, RedR));
 }
 
 /** 0~24 任意时刻。可以每帧调用：方向光只改朝向与强度；雾、天光、后期、材质参数变化足够大才写，避免每帧重建渲染状态 */

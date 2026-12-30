@@ -56,7 +56,12 @@ public:
 	/** 是否在画面锥体内（不算遮挡） */
 	bool Seen(const FVector& P, float R) const; int32 Broken = 0, GuardBroken = 0, Cleaned = 0, Restored = 0; double Incident = -100; FString Stats() const;
 	/** 比赛层：全细节走廊改到新路线（分帧，黑幕下用）；清空/恢复赛道上的车流 */
-	void SetCorridor(const struct FSARoute& R); bool CorridorBusy() const { return CorBusy != 0; } void CloseRoad(const FSARoute* R); int32 Sweep(); int32 Mend(); int32 CorridorTiles() const { int32 N = 0; for (const auto& T : Tiles) N += T.Value.bCorridor; return N; }
+	void SetCorridor(const struct FSARoute& R); bool CorridorBusy() const { return CorBusy != 0; } void CloseRoad(const FSARoute* R); int32 Sweep(); int32 Mend();
+	/** 让 QuietP 周围 QuietR 厘米内少有车：看不见的车流先收走，也不在这一带复原；看得见的照常开走 */
+	FVector QuietP = FVector::ZeroVector, GhostP = FVector::ZeroVector; bool bGhost = false; float QuietR = 0; int32 Hush();
+	/** 女鬼周围熄灯：RedP 周围 RedGoal 厘米内（不分高低）窗、店铺、招牌、灯串全灭，路灯变红；bRedOut 时路灯也灭。从中心向外扩散、收回，RedR 是此刻的半径，RedOut 是路灯熄灭的程度。车灯、公交与列车的灯不受影响 */
+	FVector RedP = FVector::ZeroVector; float RedGoal = 0, RedR = 0; void Redden(float Dt); UPROPERTY() TObjectPtr<class UMaterialParameterCollection> RedMpc; int32 RedLit = 0, OutLit = 0; bool bRedOut = false; float RedOut = 0;
+	 int32 CorridorTiles() const { int32 N = 0; for (const auto& T : Tiles) N += T.Value.bCorridor; return N; }
 	/** C 周围正在打滑的车流后轮，供轮胎烟、胎印与声音读取 */
 	/** 测试用：在指定位置添一件街具（只有碰撞与断开逻辑，断开后才显示） */
 	bool TestProp(const FString& Name, const FTransform& T);
@@ -68,7 +73,7 @@ private:
 	struct FRef { int32 Part, Id; }; TMap<FIntPoint, TArray<FRef>> Grid; TMap<int32, const struct FSAPropSpec*> PropOf; TMap<int32, TArray<TPair<TWeakObjectPtr<class UInstancedStaticMeshComponent>, int32>>> WhereC;
 	struct FGroup { FRef R; TArray<class ASAProp*> A; bool bBroken = false; float Idle = 0, Unseen = 0; FVector P; double At = 0; }; TArray<FGroup> PropG; UPROPERTY() TArray<TObjectPtr<class ASAProp>> Pool2; TMap<FIntPoint, FVector> GoneP;
 	struct FGuard { TWeakObjectPtr<class UStaticMeshComponent> C, K; /* C 画面，K 碰撞 */ TArray<TArray<float>> Seg; TArray<uint8> Bad; /* 1 钢管立柱 2 底座 */ TArray<uint8> Hard; /* 1 撞不动 */ TWeakObjectPtr<class UProceduralMeshComponent> P; FVector At; }; TArray<FGuard> Guards;
-	struct FDodge { FRef R; TWeakObjectPtr<class UInstancedStaticMeshComponent> C; FTransform A, B; float T = 0, Unseen = 0; }; TArray<FDodge> Dodges; TMap<FIntPoint, class ASAProp*> Buses; TSet<FIntPoint> Hidden; TMap<FIntPoint, TArray<FIntPoint>> GuardGrid; TSet<int32> GuardBad; UPROPERTY() TMap<FString, TObjectPtr<class UStaticMesh>> PieceM; double NextBack = 0;
+	struct FDodge { FRef R; TWeakObjectPtr<class UInstancedStaticMeshComponent> C; FTransform A, B; float T = 0, Unseen = 0; }; TArray<FDodge> Dodges; TSet<FIntPoint> Hidden; TMap<FIntPoint, TArray<FIntPoint>> GuardGrid; TSet<int32> GuardBad; UPROPERTY() TMap<FString, TObjectPtr<class UStaticMesh>> PieceM; double NextBack = 0;
 	void IndexProps(); void Track(int32 Part, const TArray<int32>& Ids, class UInstancedStaticMeshComponent* C); FGroup* WakeProp(const FRef& R); void SmashProp(FGroup& G); void Scare(const FRef& R, const FVector& From, const FVector& V);
 	void Props(float Dt); void LoadGuards(const FString& File, const TMap<FString, class UStaticMeshComponent*>& Comp); void BreakGuard(int32 G, int32 S, uint8 Bits, class USAChassis* By); void RebuildGuard(int32 G); class ASAProp* FreeProp(); void HidePart(const FRef& R, bool bOut); FTransform RefT(const FRef& R) const; TSet<int32> LampOff; void Reap(float Dt); bool PropTest(float Dt);
 	/** 分块精度：200 m 一格。走廊格（比赛模式下赛道 Corridor 米内）常驻全细节；其余格平时是合并的简化网格 Z_i_j，车靠近时换成全细节。远景始终可见，只是精度不同。 */
@@ -77,11 +82,11 @@ private:
 	TMap<FIntPoint, FTile> Tiles; TArray<FPart> Parts; UPROPERTY() TArray<TObjectPtr<class UStaticMesh>> Keep; TArray<TPair<FIntPoint, int32>> Queue; float TileClock = 0; bool bRace = true;
 	class UInstancedStaticMeshComponent* Spawn(int32 Part, const TArray<int32>& Ids); void BuildTiles(const TArray<uint8>& B); void TickTiles(float Dt);
 	/** 与玩家或已受撞车辆即将接触的车，换成零件凸包刚体；玩家远离后归还车流 */
-	struct FParked { int32 Part; TArray<int32> Ids; TWeakObjectPtr<class UInstancedStaticMeshComponent> C; TArray<uint8> Out; }; /* Out：1 换成刚体，2 撞坏后已清理 */ TArray<FParked> Parked; UPROPERTY() TArray<TObjectPtr<class ASATraffic>> Rigs; void Swap(float Dt); class ASATraffic* FreeRig(); void Restyle(int32 K, int32 I);
+	struct FParked { int32 Part; TArray<int32> Ids; TWeakObjectPtr<class UInstancedStaticMeshComponent> C; TArray<uint8> Out; }; /* Out：1 换成刚体，2 撞坏后已清理 */ TArray<FParked> Parked; UPROPERTY() TArray<TObjectPtr<class ASATraffic>> Rigs; UPROPERTY() TObjectPtr<class UStaticMesh> BusD; /* 能凹陷的公交网格 */ void Swap(float Dt); class ASATraffic* FreeRig(); void Restyle(int32 K, int32 I);
 	void Train(float Dt); void LoadMovers(const FString& File); void Move(float Dt); void Beams();
 	struct FLoop { TArray<FVector> P; TArray<float> S, Vm; }; struct FMover { int32 Loop; float S, V; float V0 = 0, Off = 0; int32 LeadK = -1, LeadI = -1; uint8 Brk = 0; bool bOut = false, bGone = false; float Hold = 0;
 		/* 驾驶员：Mood 性格，Act 0 平常 1 迟疑中 2 避让中 3 回正 4 绕开堵路的车；Goal 目标横移，RL/RR 左右可用余量，Rig 换成的刚体 */ int32 TailK = -1, TailI = -1; float Vt = 0, OffV = 0, Yaw = 0, Goal = 0, Wait = 0, ActT = 0, Quiet = 0, RL = 0, RR = 0, ProbeT = 0, Dz = 0, DzT = 0, Amp = 1; uint8 Mood = 0, Act = 0, Gen = 0; int8 Rig = -1;
-		/* Style 0 普通 1 粗鲁 2 漂移 3 好胜 4 龟速；Lane 变道或超车想要的横移；Race 好胜者追赶剩余秒数；Beta 车身侧滑角（度，右为正）；Side 玩家上一刻在前(1)还是在后(-1) */ uint8 Style = 0; int8 Side = 0; uint8 Beside = 0; float Lane = 0, LaneT = 0, Race = 0, RaceT = 0, Beta = 0, SlipA = 0, Jam = 0; /* 路中障碍：等了多久、试过几次、正在绕 */ float ObsT = 0, Clr = 0; /* 绕完还要走多远 */ uint8 ObsN = 0, Obs = 0; /* 四轮贴地：相对路线姿态的高度、俯仰、侧倾修正 */ float Gz = 0, Gp = 0, Gr = 0; bool bG = false; }; struct FFleet { FString Name; TArray<float> Col; int32 CD = 3; TArray<FMover> M; TArray<FTransform> T, Prev; bool bCar = false, bReal = false; int32 PopK = -1; };
+		/* Style 0 普通 1 粗鲁 2 漂移 3 好胜 4 龟速；Lane 变道或超车想要的横移；Race 好胜者追赶剩余秒数；Beta 车身侧滑角（度，右为正）；Side 玩家上一刻在前(1)还是在后(-1) */ uint8 Style = 0; int8 Side = 0; uint8 Beside = 0; float Lane = 0, LaneT = 0, Race = 0, RaceT = 0, Beta = 0, SlipA = 0, Jam = 0; /* 路中障碍：等了多久、试过几次、正在绕 */ float ObsT = 0, Clr = 0; /* 绕完还要走多远 */ uint8 ObsN = 0, Obs = 0; /* 四轮贴地：相对路线姿态的高度、俯仰、侧倾修正 */ float Gz = 0, Gp = 0, Gr = 0; bool bG = false; }; struct FFleet { FString Name; TArray<float> Col; int32 CD = 3; TArray<FMover> M; TArray<FTransform> T, Prev; bool bCar = false, bReal = false; int32 PopK = -1; FString Id() const { return bReal ? Name.Mid(6) : FString(TEXT("bus")); } /* 车型编号；车流里不是真实车型的只有公交 */ };
 	TArray<FLoop> Loops; TArray<FFleet> Fleets; UPROPERTY() TArray<TObjectPtr<class UInstancedStaticMeshComponent>> FleetC; uint32 MoveFrame = 0;
 	UPROPERTY() TArray<TObjectPtr<class UStaticMeshComponent>> Cars;
 	UPROPERTY() TArray<TObjectPtr<class USpotLightComponent>> Pool;

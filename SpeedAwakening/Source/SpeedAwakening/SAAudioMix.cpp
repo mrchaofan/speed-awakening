@@ -24,12 +24,46 @@ void Mixer::set(const MixIn& in)
 	}
 }
 
-/** 碰撞：低频撞击 + 板件模态（按材质取频率与衰减）+ 碎裂噪声 */
+void Mixer::crash(const HitIn& h)
+{
+	Crash* q = &K[0]; for (Crash& x : K) { if (!x.on) { q = &x; break; } if (x.t / x.end > q->t / q->end) q = &x; } *q = Crash(); Crash& c = *q;
+	c.on = true; c.e = satf(std::log10(1 + h.energy / 60) / 3.2f); const float far = 1 / (1 + h.dist / 14), kJ = h.energy * .001f; c.a = std::pow(c.e, 1.6f) * far * (h.kind == 3 ? .6f : .85f); c.pan = h.pan; c.rail = h.kind == 3 ? 1.f : 0.f; c.glass = satf((kJ - 12) / 40) * (h.kind == 3 ? .3f : 1.f);
+	c.crush = .02f + .10f * c.e; c.dens = 60 + 1500 * c.e * c.e * c.e; c.end = .45f + .75f * c.e;   // 溃缩持续：50 km/h 级碰撞约 0.1 s；咔嗒的密度随能量增加
+	c.low.set(mixf(74, 50, c.e) * mixf(.9f, 1.1f, R.u()), .8f, sr); c.mid.set(mixf(1900, 1300, c.e), .6f, sr); c.hi.set(5600, .7f, sr); c.body.set(mixf(260, 420, c.e), sr); c.top.set(clampf(mixf(5200, 13000, c.e) / (1 + h.dist / 60), 1500, 16000), sr);
+	for (int i = 0; i < Crash::Nm; ++i)   // 薄板的固有频率按赫兹均匀分布、互不成比例；频率越高衰减越快。已经揉皱、贴着内衬的板几乎不响，护栏钢管响得久
+	{
+		const float u = (float(i) + R.u()) / Crash::Nm, f = 150 + 4600 * u * std::sqrt(u), dec = (c.rail > 0 && i < 6 ? .09f : .020f) * mixf(.6f, 1.5f, R.u()) / (1 + f / 1500), w = 2 * Pi * f / sr, r = std::exp(-1 / (sr * dec)); c.c1[i] = 2 * r * std::cos(w); c.c2[i] = -r * r; c.g[i] = std::sin(w) / std::sqrt(1 + f / 700);
+	}
+}
+float Mixer::crash(Crash& c)
+{
+	const float dt = 1 / sr, t = c.t; c.t += dt; if (c.t > c.end) { c.on = false; return 0; }
+	const float x = t / c.crush, sq = x < 1 ? std::sin(Pi * std::sqrt(x)) : 0, tail = x < 1 ? 1 : std::exp(-(t - c.crush) / (.02f + .07f * c.e));   // 撞击力：很快升到峰值再落下
+	// 屈曲：每处突然折一下就是一声咔嗒，前一声会引出后几声
+	c.burst *= 1 - dt / .006f; const float rate = c.dens * (sq + .22f * tail) * (.35f + c.burst) + 14 * c.e * std::exp(-t / .15f); float ex = 0;
+	if (R.u() < rate * dt)
+	{
+		const float am = std::min(std::pow(std::max(R.u(), 1e-5f), -1 / .6f * .5f), x < 1 ? 28.f : 4.f) * .055f * (.07f + .93f * std::max(sq, x < 1 ? .5f : tail * .5f)); ex = am; c.burst = std::min(c.burst + .5f * am + .35f, 2.5f);   // 能量幂律指数取 1.6，振幅是能量的平方根
+		const int at = int(R.u() * Crash::Nm); for (int j = 0; j < 5; ++j) { const int i = (at + j * j) % Crash::Nm; c.s1[i] += am * c.g[i] * (R.u() < .5f ? -1.f : 1.f) * mixf(.4f, 1.f, R.u()); }
+	}
+	c.env = std::max(c.env * (1 - dt / .004f), ex); float pl = 0; for (int i = 0; i < Crash::Nm; ++i) { const float s = c.c1[i] * c.s1[i] + c.c2[i] * c.s2[i]; c.s2[i] = c.s1[i]; c.s1[i] = s; pl += s; }
+	const float n = R.b(); const float push = sq * (.8f + .5f * c.body(n) * 4) + (t < .004f ? 1.2f : 0); const float thud = c.low.bp(push - c.push) * 7 + c.body(push * n) * .9f; c.push += (push - c.push) * .02f;
+	float y = thud * 1.1f + pl * 1.5f + c.mid.bp(n) * (c.env * 1.6f + .22f * sq * c.e);
+	if (c.glass > 0)   // 玻璃：先整块碎裂，再是碎粒落地
+	{
+		const float g = t - .025f; if (g > 0) { y += c.hi.bp(R.b()) * std::exp(-g / .045f) * (R.u() < .35f ? 1.1f : .25f) * c.glass; if (R.u() < 150 * std::exp(-g / .22f) * dt) { const int i = c.hn++ % Crash::Ns; const float f = mixf(3200, 9000, R.u()), r = std::exp(-1 / (sr * mixf(.004f, .014f, R.u()))), w = 2 * Pi * f / sr; c.k1[i] = 2 * r * std::cos(w); c.k2[i] = -r * r; c.h1[i] = std::sin(w) * mixf(.03f, .16f, R.u() * R.u()) * c.glass; c.h2[i] = 0; } }
+		for (int i = 0; i < Crash::Ns; ++i) { const float s = c.k1[i] * c.h1[i] + c.k2[i] * c.h2[i]; c.h2[i] = c.h1[i]; c.h1[i] = s; y += s; }
+	}
+	const float fade = satf((c.end - t) / .08f); return c.top(std::tanh(y * .8f)) * 1.25f * c.a * fade;
+}
+
+/** 换挡、手刹、锥桶等小声响：敲击 + 模态 + 短噪声。撞车与撞护栏走 crash */
 void Mixer::hit(const HitIn& h)
 {
+	if (h.kind == 0 || h.kind == 1 || h.kind == 3) { crash(h); return; }
 	Hit* q = &H[0]; for (Hit& x : H) { if (!x.on) { q = &x; break; } if (x.t > q->t) q = &x; }
 	const float e = satf(std::log10(1 + h.energy / 60) / 3.2f); q->on = true; q->t = 0; q->pan = h.pan; q->lp.z = 0; const float far = 1 / (1 + h.dist / 14); float f0 = 170, sp = 1.62f, dec = .05f; q->a = e * e * far * .85f; q->thud = 1; q->nz = .6f; q->nd = .035f + .10f * e; q->n = 7; q->lp.set(mixf(2500, 9000, e), sr); q->b.set(1500, .6f, sr);
-	switch (h.kind) { case 1: f0 = 210; dec = .07f; q->nz = .8f; break; case 2: f0 = 330; sp = 1.35f; dec = .018f; q->thud = .35f; q->nz = .35f; break; case 3: f0 = 260; sp = 1.48f; dec = .22f; q->thud = .6f; q->nz = .4f; break; case 4: f0 = 190; sp = 1.7f; dec = .012f; q->a = .034f * far * mixf(.8f, 1.2f, R.u()); q->thud = .8f; q->nz = .25f; q->nd = .010f; break; case 5: f0 = 900; sp = 1.33f; dec = .006f; q->a = .05f * far; q->thud = .1f; q->nz = .5f; q->nd = .006f; break; case 6: f0 = 420; sp = 1.5f; dec = .010f; q->a = .05f * far; q->thud = .5f; q->nz = .4f; q->nd = .008f; break; default: break; }
+	switch (h.kind) { case 2: f0 = 330; sp = 1.35f; dec = .018f; q->thud = .35f; q->nz = .35f; break; case 4: f0 = 190; sp = 1.7f; dec = .012f; q->a = .034f * far * mixf(.8f, 1.2f, R.u()); q->thud = .8f; q->nz = .25f; q->nd = .010f; break; case 5: f0 = 900; sp = 1.33f; dec = .006f; q->a = .05f * far; q->thud = .1f; q->nz = .5f; q->nd = .006f; break; case 6: f0 = 420; sp = 1.5f; dec = .010f; q->a = .05f * far; q->thud = .5f; q->nz = .4f; q->nd = .008f; break; default: break; }
 	float f = f0 * mixf(.85f, 1.15f, R.u()); for (int i = 0; i < 7; ++i) { const float w = 2 * Pi * std::min(f, sr * .4f) / sr, r = std::exp(-1 / (sr * dec * mixf(.6f, 1.4f, R.u()) * (1.f / (1 + float(i) * .35f)))); q->c1[i] = 2 * r * std::cos(w); q->c2[i] = -r * r; q->s1[i] = 0; q->s2[i] = 0; q->g[i] = std::sin(w) * mixf(.4f, 1, R.u()) / (1 + float(i) * .4f); f *= sp * mixf(.88f, 1.14f, R.u()); }
 }
 
@@ -73,6 +107,7 @@ void Mixer::block(float* out, int n)
 		const float n1 = R.b(), n2 = R.b(); float rL = rollB[0].bp(n1), rR = rollB[1].bp(n2); const float lowR = rollG * (.6f + 1.6f * rough); sL = (sL + rL * rollG * (.20f + .30f * rough) + rollL[0](n1) * lowR) * near; sR = (sR + rR * rollG * (.20f + .30f * rough) + rollL[1](n2) * lowR) * near;
 		const float w1 = windL[0](windB[0].lp(n2 * .8f + n1 * .2f)), w2 = windL[1](windB[1].lp(n1 * .8f + n2 * .2f)), wg = windG * (.70f + .45f * sIn); sL += w1 * wg; sR += w2 * wg;
 		if (sScr > .002f) { crk += (float(R.u() < .02f) * R.u() - crk) * .02f; const float q = (scr.bp(n1) * .7f + scr2.bp(n2) * .9f) * sScr * (.45f + 5 * crk) * near; sL += q; sR += q * .9f; }
+		for (Crash& c : K) if (c.on) { const float y = crash(c), a = c.pan * .4f; sL += y * (1 - a); sR += y * (1 + a); }
 		for (Hit& h : H) if (h.on)
 		{
 			const float ex = h.t < .0012f ? 1 - h.t / .0012f : 0; float y = 0; for (int j = 0; j < h.n; ++j) { const float s = h.c1[j] * h.s1[j] + h.c2[j] * h.s2[j] + ex * h.g[j] * .8f; h.s2[j] = h.s1[j]; h.s1[j] = s; y += s; }

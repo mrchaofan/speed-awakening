@@ -47,6 +47,7 @@ public:
 	static inline std::atomic<float> RoadGrip{ 1.f };   // 天气对路面抓地的折减，对所有车一致；干燥为 1
 	/** 物理步，由所属 Actor 的 AsyncPhysicsTickActor 调用 */
 	void Step(float Dt); void Teleport(const FTransform& T, float SpeedCm = 0);
+	/** 原地停住：车速、车轮转速清零，回到一挡；悬挂、温度与操作都不动，踩油门即可再走 */ void Halt();
 	void Hit(const FVector& Impulse, const FHitResult& H, const FVector& OtherV, bool bStatic, float OtherMass);
 
 	struct FCmd { float KeySteer = 0, KeyThrottle = 0, KeyBrake = 0, PadSteer = 0, PadThrottle = 0, PadBrake = 0; bool bHand = false; int32 Shift = 0; bool bDirect = false; float Steer = 0; } Cmd;

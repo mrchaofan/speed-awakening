@@ -52,11 +52,16 @@ struct Ray { bool hit = false; double t = 0; V3 n{ 0, 0, 1 }; double mu = 1; V3 
 using RayFn = std::function<Ray(const V3& from, const V3& dir, double len)>;
 
 struct Body { V3 p; V3 f{ 1, 0, 0 }, r{ 0, 1, 0 }, u{ 0, 0, 1 }; V3 v, w; };   // p 为重心
-struct Input { double steer = 0; double throttle = 0, brake = 0; bool handbrake = false; int shift = 0; };   // steer 为前轮转角，弧度，右为正
+struct Input { double steer = 0; double throttle = 0, brake = 0; bool handbrake = false; int shift = 0; double clutch = 0; bool keepGear = false; };   // clutch 离合踏板 0~1，踩下分开；keepGear 漂移中自动挡不因空转断油或松油升挡，车速到该挡红线仍升；转速还够就不降挡。steer 为前轮转角，弧度，右为正
 enum class Mode { Stable, Sport, Off };
 
+/** 胎面热量与摩擦，取自真车漂移实测辨识（丰田 Supra A90，胎面红外测温，arXiv 2407.12989 式 20–22 与表 I）；原文是整根后轴，这里每轮一半。拟合数据约 30～80 °C，范围外不外推 */
+constexpr double TyreCold = 30, TyreHot = 80, TyreHeatCap = 4905. / 2, TyreCool = 762. / 2, TyreShare = .5, TyreRoll = .01;   // 起始与环境温度、上限 °C；热容 J/K；散热 W/K；滑动功率进轮胎的份额；滚动阻力系数
+/** 相对起始温度的抓地。slide=0 取峰值附近的实测曲线（arXiv 2305.18422 图 26，30～70 °C），slide=1 取完全滑动时的实测直线（arXiv 2407.12989，30～80 °C）；范围外不外推 */
+inline double tyreGrip(double temp, double slide) { const double x = clamp(temp, TyreCold, 70) - TyreCold, peak = 1 - (1.675e-3 * x + 4.125e-5 * x * x) / 1.228, full = 1 - 3.967e-3 * (clamp(temp, TyreCold, TyreHot) - TyreCold) / .951; return lerp(peak, full, slide); }
+
 struct Wheel { double omega = 0, angle = 0, comp = 0, compV = 0, fz = 0, fx = 0, fy = 0, kappa = 0, alpha = 0, steer = 0, slip = 0, abs = 1, tcs = 0, esc = 0; bool contact = false; V3 point, normal{ 0, 0, 1 }; double mu = 1; V3 gvel;
-	double slipX = 0, slipY = 0, heat = 0; };   // 只读输出，不参与计算：接地点纵向/横向滑动速度 m/s，累计滑动摩擦功 J（重置归零）
+	double slipX = 0, slipY = 0, heat = 0; double temp = TyreCold; };   // 只读输出，不参与计算：接地点纵向/横向滑动速度 m/s，累计滑动摩擦功 J（重置归零）。temp 参与计算：胎面温度 °C
 
 class Vehicle
 {

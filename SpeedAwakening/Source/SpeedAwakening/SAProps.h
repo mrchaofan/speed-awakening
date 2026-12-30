@@ -32,7 +32,7 @@ public:
 	void Wake(const FSAPiece& P, const FTransform& T, bool bDynamic); void WakeHull(const TArray<TArray<FVector>>& H, const FBox& B, const FTransform& T, float Mass);
 	void SetDynamic(bool b); void Show(UStaticMesh* M, const TArray<float>& Data, const FVector& Sign); void Free(); void Sleep();
 	UPROPERTY() TObjectPtr<USAPropBody> Body; UPROPERTY() TObjectPtr<UInstancedStaticMeshComponent> Mesh; UPROPERTY() TObjectPtr<UProceduralMeshComponent> Pm;
-	bool bLive = false, bDyn = false, bFree = false, bHit = false; FVector Vel = FVector::ZeroVector; bool bMover = false;   /* 按路线开的大车：不受力，但有速度有重量 */ float Mass = 1, Break = 0; TWeakObjectPtr<USAChassis> By;
+	bool bLive = false, bDyn = false, bFree = false, bHit = false; float Mass = 1, Break = 0; TWeakObjectPtr<USAChassis> By;
 private:
 	UFUNCTION() void OnHit(UPrimitiveComponent* A, AActor* O, UPrimitiveComponent* C, FVector N, const FHitResult& H); void Start(const FTransform& T, float M, bool bDynamic);
 };

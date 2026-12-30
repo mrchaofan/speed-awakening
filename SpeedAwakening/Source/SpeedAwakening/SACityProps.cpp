@@ -194,7 +194,7 @@ void ASACity::Props(float Dt)
 {
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); const APawn* Me = PC ? PC->GetPawn() : nullptr; if (!Me || Dt <= 0 || (!Grid.Num() && !Guards.Num())) return; TArray<FBodyBox, TInlineAllocator<16>> Bd; auto Add = [&](USAChassis* C) { FBodyBox X; X.C = C; X.X = C->GetComponentTransform(); X.V = C->GetComponentVelocity(); X.B = C->CalcBounds(FTransform::Identity).GetBox(); X.M = C->Sim.s.mass; Bd.Add(X); };
 	if (USAChassis* C = Cast<USAChassis>(Me->GetRootComponent())) Add(C); for (auto& R : Rigs) if (R && R->bActive && !R->bPark && R->GetVelocity().SizeSquared() > 100 * 100) Add(R->Chassis); for (TActorIterator<ASACar> X(GetWorld()); X; ++X) if (X->bNpc) Add(X->Chassis);
-	const float H = FMath::Min(Dt, .05f) * 1.5f + .012f; TSet<FIntPoint> Touch;
+	const float H = FMath::Min(Dt, .05f) * 1.5f + .012f;
 	for (FBodyBox& A : Bd)
 	{
 		const float Sp = A.V.Size(); const FVector P = A.X.GetLocation(); const float Rr = 330 + Sp * .35f; const bool bMe = &A == &Bd[0];
@@ -214,11 +214,7 @@ void ASACity::Props(float Dt)
 			const FSAPropSpec& S = **Sp2; if (Parts[R.Part].Name == TEXT("F_post")) continue; float G0 = 1e9f, G1 = 1e9f; for (const FSAPiece& Pc : S.P) for (const FBox& Hb : Pc.HB) { const FBox Bx = Hb.ShiftBy(Pc.Off); for (float T : { 0.f, .1f, .2f, .3f }) G0 = FMath::Min(G0, Gap(A, T, Xf, Bx)); if (S.Kind == 1) for (int32 I = 0; I <= 3; ++I) G1 = FMath::Min(G1, Gap(A, H * I / 3, Xf, Bx)); }
 			if (G0 > 20) continue; FGroup* G = WakeProp(R); if (!G) continue; G->Idle = 0; if (S.Kind == 1 && !G->bBroken && G1 < 3 && .5f * A.M * Sp * Sp * 1e-4f > S.Break) { SmashProp(*G); Lose(S.Break, A.V.GetSafeNormal()); if (bMe) UE_LOG(LogTemp, Verbose, TEXT("SA_PROP 撞断 %s"), *Parts[R.Part].Name); }
 		}
-		// 公交车：路线上的大车也是实心的
-		for (int32 K = 0; K < Fleets.Num(); ++K) if (Fleets[K].bCar && !Fleets[K].bReal) if (const FSAPropSpec* S = FSAPropSpec::All().Find(Fleets[K].Name)) for (int32 I = 0; I < Fleets[K].T.Num(); ++I) if (!Fleets[K].M[I].bGone && FVector::DistSquared(Fleets[K].T[I].GetLocation(), P) < FMath::Square(1500 + Sp * .5f)) { const FIntPoint Bk(K, I); Touch.Add(Bk); if (!Buses.Contains(Bk)) if (ASAProp* Q = FreeProp()) { Q->Wake(S->P[0], Fleets[K].T[I], false); Q->bMover = true; Q->Mass = FMath::Max(Q->Mass, 9000.f); Buses.Add(Bk, Q); } }
 	}
-	for (auto It = Buses.CreateIterator(); It; ++It) if (!Touch.Contains(It.Key())) { It.Value()->Sleep(); It.RemoveCurrent(); } else { const FTransform& Tb = Fleets[It.Key().X].T[It.Key().Y]; const FVector Vb = (Tb.GetLocation() - It.Value()->GetActorLocation()) / Dt; It.Value()->Vel = Vb.SizeSquared() < 4000. * 4000. ? Vb : FVector::ZeroVector; It.Value()->Body->SetWorldTransform(Tb); }
-	if (static const bool bEv = FParse::Param(FCommandLine::Get(), TEXT("SANpcEv")); bEv) if (const APlayerController* Pc9 = GetWorld()->GetFirstPlayerController(); Pc9 && Pc9->GetPawn()) for (const auto& Q9 : Buses) { const FMover& M9 = Fleets[Q9.Key.X].M[Q9.Key.Y]; const FVector L9 = Fleets[Q9.Key.X].T[Q9.Key.Y].InverseTransformPosition(Pc9->GetPawn()->GetActorLocation()); if (FMath::Abs(L9.X) < 900 && FMath::Abs(L9.Y) < 320) UE_LOG(LogTemp, Display, TEXT("SA_BUS %s 玩家在车前 %.0f 右 %.0f V%.0f Off%.0f Goal%.0f Act%d Obs%d Style%d Mood%d Jam%.1f 余%.0f~%.0f loop%d S%.0f"), *Fleets[Q9.Key.X].Name, L9.X, L9.Y, M9.V, M9.Off, M9.Goal, M9.Act, M9.Obs, M9.Style, M9.Mood, M9.Jam, M9.RL, M9.RR, M9.Loop, M9.S); }
 	Reap(Dt); PropTest(Dt);
 }
 

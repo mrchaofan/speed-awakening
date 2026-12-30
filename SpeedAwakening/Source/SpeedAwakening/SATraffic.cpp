@@ -3,6 +3,7 @@
 #include "SACar.h"
 #include "SAChassis.h"
 #include "SAGarage.h"
+#include "SAGhost.h"
 #include "SASpots.h"
 #include "SAZones.h"
 #include "UnrealClient.h"
@@ -49,7 +50,7 @@ namespace
 		}
 		return Best < 1e17;
 	}
-	FVector2D Dims(const FString& Id) { const int32 I = FSACarSpec::Find(Id == TEXT("taxi") ? TEXT("santana") : Id); return I < 0 ? FVector2D(230, 90) : FVector2D(FSACarSpec::All()[I].L * 50, FSACarSpec::All()[I].W * 50); }
+	FVector2D Dims(const FString& Id) { if (Id == TEXT("bus")) return FVector2D(542, 132); const int32 I = FSACarSpec::Find(Id == TEXT("taxi") ? TEXT("santana") : Id); return I < 0 ? FVector2D(230, 90) : FVector2D(FSACarSpec::All()[I].L * 50, FSACarSpec::All()[I].W * 50); }
 	/** 两个平面朝向盒的分离间距，负数为重叠 */
 	float Apart(const FVector& R, const FVector& F, const FVector2D& D, const FVector& G, const FVector2D& E) { const FVector Fr = RightOf(F), Gr = RightOf(G); float O = -1e9f; for (const FVector& A : { F, Fr, G, Gr }) O = FMath::Max(O, float(FMath::Abs(R | A) - D.X * FMath::Abs(F | A) - D.Y * FMath::Abs(Fr | A) - E.X * FMath::Abs(G | A) - E.Y * FMath::Abs(Gr | A))); return O; }
 	/** 收回刚体。车流：bGone 为真表示撞坏清理，否则从刚体当前的位置、横移、朝向接着开，不跳变 */
@@ -465,10 +466,11 @@ void ASACity::Swap(float Dt)
 	const APlayerController* PC = GetWorld()->GetFirstPlayerController(); const APawn* Me = PC ? PC->GetPawn() : nullptr; if (!Me) return; struct FBody { FVector P, V, F; FVector2D D; }; TArray<FBody, TInlineAllocator<16>> Src; const FVector MeP = Me->GetActorLocation(), MeV = Me->GetVelocity(); FVector2D MeD(230, 90); const double Now = GetWorld()->GetTimeSeconds();
 	if (const USAChassis* C = Cast<USAChassis>(Me->GetRootComponent())) { MeD = Dims(C->CarId); if (!Ghost) Src.Add({ MeP, MeV, Me->GetActorForwardVector(), MeD }); }
 	for (TActorIterator<ASACar> X(GetWorld()); X; ++X) if (X->bNpc) Src.Add({ X->GetActorLocation(), X->GetVelocity(), X->GetActorForwardVector(), Dims(X->Chassis->CarId) });   // 对手车与警车
+	if (bGhost) Src.Add({ GhostP, FVector::ZeroVector, FVector::XAxisVector, FVector2D(26, 26) });   // 女鬼：快碰到她的车换成刚体，真撞上去
 	for (auto& R : Rigs) if (R && R->bActive && R->bHit) Src.Add({ R->GetActorLocation(), R->GetVelocity(), R->GetActorForwardVector(), Dims(R->Chassis->CarId) });   // 停住的撞坏车也算，后车不会穿进去
 	auto Near = [&](const FTransform& X, const FVector& V, const FVector2D& D) { const FVector F = X.GetUnitAxis(EAxis::X), P = X.GetLocation(); for (const FBody& S : Src) { const FVector R0 = P - S.P; if (R0.SizeSquared() > FMath::Square(3000.f) || FMath::Abs(R0.Z) > 400) continue; const FVector Rv = V - S.V; for (float T : { 0.f, .1f, .2f, .3f }) if (Apart(R0 + Rv * T, F, D, S.F, S.D) < 12.f) return true; } return false; };
 	auto Hide = [](UInstancedStaticMeshComponent* C, int32 I, const FTransform& T, bool bOut) { FTransform X = T; if (bOut) X.SetScale3D(FVector(1e-4)); C->UpdateInstanceTransform(I, X, true, true, true); };
-	for (int32 K = 0; K < Fleets.Num(); ++K) if (Fleets[K].bReal) { FFleet& F = Fleets[K]; const FString Id = F.Name.Mid(6); const FVector2D D = Dims(Id); for (int32 I = 0; I < F.M.Num(); ++I) { FMover& M = F.M[I]; const FVector Fw = F.T[I].GetUnitAxis(EAxis::X); if (M.bOut || M.bGone || !Near(F.T[I], Fw.RotateAngleAxis(-M.Beta, FVector::UpVector) * M.V, D)) continue; ASATraffic* R = FreeRig(); if (!R) continue; TArray<float> C(&F.Col[I * F.CD], F.CD); if (static const bool bEv = FParse::Param(FCommandLine::Get(), TEXT("SANpcEv")); bEv) { const FVector Q9 = MeP - F.T[I].GetLocation(), R9 = RightOf(Fw); UE_LOG(LogTemp, Display, TEXT("SA_WK t=%.2f k=%d i=%d a=%.0f b=%.0f va=%.0f vb=%.0f v=%.0f v0=%.0f off=%.0f loop=%d goal=%.0f act=%d mood=%d style=%d"), GetWorld()->GetTimeSeconds(), K, I, Q9 | Fw, Q9 | R9, MeV | Fw, MeV | R9, M.V, M.V0, M.Off, M.Loop, M.Goal, M.Act, M.Mood, M.Style); } R->Kind = K; R->Index = I; R->Wake(Id, FleetC[K]->GetStaticMesh(), F.T[I], M.V, C, false); if (FMath::Abs(M.Beta) > 1) R->Chassis->SetPhysicsLinearVelocity(Fw.RotateAngleAxis(-M.Beta, FVector::UpVector) * M.V); M.bOut = true; M.Vt = M.V; M.Beta = M.SlipA = 0; M.Rig = int8(Rigs.IndexOfByKey(R)); F.T[I].SetScale3D(FVector(1e-4)); F.Prev[I] = F.T[I]; } }
+	for (int32 K = 0; K < Fleets.Num(); ++K) if (Fleets[K].bCar) { FFleet& F = Fleets[K]; const FString Id = F.Id(); const FVector2D D = Dims(Id); for (int32 I = 0; I < F.M.Num(); ++I) { FMover& M = F.M[I]; const FVector Fw = F.T[I].GetUnitAxis(EAxis::X); if (M.bOut || M.bGone || !Near(F.T[I], Fw.RotateAngleAxis(-M.Beta, FVector::UpVector) * M.V, D)) continue; ASATraffic* R = FreeRig(); if (!R) continue; TArray<float> C(&F.Col[I * F.CD], F.CD); if (static const bool bEv = FParse::Param(FCommandLine::Get(), TEXT("SANpcEv")); bEv) { const FVector Q9 = MeP - F.T[I].GetLocation(), R9 = RightOf(Fw); UE_LOG(LogTemp, Display, TEXT("SA_WK t=%.2f k=%d i=%d a=%.0f b=%.0f va=%.0f vb=%.0f v=%.0f v0=%.0f off=%.0f loop=%d goal=%.0f act=%d mood=%d style=%d"), GetWorld()->GetTimeSeconds(), K, I, Q9 | Fw, Q9 | R9, MeV | Fw, MeV | R9, M.V, M.V0, M.Off, M.Loop, M.Goal, M.Act, M.Mood, M.Style); } R->Kind = K; R->Index = I; R->Wake(Id, !F.bReal && BusD ? BusD.Get() : FleetC[K]->GetStaticMesh().Get(), F.T[I], M.V, C, false); if (FMath::Abs(M.Beta) > 1) R->Chassis->SetPhysicsLinearVelocity(Fw.RotateAngleAxis(-M.Beta, FVector::UpVector) * M.V); M.bOut = true; M.Vt = M.V; M.Beta = M.SlipA = 0; M.Rig = int8(Rigs.IndexOfByKey(R)); F.T[I].SetScale3D(FVector(1e-4)); F.Prev[I] = F.T[I]; } }
 	for (int32 K = 0; K < Parked.Num(); ++K) { FParked& Q = Parked[K]; const FPart& P = Parts[Q.Part]; const FString Id = P.Name.Mid(6); const FVector2D D = Dims(Id); for (int32 I = 0; I < P.T.Num(); ++I) { if (Q.Out[I] || !Near(P.T[I], FVector::ZeroVector, D)) continue; ASATraffic* R = FreeRig(); if (!R) continue; TArray<float> C(&P.D[I * 3], 3); R->Kind = -2 - K; R->Index = I; R->Wake(Id, P.Mesh, P.T[I], 0, C, true); Q.Out[I] = 1; Hide(Q.C.Get(), I, P.T[I], true); } }
 	for (auto& R : Rigs) if (R && R->bActive)
 	{
@@ -502,7 +504,7 @@ void ASACity::Swap(float Dt)
 	{
 		for (int32 K = 0; K < Fleets.Num(); ++K) for (int32 I = 0; I < Fleets[K].M.Num(); ++I)
 		{
-			FMover& M = Fleets[K].M[I]; if (!M.bGone) continue; const FLoop& L = Loops[M.Loop]; const FVector P = At(L, M.S); if (FVector::DistSquared(P, MeP) < FMath::Square(FarBack) || Seen(P, 400)) continue; const float Len = L.S.Last(); bool bRoom = true;
+			FMover& M = Fleets[K].M[I]; if (!M.bGone) continue; const FLoop& L = Loops[M.Loop]; const FVector P = At(L, M.S); if (FVector::DistSquared(P, MeP) < FMath::Square(FarBack) || Seen(P, 400) || (QuietR > 0 && FVector::DistSquared(P, QuietP) < QuietR * QuietR)) continue; const float Len = L.S.Last(); bool bRoom = true;
 			for (const FFleet& F : Fleets) if (F.bCar && bRoom) for (const FMover& O : F.M) if (&O != &M && O.Loop == M.Loop && !O.bGone) { const float D = FMath::Abs(O.S - M.S); if (FMath::Min(D, Len - D) < 1800) { bRoom = false; break; } }
 			if (!bRoom) { M.S = FMath::Fmod(M.S + 900, Len); continue; }
 			const float S = M.S; ++M.Gen; M.bGone = false; M.V = FMath::Min(M.V0, L.Vm[FMath::Clamp(Algo::LowerBound(L.S, S), 0, L.Vm.Num() - 1)]); M.Off = M.OffV = M.Yaw = M.Goal = M.Wait = M.Hold = M.Dz = M.Gz = M.Gp = M.Gr = 0; M.bG = false; M.Act = 0; Restyle(K, I); M.Mood = MoodOf(M.Style, true, Rnd(K, I, M.Gen, 1));
@@ -526,7 +528,9 @@ void ASATraffic::BeginPlay() { Super::BeginPlay(); Chassis->OnComponentHit.AddDy
 void ASATraffic::OnHit(UPrimitiveComponent*, AActor* O, UPrimitiveComponent* C, FVector N, const FHitResult& H)
 {
 	const USAChassis* Q = Cast<USAChassis>(C); static const bool bEv = FParse::Param(FCommandLine::Get(), TEXT("SANpcEv")); if (bEv) if (const APawn* Pw = Cast<APawn>(O); Pw && Q && C != Chassis) { static double Lt = -9; const double Nw = GetWorld()->GetTimeSeconds(); if (Nw - Lt > .05) { Lt = Nw; const FVector D = Pw->GetActorLocation() - GetActorLocation(), Fa = GetActorForwardVector(), Fb = Pw->GetActorForwardVector(); UE_LOG(LogTemp, Display, TEXT("SA_EV t=%.2f k=%d i=%d hit=%d vn=%.0f vp=%.0f dot=%.2f nx=%.0f ny=%.0f px=%.0f py=%.0f x=%.0f y=%.0f z=%.0f"), Nw, Kind, Index, bHit, (Chassis->PreV | Fa) * .036, (Q->PreV | Fb) * .036, Fa | Fb, D | Fa, D | GetActorRightVector(), -(D | Fb), -(D | Pw->GetActorRightVector()), Pw->GetActorLocation().X, Pw->GetActorLocation().Y, Pw->GetActorLocation().Z); } }
-	if (!bHit && (Q || FMath::Abs(H.ImpactNormal.Z) < .6f)) { bHit = true; HitAt = GetWorld()->GetTimeSeconds(); } Chassis->Hit(N, H, Q ? Q->PreV : FVector::ZeroVector, !Q, Q ? Q->Sim.s.mass : 1e9f);
+	if (!bHit && (Q || FMath::Abs(H.ImpactNormal.Z) < .6f)) { bHit = true; HitAt = GetWorld()->GetTimeSeconds(); }
+	ASAGhost* Gh = Cast<ASAGhost>(H.GetActor()); if (Gh && (Gh->bSpent || ASAGhost::Slow(Chassis->PreV))) return; const FVector V0 = Chassis->PreV;   // 女鬼：与玩家同一规则
+	Chassis->Hit(N, H, Q ? Q->PreV : FVector::ZeroVector, !Q, Q ? Q->Sim.s.mass : 1e9f); if (Gh) Gh->Struck(*Chassis, false, V0, N, H);
 }
 void ASATraffic::Wake(const FString& Id, UStaticMesh* M, const FTransform& T, float Speed, const TArray<float>& Data, bool bParked)
 {
